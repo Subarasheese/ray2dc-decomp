@@ -1,4 +1,4 @@
-# Rayman 2: The Great Escape decomp
+# ray2dc-decomp
 
 ![decomp progress](badges/progress.svg?p=100.0&b=100.0&a=69&s=0)
 
