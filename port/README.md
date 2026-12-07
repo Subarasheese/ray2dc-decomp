@@ -5,6 +5,24 @@ without an emulator. The console's RAM is mapped at its addresses, the game's C 
 sizes, and this runtime stands in for the hardware and the boot ROM. The tools that build and check it are in
 [tools/10-port/](../tools/10-port/README.md).
 
+## Rayman 2 startup test
+
+The host settings target the Dreamcast USA V1.003 release. With Clang, LLVM,
+SDL 3 and OpenGL available on x86-64 Linux, set `GDI=iso/rayman2.gdi` and
+`PORT_WIDESCREEN=0` in `.env`, then run from the repository root.
+
+```sh
+python3 tools/10-port/native_build.py --jobs 12
+python3 tools/10-port/extract_disc.py iso/rayman2.gdi
+build/native/rayman2 --headless --data build/native/data --seconds 5
+```
+
+The extractor records disc paths and sector locations in `disc-extents.tsv`
+and links `track03.raw` to the original 2352-byte high-density track. Keep the
+source track at that path while running the port.
+Set `PORT_DEBUG_BIOS=1` to trace GD-ROM reads. Gameplay and rendering are still
+under development.
+
 ## What is here
 
 | path | what it is |

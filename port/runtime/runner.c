@@ -31,6 +31,10 @@
 #include <xmmintrin.h>
 
 #include "port.h"
+/* the boot ROM range and its zeroed stand-in (low_read_fixup) */
+#define LOW_ROM_SIZE 0x00220000u
+static uintptr_t low_shadow;
+static uintptr_t low_sink;     /* where a write to the range goes: the console's ROM ignores it, this copy takes it and is never read */
 #include "game.h"
 
 int port_sr = 0x600000F0, port_fr15; /* privileged, register bank 1, interrupts masked (15); BL clear, as start-up leaves it */
@@ -93,12 +97,19 @@ static void map_machine(void)
     map_fixed(0xE0000000u, 0x04000000u, -1, "store queues");
     map_fixed(0xFF000000u, 0x01000000u, -1, "SH-4 control registers");
     /* the boot ROM and flash (0x00000000-0x0021FFFF), read as zeros: the game reads there through a null entry of its own
-       tables and goes on, on the console with the ROM's bytes. Read only: a write
-       still faults. Below vm.mmap_min_addr only root may map; else the runtime says so and such a read faults as before */
+       tables and goes on, on the console with the ROM's bytes. A write goes to a sink (low_sink).
+       Below vm.mmap_min_addr only root may map; else the runtime says so and such a read faults as before */
     void *rom = mmap((void *)0, 0x00220000u, PROT_READ, MAP_FIXED_NOREPLACE | MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-    if (rom != (void *)0)
-        fprintf(stderr, PORT_NAME ": the boot ROM's addresses (0x00000000) could not be mapped (%s): a read there faults\n",
-                strerror(errno));
+    if (rom != (void *)0) {
+        void *shadow = mmap(0, LOW_ROM_SIZE + 0x1000u, PROT_READ, MAP_32BIT | MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+        void *sink = mmap(0, LOW_ROM_SIZE + 0x1000u, PROT_READ | PROT_WRITE, MAP_32BIT | MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+        if (shadow != MAP_FAILED && sink != MAP_FAILED) {
+            low_shadow = (uintptr_t)shadow;
+            low_sink = (uintptr_t)sink;
+        }
+        fprintf(stderr, PORT_NAME ": the boot ROM's addresses (0x00000000) could not be mapped (%s): %s\n", strerror(errno),
+                low_shadow ? "reads there are answered with zeros, writes are dropped" : "an access there faults");
+    }
     map_fixed(GAME_STACK, GAME_STACK_SIZE, -1, "the game's stack");
 }
 
@@ -256,14 +267,84 @@ static volatile int last_fault_sig;
 static volatile uint64_t last_fault_rip, last_fault_addr, last_fault_rbp;
 static volatile unsigned long fault_count;
 
-/* a call to an address where no function is listed: interpreted there */
+/* a call to an address where no function is listed: interpreted there. on_fault hands the address over in raw_addr with the
+   timer and the other asynchronous signals held (raw_mask is the mask to go back to), so an interrupt cannot make its own such
+   call in between and leave this one interpreting the interrupt's address */
 static uint32_t raw_addr;
+static sigset_t raw_mask;
 static int raw_guest_call(int a, int b, int c, int d, int e, int f, int g, int h, float x0, float x1, float x2, float x3, float x4,
                           float x5, float x6, float x7)
 {
-    int r = interp_call(raw_addr, a, b, c, d, e, f, g, h, x0, x1, x2, x3, x4, x5, x6, x7);
+    uint32_t at = raw_addr;
+    sigset_t m = raw_mask;
+    pthread_sigmask(SIG_SETMASK, &m, 0);
+    int r = interp_call(at, a, b, c, d, e, f, g, h, x0, x1, x2, x3, x4, x5, x6, x7);
     __asm__ volatile("movss %0, %%xmm0" :: "m"(interp_f0));
     return r;
+}
+
+
+/* The boot ROM and flash at 0x00000000-0x0021FFFF, where the game reads through a null entry of its own tables (map_memory) and the
+   console answers with the ROM's bytes. Linux refuses that mapping below vm.mmap_min_addr unless the program runs as root, so a
+   read there would fault. Instead the read is answered from a zeroed copy of the range mapped elsewhere: the registers that hold
+   the small base address point into the copy for one instruction (the trap flag steps it), then get their value back unless
+   the instruction overwrote them with what it loaded. A write goes to a writable copy no read sees (low_sink), as the ROM drops it. */
+static int low_pending;
+static int low_reg[16];
+static greg_t low_old[16], low_new[16];
+static sigset_t low_mask;                      /* the signal mask the step interrupted, given back after it */
+static const int low_regs[] = {REG_RAX, REG_RBX, REG_RCX, REG_RDX, REG_RSI, REG_RDI, REG_RBP,
+                               REG_R8, REG_R9, REG_R10, REG_R11, REG_R12, REG_R13, REG_R14, REG_R15};
+
+static int low_read_fixup(ucontext_t *uc, uint64_t addr)
+{
+    greg_t *g = uc->uc_mcontext.gregs;
+    if (!low_shadow || low_pending || addr >= LOW_ROM_SIZE || (g[REG_ERR] & 0x10))   /* an instruction fetch */
+        return 0;
+    /* a write (the game stores through a null entry of its own, as the original does: GAM_fn_vSectInfoTestChangeSectorForCharacter
+       for a character with no sector information) goes to the sink, as the console's ROM drops it; a read to the zeroed copy */
+    uintptr_t base = (g[REG_ERR] & 0x2) ? low_sink : low_shadow;
+    int n = 0;
+    for (unsigned i = 0; i < sizeof low_regs / sizeof low_regs[0]; i++) {
+        uint64_t v = (uint64_t)g[low_regs[i]];
+        if (v >> 32)
+            v &= 0xFFFFFFFFu;                       /* a 32-bit address in a 64-bit register */
+        if (v <= addr && addr - v < 0x1000u) {
+            low_reg[n] = low_regs[i];
+            low_old[n] = g[low_regs[i]];
+            low_new[n] = (greg_t)(base + v);
+            g[low_regs[i]] = low_new[n];
+            n++;
+        }
+    }
+    if (!n)
+        return 0;
+    low_pending = n;
+    g[REG_EFL] |= 0x100;                            /* step the one instruction */
+    low_mask = uc->uc_sigmask;                      /* with the timer and the other signals held, so the step ends in this context */
+    sigfillset(&uc->uc_sigmask);
+    sigdelset(&uc->uc_sigmask, SIGTRAP);
+    sigdelset(&uc->uc_sigmask, SIGSEGV);
+    sigdelset(&uc->uc_sigmask, SIGBUS);
+    sigdelset(&uc->uc_sigmask, SIGILL);
+    sigdelset(&uc->uc_sigmask, SIGFPE);
+    return 1;
+}
+
+static void on_step(int sig, siginfo_t *si, void *ctx)
+{
+    (void)sig;
+    (void)si;
+    ucontext_t *uc = ctx;
+    greg_t *g = uc->uc_mcontext.gregs;
+    g[REG_EFL] &= ~(greg_t)0x100;
+    if (!low_pending)
+        return;
+    for (int i = 0; i < low_pending; i++)
+        if (g[low_reg[i]] == low_new[i])            /* not overwritten by the load: the game's own value again */
+            g[low_reg[i]] = low_old[i];
+    uc->uc_sigmask = low_mask;
+    low_pending = 0;
 }
 
 static void on_fault(int sig, siginfo_t *si, void *ctx)
@@ -275,6 +356,8 @@ static void on_fault(int sig, siginfo_t *si, void *ctx)
     last_fault_rbp = uc->uc_mcontext.gregs[REG_RBP];
     fault_count++;
     if (sig == SIGFPE && console_div_by_zero(uc))
+        return;
+    if (sig == SIGSEGV && low_read_fixup(uc, last_fault_addr))
         return;
     uint64_t rip = uc->uc_mcontext.gregs[REG_RIP];
     uint32_t target = (uint32_t)rip;
@@ -294,6 +377,27 @@ static void on_fault(int sig, siginfo_t *si, void *ctx)
            here on purpose, so it gets listed and given C instead of running on with a wrong result; PORT_UNLISTED_OK=1
            lets it return 0 and go on (the old behaviour) */
         raw_addr = target;                        /* code no function owns (a jump into the middle of one, a tail): interpreted from the original */
+        {   /* each such address once: an unlisted function, or a call into the middle of a listed one (AGENTS.md, the native port) */
+            static uint32_t told[512];
+            unsigned k;
+            for (k = 0; k < 512 && told[k] && told[k] != target; k++)
+                ;
+            if (k < 512 && !told[k]) {
+                const struct port_entry *n = port_nearest(target);
+                char line[160];
+                int m = snprintf(line, sizeof line, PORT_NAME ": unlisted call 0x%08X (nearest before: %s)\n", target, n ? n->name : "?");
+                told[k] = target;
+                if (write(2, line, m) < 0)
+                    _exit(3);
+            }
+        }
+        raw_mask = uc->uc_sigmask;
+        sigfillset(&uc->uc_sigmask);
+        sigdelset(&uc->uc_sigmask, SIGSEGV);
+        sigdelset(&uc->uc_sigmask, SIGBUS);
+        sigdelset(&uc->uc_sigmask, SIGILL);
+        sigdelset(&uc->uc_sigmask, SIGFPE);
+        sigdelset(&uc->uc_sigmask, SIGTRAP);
         uc->uc_mcontext.gregs[REG_RIP] = (greg_t)(uintptr_t)raw_guest_call;
         return;
         if (!getenv("PORT_UNLISTED_OK")) {
@@ -520,6 +624,8 @@ static void install_handlers(void)
     sigaction(SIGBUS, &sa, 0);
     sigaction(SIGILL, &sa, 0);
     sigaction(SIGFPE, &sa, 0);
+    sa.sa_sigaction = on_step;
+    sigaction(SIGTRAP, &sa, 0);
     sa.sa_sigaction = on_watchdog;
     sa.sa_flags = SA_SIGINFO | SA_ONSTACK | SA_RESTART;
     sigaction(SIGUSR1, &sa, 0);

@@ -34,7 +34,7 @@ static GLuint program, vao, vbo, white;
 extern int render_target_w, render_target_h;   /* a render into a texture (below) */
 static int view_x, view_y, view_w, view_h;      /* the picture's place in the window (render_flush) */
 static float scr_w = 640.0f;                    /* the game's width in pixels for this render (640; a render into a texture: its own) */
-static GLint u_screen, u_squeeze, u_anchor, u_tex, u_alpha_test, u_shade, u_textured, u_ignore_tex_alpha, u_alpha_ref;
+static GLint u_screen, u_squeeze, u_anchor, u_tex, u_alpha_test, u_shade, u_textured, u_ignore_tex_alpha, u_alpha_ref, u_bump;
 
 static const char *vs_src =
     "#version 330 core\n"
@@ -69,7 +69,7 @@ static const char *fs_src =
     "noperspective in vec2 v_uv; noperspective in vec4 v_col; noperspective in vec4 v_ofs; noperspective in float v_invw;\n"
     "flat in float v_flat;\n"
     "uniform sampler2D tex;\n"
-    "uniform int alpha_test, shade, textured, ignore_tex_alpha;\n"
+    "uniform int alpha_test, shade, textured, ignore_tex_alpha, bump;\n"
     "uniform float alpha_ref;\n"
     "out vec4 o;\n"
     "void main() {\n"
@@ -77,6 +77,14 @@ static const char *fs_src =
     "  vec2 uv = v_uv * pw; vec4 col = v_col * pw; vec4 ofs = v_ofs * pw;\n"
     "  vec4 t = texture(tex, uv);\n"
     "  if (ignore_tex_alpha != 0) t.a = 1.0;\n"
+    /* a bump map: the texel's elevation S (0 to pi/2) and rotation R (0 to 2 pi), lit as the PowerVR does from the offset
+       colour, K1 its alpha, K2 its red, K3 its green, Q its blue: I = K1 + K2 sin S + K3 cos S cos(R - Q), the texel white
+       with I as its alpha, and the offset colour no colour of its own */
+    "  if (bump != 0) {\n"
+    "    float s = 1.57079633 * t.r, r = 6.28318531 * t.g;\n"
+    "    t = vec4(1.0, 1.0, 1.0, clamp(ofs.a + ofs.r * sin(s) + ofs.g * cos(s) * cos(r - 6.28318531 * ofs.b), 0.0, 1.0));\n"
+    "    ofs = vec4(0.0);\n"
+    "  }\n"
     "  vec4 c;\n"
     /* the PowerVR's shading instructions: decal, modulate, decal alpha, modulate alpha */
     "  if (textured == 0) c = col;\n"
@@ -127,6 +135,7 @@ void render_setup(void)
     u_textured = glGetUniformLocation(program, "textured");
     u_ignore_tex_alpha = glGetUniformLocation(program, "ignore_tex_alpha");
     u_alpha_ref = glGetUniformLocation(program, "alpha_ref");
+    u_bump = glGetUniformLocation(program, "bump");
     glGenVertexArrays(1, &vao);
     glGenBuffers(1, &vbo);
     glBindVertexArray(vao);
@@ -232,6 +241,7 @@ static void bind_state(const struct rdraw *d)
     glUniform1i(u_shade, d->shade);
     glUniform1i(u_textured, d->textured);
     glUniform1i(u_ignore_tex_alpha, d->ignore_tex_alpha);
+    glUniform1i(u_bump, d->bump);
     /* PT_ALPHA_REF: the punch-through list's alpha threshold (0-255) */
     glUniform1f(u_alpha_ref, (float)(*(volatile uint32_t *)(uintptr_t)0xA05F811Cu & 255) / 255.0f);
     glEnable(GL_DEPTH_TEST);

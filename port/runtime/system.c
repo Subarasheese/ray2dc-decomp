@@ -74,3 +74,14 @@ int32_t sy_bt_cfg_set(void)
     return 0;
 }
 
+
+/* The host bypasses the console startup that creates the G2 DMA work area. */
+int FUN_0c2bbaac(void);
+int __real_syG2DmaOpen(int handle, int channel);
+
+int __wrap_syG2DmaOpen(int handle, int channel)
+{
+    if (*(const uint32_t *)(uintptr_t)0x8C0F44ACu == 0)
+        FUN_0c2bbaac();
+    return __real_syG2DmaOpen(handle, channel);
+}

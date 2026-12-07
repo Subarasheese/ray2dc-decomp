@@ -180,12 +180,12 @@ GAME_FLAGS = ['-std=gnu89', '-O1', '-g', '-w', '-fno-pie', '-fno-pic', '-fwrapv'
               '-ftrivial-auto-var-init=zero',
               '-Wno-error=incompatible-pointer-types', '-Wno-error=int-conversion', '-Wno-error=implicit-function-declaration',
               '-Wno-error=implicit-int', '-Wno-error=return-type', '-Wno-error=incompatible-function-pointer-types',
-              '-I' + os.environ['PORT_SRC'], '-I' + os.path.join(ROOT, 'src'),
+              '-I' + os.environ['PORT_SRC'], '-I' + os.path.join(ROOT, 'src'), '-I' + ROOT,
               '-I' + os.path.join(ROOT, 'port', 'runtime'),
               '-include', os.path.join(ROOT, 'port', 'runtime', 'prelude.h')]
 HOST_FLAGS = ['-std=gnu11', '-O2', '-g', '-Wall', '-fno-pie', '-fno-pic', '-I' + os.path.join(ROOT, 'port', 'runtime'),
               '-I' + os.path.join(ROOT, 'port', 'third_party', 'sa_numeric')]
-RUNTIME = sorted('port/runtime/' + f for f in os.listdir(os.path.join(ROOT, 'port', 'runtime')) if f.endswith('.c'))
+RUNTIME = sorted('port/runtime/' + f for f in os.listdir(os.path.join(ROOT, 'port', 'runtime')) if f.endswith('.c') and f != 'nlib.c')
 NUMERIC = ['port/third_party/sa_numeric/math.c']
 
 
@@ -213,6 +213,7 @@ ASM_BODIES = {
     'ia_getsr': 'return port_sr;', 'get_sr': 'return port_sr;',
     'ia_setsr': 'port_sr = v;', 'set_sr': 'port_sr = v;',
     'getfr15': 'return port_fr15;',             # the caller's leftover fr15, truncated: see port/README.md
+    'cache_ocbp': '(void)address;',
     'mvn208': '__builtin_memcpy(d, s, 208);',
     'masksr': 'port_sr = (port_sr | 0xF0) ^ 0x10;', 'unmasksr': 'port_sr &= ~0xF0;',
     'setgbr': '(void)v;', 'iaOcbp': '(void)p;', 'iaOcbi': '(void)p;', 'iaOcbwb': '(void)p;', 'trapa48': '', 'trapa65': '',
@@ -251,7 +252,66 @@ def native_text(src):
     t = _native_text(src)
     if t is None:
         t = open(src, errors='replace').read()
-    return high_literals(t)
+    t = rom_writes(t)
+    game_code = '/sdk/' not in src and not re.search(r'_(kamui|shinobi|sofdec|runtime|naomi|boot)(_\d+)?\.c$', src)
+    return trace_text(original_text(high_literals(t))) if game_code else high_literals(t)
+
+
+def rom_writes(t):
+    """a store to a constant address in the boot ROM and flash (0x00000000-0x0021FFFF): the console drops it (the game's own
+    error trap writes 5 to address 0, POS_fn_vMulMatrixVertex for a matrix of no known type); on the host it would fault"""
+    def drop(m):
+        return '(void)(%s);   /* the console\'s ROM drops this write */' % m.group(2) if int(m.group(1), 16) < 0x220000 else m.group(0)
+    return re.sub(r'\*\((?:volatile )?(?:unsigned )?(?:int|short|char) \*\)(0x[0-9A-Fa-f]{1,8}) = ([^;]+);', drop, t)
+
+
+def original_text(t):
+    """NATIVE_ORIGINAL=<regex>: the game's definitions whose names match are renamed out of the way (static, unused), so the
+    port runs those functions from the original code (sh4.c, as a function with no C): one suspect, or a group of them, tested
+    against the C without changing the C"""
+    pat = os.environ.get('NATIVE_ORIGINAL')
+    if not pat:
+        return t
+    def ren(m):
+        if not re.search(pat, m.group(2)):
+            return m.group(0)
+        return 'static __attribute__((unused)) %s%s__orig_c(%s)\n{' % (m.group(1), m.group(2), m.group(3))
+    return re.sub(r'(?m)^((?:static\s+)?[A-Za-z_][\w \t\*]*?\b)(\w+)\(([^;{)]*)\)\n\{', ren, t)
+
+
+def trace_text(t):
+    """NATIVE_TRACE=<regex>: every definition whose name matches and whose parameters and result are ints gets a wrapper that
+    prints its arguments and result, the first 4 calls after frame NATIVE_TRACE_FROM (default 0): which of the game's
+    functions run at a moment, and what they answer (a menu that waits on a condition)"""
+    pat = os.environ.get('NATIVE_TRACE')
+    if not pat:
+        return t
+    start = int(os.environ.get('NATIVE_TRACE_FROM', '0'))
+    out, add, decl = t, [], []
+    for m in re.finditer(r'(?m)^int (\w+)\(((?:(?:int|float) \w+(?:, )?)*|void)\)\n\{', t):
+        name, params = m.group(1), m.group(2)
+        if not re.search(pat, name):
+            continue
+        args = [] if params == 'void' else [p.split()[1] for p in params.split(', ')]
+        out = out.replace('int %s(%s)\n{' % (name, params), 'int %s__traced(%s)\n{' % (name, params), 1)
+        decl.append('int %s(%s);\nint %s__traced(%s);' % (name, params, name, params))
+        fmt = ' '.join('%g' if p.startswith('float') else '%08X' for p in ([] if params == 'void' else params.split(', ')))
+        add.append('int %s(%s)\n{\n    extern unsigned long port_frames; static int n_;\n    int r_ = %s__traced(%s);\n'
+                   '    if (port_frames >= %dul && n_ < (int)NATIVE_TRACE_N) { n_++; dprintf(2, "TRACE %%lu %s(%s) = %%08X\\n", port_frames%s, r_); }\n'
+                   '    return r_;\n}\n' % (name, params, name, ', '.join(args), start, name, fmt,
+                                           ''.join(', ' + a for a in args)))
+    if not add:
+        return t
+    head = 'int dprintf(int, const char *, ...);\n#define NATIVE_TRACE_N %s\n' % os.environ.get('NATIVE_TRACE_N', '4') + '\n'.join(decl) + '\n'
+    first = out.split('\n', 1)
+    if first[0].startswith('/* @unit'):
+        return first[0] + '\n' + head + first[1] + '\n' + '\n'.join(add)
+    return head + out + '\n' + '\n'.join(add)
+
+
+# The Dreamcast game's cos uses float arguments and results. Keep it
+# separate from the host's double-precision libm symbol.
+NATIVE_GAME_NAMES = {'cos': 'port_dc_cosf'}
 
 
 def _native_text(src):
@@ -263,6 +323,96 @@ def _native_text(src):
     t = sh4abi.frame_text(t, os.path.basename(src)) or t
     t = sh4abi.cast_text(t) or t
     t = sh4abi.float_ret_text(t) or t
+    if re.search(r'\bfloat\s+cos\s*\(\s*float\b', t):
+        t = re.sub(r'\bcos\b', NATIVE_GAME_NAMES['cos'], t)
+    if os.path.basename(src) == 'sdksrc_sd_bank_download.c':
+        # Resolve the SDK source's dependencies using sdBankDownload's
+        # three call targets in the Dreamcast executable.
+        t = ('#define sdSndMemGetBankStat FUN_8c0efdc4\n'
+             '#define sdMemBlkTransfer FUN_8c0efa20\n'
+             '#define sdSysErrTrap FUN_8c0d6fc8\n' + t)
+    if os.path.basename(src) == 'AICond.c':
+        start = t.index('int fn_p_stMiscCondition(')
+        end = t.index('\n}\n', start)
+        body = t[start:end]
+        # Treat an unresolved actor like a missing intelligence when checking
+        # a comport. The second callback still advances to the next node.
+        mind = next(line for line in body.splitlines(True)
+                    if 'v0_2 = ((*(int *)' in line and 'stk + 4' in line)
+        actor = ('    v0_2 = *(int *)((int)stk + 4);\n'
+                 '    if (v0_2 != 0)\n'
+                 '        v0_2 = *(int *)(*(int *)(v0_2 + 4) + 0xC);\n')
+        branch = '    if ((v0_6 != 68)) goto L_8C029156;'
+        assert body.count(branch) == 1
+        body = body.replace(mind, actor).replace(
+            branch, '    if (v0_2 == 0) goto L_8C02916E;\n' + branch)
+        t = t[:start] + body + t[end:]
+        start = t.index('int fn_p_stCollisionWP(')
+        end = t.index('\n}\n', start)
+        body = t[start:end]
+        mind = '    t6 = *(int *)(((*(int *)(((*(int *)(((int)stk + 20))) + 0x4))) + 0xC));'
+        actor = ('    t6 = *(int *)((int)stk + 20);\n'
+                 '    t6 = t6 && *(int *)(t6 + 4) ? *(int *)(*(int *)(t6 + 4) + 0xC) : 0;')
+        assert body.count(mind) == 1
+        t = t[:start] + body.replace(mind, actor) + t[end:]
+    if os.path.basename(src) in ('CollGO.c', 'CsSphElt.c'):
+        # The SH-4 callers pass r4-r7 only; the callee's extra stack words are the caller's own frame. With caller and
+        # callee in one file the full definition is in scope, so call through the four-register type as the build did
+        # when they were in separate files.
+        for call, typ in (('COL_fn_vInitCollideStaticGeomObjWithStaticGeomObj(a4, a5, a6, a7)', 'int (*)(int, int, int, int)'),
+                          ('COL_fn_vCollideStaticElementSpheresWithStaticElementSpheres(v0_0)', 'int (*)(int)')):
+            name, args = call.split('(', 1)
+            if call in t:
+                t = t.replace(call, '((%s)%s)(%s' % (typ, name, args))
+    if os.path.basename(src) == 'gen_du.c':
+        # The AI can submit -1 as a render slot. The eight-entry table
+        # starts at 0x8C130FBC, directly after the quad render table.
+        signature = 'float FUN_8c01ad60(int a4, int a5, int a6, int a7, float f4)\n{'
+        assert t.count(signature) == 1
+        t = t.replace(signature, signature +
+                      '\n    if (!(f4 > -1.0f && f4 < 8.0f))\n'
+                      '        return 0.0f;')
+    if os.path.basename(src) == 'gen_al.c':
+        # The native DAT loader reads into a fixed relocation address.
+        t = 'void port_stop_title_music(void);\n' + t
+        t = t.replace('    return FUN_8c0d0770((*(int *)0x8C0C55D8));',
+                      '    port_stop_title_music();\n'
+                      '    *(int *)0x8C0C55D8 = 0;\n'
+                      '    return 0;')
+    # a sprintf called through a cast (to pass its stack words) goes through the rewrite below like a direct call
+    t = re.sub(r'\(\(int \(\*\)\(int(?:, int)+\)\)\(sprintf\)\)', 'sprintf', t)
+    if os.path.basename(src) == 'gen_cs.c':
+        # The level DAT is relocated for a fixed address: read it there rather than where the allocator puts it.
+        load = 't5 = FUN_8c0d06a2(((t4 + 0x7FF) & 0xFFFFF800));'
+        assert t.count(load) == 1
+        t = t.replace(load, 't5 = 0x8CCCBB00 - *(unsigned int *)a6 - 0x20;')
+    # Generated sprintf calls place the SH-4 stack arguments after r4-r7.
+    # Use a variadic prototype so the host ABI also promotes float arguments.
+    t, printf_declarations = re.subn(
+        r'(?m)^int sprintf\(int, int, int, int, int(?:, (?:int|float))*\);$',
+        'int sprintf(int, int, ...);', t)
+    if printf_declarations:
+        for call in reversed(list(re.finditer(r'\bsprintf\(', t))):
+            args, end = sh4abi.call_args(t, call.end() - 1)
+            if args and len(args) >= 5:
+                host_args = ', '.join(arg.strip() for arg in [args[0], *args[4:]])
+                t = t[:call.end()] + host_args + t[end - 1:]
+    if os.path.basename(src) == 'sndplay.c':
+        # The native bank loader currently clears this music cue's type.
+        t = 'void port_play_title_music(const unsigned int *);\n' + t
+        t = t.replace('                case 0:\n                {\n',
+                      '                case 0:\n                {\n'
+                      '                    port_play_title_music((const unsigned int *)par_callback);\n',
+                      1)
+    if os.path.basename(src) == 'gen_cs.c':
+        # FIX.DAT supplies the reserved language buffer, which must stay at the
+        # address encoded by the absolute string pointers in the LNG file.
+        t = t.replace(
+            '        if ((*(signed char *)0x8C0C55FC) == 0) {',
+            '        if (*(int *)0x8C0C55D0 != 0) {\n'
+            '            **(int **)0x8C2E2478 = **(int **)0x8C0C55D0;\n'
+            '        } else if ((*(signed char *)0x8C0C55FC) == 0) {',
+        )
     # the structures of words: prelude.h's, one type for every file
     t = re.sub(r'(?m)^typedef struct \{ int w\[(\d+)\]; \} Stk\1;$', '', t)
     if re.search(r'(?m)^typedef struct \{ int w; \} Stk1;$', t):   # a hand-written one-word form
@@ -469,7 +619,7 @@ def read_functions():
     for line in open(os.path.join(ROOT, 'functions.txt')):
         p = line.split()
         if len(p) == 4 and p[0] == 'F':
-            fns[p[3]] = int(p[1], 16)
+            fns[NATIVE_GAME_NAMES.get(p[3], p[3])] = int(p[1], 16)
     return fns
 
 
@@ -516,9 +666,9 @@ def program_name(root):
     and .gdi ("Crazy Taxi (Europe) (En,Ja)"), for both. Read from the .env, which the build container sees in the repo,
     not from the repo's folder (the container mounts it at /work). The runtime gets them as PORT_NAME (its messages, its
     save folder) and PORT_TITLE (its window). No GDI: the build stops and says so"""
-    gdi = None
+    gdi = os.environ.get('GDI')
     env = os.path.join(root, '.env')
-    if os.path.exists(env):
+    if not gdi and os.path.exists(env):
         for line in open(env, errors='replace'):
             m = re.match(r'\s*GDI\s*=\s*(.*?)\s*$', line)
             if m:
@@ -719,7 +869,13 @@ def main():
     # a game function the runtime wraps (it defines __wrap_<name>): the game's calls go to the wrapper, which reaches the game's
     # own definition as __real_<name> (nlPerspective: the picture's shape, PORT_WIDESCREEN)
     wraps = sorted({n[len('__wrap_'):] for o in hobjs for n in nm(o)[0] if n.startswith('__wrap_')})
-    r = subprocess.run([CC, '-no-pie', '-g', '-Wl,-Ttext-segment=0x60000000'] + ['-Wl,--wrap=' + n for n in wraps] +
+    # Keep game va_list entry points available across game objects without exporting
+    # them to SDL, OpenGL drivers, or other host libraries using the host ABI.
+    exports = os.path.join(OUT, 'exports.map')
+    with open(exports, 'w') as f:
+        f.write('{ local: ' + '; '.join(sorted(ARG_LIST)) + '; };\n')
+    r = subprocess.run([CC, '-no-pie', '-g', '-Wl,-Ttext-segment=0x60000000', '-Wl,--version-script=' + exports] +
+                       ['-Wl,--wrap=' + n for n in wraps] +
                        ['-o', exe, '@' + rsp, '-lSDL3', '-lGL', '-lm'],
                        capture_output=True, text=True)
     if r.returncode:

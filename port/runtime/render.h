@@ -32,8 +32,11 @@ struct rdraw {
     uint8_t fill;             /* untextured, or a texture of at most 32x32: stretched it stays a plain fill */
     uint8_t no_squeeze;       /* a wider picture (PORT_WIDESCREEN): drawn as it is even as a screen sprite (a picture of the game's own
                                  render, the pause screen's background, holds the wider view already) */
+    uint8_t bump;             /* a bump map texture (format 4): the texel holds two angles, lit with the offset colour's K1 K2 K3 Q */
 };
 
+void port_render_frame(int w, int h);
+void port_render_rgb565(int w, int h, const uint16_t *pixels, int rows);
 void render_setup(void);
 void render_flush(int w, int h);
 /* a triangle list in the frame's records */

@@ -7,8 +7,7 @@
    The flash: 128 KB with the console's partitions; erased (0xFF) except the factory partition's region bytes, so the
    system configuration (syCfg) finds no record and takes its defaults. Writes go to the copy in memory.
 
-   The GD-ROM: the game reads its files through the port's ADXF (files.c), not through the drive. The drive answers as
-   an idle drive with a GD-ROM in it; commands complete at once. */
+   The GD-ROM reads sectors from the original high-density track. Commands complete synchronously. */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -118,20 +117,97 @@ int32_t bios_flash(int r4, int r5, int r6, int r7)
 /* --- the GD-ROM (0x8C0000BC): 0 request a command (cmd, params) -> request id, 1 its status (id, out[4]),
    2 run the drive, 3 init, 4 the drive's status (out[2]), 5 the G1 DMA end, 6 request a DMA transfer,
    7 its check, 8 abort, 9 reset ------------------------------------------------------------------------------------ */
-static int gd_next_id = 1;
+static unsigned gd_next_id = 1;
+static FILE *gd_track;
+static struct gd_request {
+    unsigned id;
+    int result;
+    uint32_t transferred;
+} gd_requests[32];
+
+static int gd_read_into(uint32_t fad, uint32_t count, unsigned char *buffer, uint32_t *transferred)
+{
+    const uint32_t track_fad = 45000 + 150;
+    const size_t sector_size = 2048;
+    if (!gd_track || fad < track_fad)
+        return -1;
+    for (uint32_t i = 0; i < count; i++) {
+        long pos = ((long)fad - track_fad + i) * 2352 + 16;
+        if (fseek(gd_track, pos, SEEK_SET) || fread(buffer, sector_size, 1, gd_track) != 1)
+            return -1;
+        buffer += sector_size;
+        *transferred += sector_size;
+    }
+    return 0;
+}
+
+static int gd_read(uint32_t fad, uint32_t count, uint32_t address, uint32_t *transferred)
+{
+    uint32_t offset = address & 0x00FFFFFFu;
+    if ((address & 0x1F000000u) != 0x0C000000u ||
+        count > (0x01000000u - offset) / 2048u)
+        return -1;
+    return gd_read_into(fad, count, PTR(0x8C000000u | offset), transferred);
+}
+
+/* Keep the GDFS sector cursor and completion state on synchronous host reads. */
+int __wrap_gdFsRead(uint32_t handle, int sectors, uint32_t destination)
+{
+    if (!handle || !*(uint16_t *)PTR(handle + 0x4C) || sectors < 0)
+        return -10;
+
+    uint32_t *file = PTR(handle);
+    uint32_t start = file[0x08 / 4];
+    uint32_t length = file[0x10 / 4];
+    uint32_t position = file[0x14 / 4];
+    if (!sectors)
+        return 0;
+    if (!destination)
+        return -10;
+    if (position >= length)
+        return -14;
+
+    uint32_t count = (uint32_t)sectors;
+    if (count > length - position)
+        count = length - position;
+    uint32_t transferred = 0;
+    if (gd_read_into(start + position, count, PTR(destination), &transferred) != 0)
+        return -21;
+
+    file[0x14 / 4] = position + count;
+    file[0x18 / 4] = count;
+    *(uint16_t *)PTR(handle + 0x50) = 1;
+    return 0;
+}
 
 int32_t bios_gd(int r4, int r5, int r6, int r7)
 {
     trace("gd", r4, r5, r6, r7);
     switch (r7) {
-    case 0:                                       /* the command completes at once */
-        if (bios_debug)
-            fprintf(stderr, "bios: gd command %d\n", r4);
-        return gd_next_id++;
-    case 1:                                       /* complete: status 2, no error */
-        if (r5)
-            memset(PTR(r5), 0, 16);
-        return 2;
+    case 0: {
+        unsigned id = gd_next_id++;
+        struct gd_request *req = &gd_requests[id % 32];
+        *req = (struct gd_request){.id = id, .result = 2};
+        if (r4 == 16 || r4 == 17) {
+            const uint32_t *params = PTR(r5);
+            if (bios_debug && params)
+                fprintf(stderr, "bios: read FAD %u, %u sectors to %08X\n", params[0], params[1], params[2]);
+            if (!params || gd_read(params[0], params[1], params[2], &req->transferred))
+                req->result = -1;
+        }
+        return id;
+    }
+    case 1: {
+        unsigned id = (unsigned)r4;
+        const struct gd_request *req = &gd_requests[id % 32];
+        if (!id || req->id != id)
+            return 0;
+        if (r5) {
+            uint32_t status[4] = {req->result < 0 ? 5u : 0u, 0, req->transferred, 0};
+            memcpy(PTR(r5), status, sizeof status);
+        }
+        return req->result;
+    }
     case 4:                                       /* the drive: paused (1), a GD-ROM (0x80) */
         if (r4)
             U32((uint32_t)r4) = 1, U32((uint32_t)r4 + 4) = 0x80;
@@ -172,6 +248,9 @@ int32_t port_entry_8c000f40(int r4, int r5, int r6, int r7) { return bios_system
 void port_bios_install(void)
 {
     bios_debug = getenv("PORT_DEBUG_BIOS") != 0;
+    char track_path[4096];
+    if (port_data_path("track03.raw", track_path, sizeof track_path))
+        gd_track = fopen(track_path, "rb");
     flash_init();
     sysinfo_fill();
     font_addr = 0x8C001000u;                      /* 0x8C001000-0x8C00C000: zeros stand for the ROM's font */

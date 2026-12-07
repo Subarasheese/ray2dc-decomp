@@ -34,6 +34,32 @@ void port_render_frame(int w, int h)
     render_flush(w, h);
 }
 
+void port_render_rgb565(int w, int h, const uint16_t *pixels, int rows)
+{
+    static GLuint framebuffer, texture;
+    if (!framebuffer) {
+        glGenFramebuffers(1, &framebuffer);
+        glGenTextures(1, &texture);
+    }
+    glBindTexture(GL_TEXTURE_2D, texture);
+    glPixelStorei(GL_UNPACK_ALIGNMENT, 2);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB8, 640, rows, 0,
+                 GL_RGB, GL_UNSIGNED_SHORT_5_6_5, pixels);
+    glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
+    glBindFramebuffer(GL_READ_FRAMEBUFFER, framebuffer);
+    glFramebufferTexture2D(GL_READ_FRAMEBUFFER, GL_COLOR_ATTACHMENT0,
+                           GL_TEXTURE_2D, texture, 0);
+
+    int width = w < h * 4 / 3 ? w : h * 4 / 3;
+    int height = h < w * 3 / 4 ? h : w * 3 / 4;
+    int x = (w - width) / 2, y = (h - height) / 2;
+    glClearColor(0, 0, 0, 1);
+    glClear(GL_COLOR_BUFFER_BIT);
+    glBlitFramebuffer(0, rows, 640, 0, x, y, x + width, y + height,
+                      GL_COLOR_BUFFER_BIT, GL_LINEAR);
+    glBindFramebuffer(GL_READ_FRAMEBUFFER, 0);
+}
+
 /* a render to a texture: the frame's records drawn into an off-screen target of w x h, the pixels read back as RGBA
    (rows top first) */
 extern int render_target_w, render_target_h;

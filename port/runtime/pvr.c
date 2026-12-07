@@ -108,7 +108,10 @@ static uint32_t px16(uint16_t p, int fmt)
     case 2: /* ARGB4444 */
         a = ((p >> 12) & 15) * 17; r = ((p >> 8) & 15) * 17; g = ((p >> 4) & 15) * 17; b = (p & 15) * 17;
         break;
-    default: /* bump map and others: grey */
+    case 4: /* bump map: the angles as they are, S (elevation, the high byte) in red and R (rotation) in green, for the
+               shader to light (draw.c) */
+        return 0xFF000000u | (uint32_t)(p & 255) << 8 | (uint32_t)(p >> 8);
+    default: /* others: grey */
         return 0xFF808080u;
     }
     return r | g << 8 | b << 16 | a << 24;
@@ -835,6 +838,7 @@ static void mode_of(const struct poly *p, struct rdraw *d)
     d->flat2d = !((pcw >> 23) & 1);
     d->fill = !((pcw >> 3) & 1) || (((tsp >> 3) & 7) <= 2 && (tsp & 7) <= 2);
     d->texture = 0;
+    d->bump = ((p->tcw >> 27) & 7) == 4 && ((pcw >> 3) & 1);
     if ((pcw >> 3) & 1) {
         struct tex *t = texture(p->tcw, tsp);
         if (t)

@@ -8,7 +8,7 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
-from gdi_read import Disc  # noqa: E402
+from gdi_read import Disc, HD_START  # noqa: E402
 
 
 def main():
@@ -17,6 +17,7 @@ def main():
     out = sys.argv[2] if len(sys.argv) == 3 else os.path.join(ROOT, 'build', 'native', 'data')
     disc = Disc(sys.argv[1])
     n = total = 0
+    extents = []
     for lba, size, path in sorted(disc.files(), key=lambda f: f[2]):
         rel = path.lstrip('/').split(';')[0]
         dst = os.path.join(out, *rel.split('/'))
@@ -24,8 +25,18 @@ def main():
         if not (os.path.exists(dst) and os.path.getsize(dst) == size):
             with open(dst, 'wb') as f:
                 f.write(disc.read(lba, size))
+        extents.append(f"{lba}\t{size}\t{rel}\n")
         n += 1
         total += size
+    with open(os.path.join(out, 'disc-extents.tsv'), 'w', encoding='ascii') as index:
+        index.writelines(extents)
+    # Rayman's Shinobi filesystem reads raw GD-ROM sectors during startup.
+    for track in disc.tracks:
+        if track['lba'] == HD_START and track['sector'] == 2352:
+            link = os.path.join(out, 'track03.raw')
+            if not os.path.lexists(link):
+                os.symlink(track['path'], link)
+            break
     print('%d files, %.1f MB, in %s' % (n, total / 1e6, out))
 
 

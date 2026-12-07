@@ -109,3 +109,11 @@ void port_asm_unimplemented(const char *name)
 {
     port_unimplemented(name, 0);
 }
+
+/* Guest RAM and its mirrors share host backing. Cache invalidation before a
+   disc transfer has no work to do on the host. */
+void __wrap_syCacheOCBI(unsigned int address, unsigned int size)
+{
+    (void)address;
+    (void)size;
+}

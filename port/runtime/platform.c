@@ -24,6 +24,7 @@
 
 #include "port.h"
 #include "game.h"
+#include "render.h"
 
 int port_headless;
 int port_fast;
@@ -206,15 +207,39 @@ struct pds_peripheral_info *pd_get_peripheral_info(uint32_t port)
     if (port == 0) {
         i->type = 1;
         i->is_root = 1;
-        snprintf(i->product_name, sizeof i->product_name, "Dreamcast Controller");
+        snprintf(i->product_name, sizeof i->product_name, "%-30s", "Dreamcast Controller");
     } else if (port == 1) {               /* A1: the memory card (vmu.c): storage, screen, timer */
         i->type = 0x0E;
-        snprintf(i->product_name, sizeof i->product_name, "Visual Memory");
+        snprintf(i->product_name, sizeof i->product_name, "%-30s", "Visual Memory");
     } else if (rumble_ok(port)) {
         i->type = 0x100;
-        snprintf(i->product_name, sizeof i->product_name, "Puru Puru Pack");
+        snprintf(i->product_name, sizeof i->product_name, "%-30s", "Puru Puru Pack");
     }
     return i;
+}
+
+/* Rayman also calls the SDK's internal Maple polling routine directly. Publish
+   the same host input in the SDK's per-socket tables for those callers. */
+void __wrap_FUN_0c2b12fa(void)
+{
+    struct pds_peripheral *records = (void *)(uintptr_t)0x8C2EB020;
+    uint32_t *errors = (void *)(uintptr_t)0x8C2EB500;
+
+    for (unsigned socket = 0; socket < 24; ++socket) {
+        struct pds_peripheral_info *info = pd_get_peripheral_info(socket);
+        uint32_t old = records[socket].on;
+        records[socket] = (struct pds_peripheral){0};
+        if (socket == 0) {
+            records[socket] = *pdGetPeripheral(0);
+            records[socket].press = records[socket].on & ~old;
+            records[socket].release = old & ~records[socket].on;
+            records[socket].old = old;
+        }
+        records[socket].off = ~records[socket].on;
+        records[socket].info = (uint32_t)(uintptr_t)info;
+        records[socket].name = (uint32_t)(uintptr_t)info->product_name;
+        errors[socket] = 0;
+    }
 }
 
 /* pdVibMxStart(port, pattern) / pdVibMxStop(port): the pattern's first byte holds the power (0-7 in its low bits) */
@@ -298,7 +323,6 @@ static int SDLCALL sound_thread(void *arg)
 /* --- the window ------------------------------------------------------------------------------------------------------- */
 
 void port_render_init(void);           /* render.c */
-void port_render_frame(int w, int h);  /* render.c: draws the frame's records, then clears them */
 
 int port_platform_init(void)
 {
@@ -401,11 +425,12 @@ static void screenshot(int w, int h)
 /* the end of a frame (pvr.c's render start): draw, show, read the controller */
 void port_boot_step(void) __attribute__((weak));   /* boot.c, where a game has one: its debug step, once a frame */
 
-void port_frame_end(void)
+static void present_frame(const uint16_t *pixels, int rows)
 {
     unsigned game = port_host_fp_enter();
     if (port_boot_step)
         port_boot_step();
+#if GAME_NL_LIST_PTRS
     {
         /* PORT_DEBUG_LISTS: each list's lowest and highest pointer at frame ends, every 600 frames (a buffer that is not
            reset each scene shows as a lowest value that climbs) */
@@ -430,14 +455,17 @@ void port_frame_end(void)
             }
         }
     }
+#endif
     SDL_Event e;
     extern int port_dump_polys;
     while (SDL_PollEvent(&e))
         if (e.type == SDL_EVENT_KEY_DOWN && e.key.scancode == SDL_SCANCODE_F12)
         {
+            port_dump_polys = 1;
+#if GAME_NL_LIST_PTRS
             extern int port_dump_models;
-            port_dump_polys = 1;           /* F12: the next frame's polygons to polys.txt (pvr.c), models to models.txt */
             port_dump_models = 1;
+#endif
         }
         else if (e.type == SDL_EVENT_QUIT) {
             fprintf(stderr, PORT_NAME ": window closed after %lu frames\n", port_frames);
@@ -446,7 +474,10 @@ void port_frame_end(void)
     if (window) {
         int w, h;
         SDL_GetWindowSizeInPixels(window, &w, &h);
-        port_render_frame(w, h);
+        if (pixels)
+            port_render_rgb565(w, h, pixels, rows);
+        else
+            port_render_frame(w, h);
         if (port_shot_file && port_shot_every && port_frames % port_shot_every == 0)
             screenshot(w, h);
         else if (port_shot_file && !port_shot_every && port_frames == port_shot_frame) {
@@ -456,10 +487,32 @@ void port_frame_end(void)
         SDL_GL_SwapWindow(window);
     }
     read_controller();
+#if GAME_NL_LIST_PTRS
     extern void port_models_frame_end(void);
     port_models_frame_end();
+#endif
     port_frames++;
     port_host_fp_leave(game);
     extern void port_vmu_deliver(void);
     port_vmu_deliver();
+}
+
+void port_frame_end(void)
+{
+    present_frame(NULL, 0);
+}
+
+int __real_kmyCopyToFrameBuffer(uint32_t offset, uint32_t source, uint32_t size);
+
+int __wrap_kmyCopyToFrameBuffer(uint32_t offset, uint32_t source, uint32_t size)
+{
+    int result = __real_kmyCopyToFrameBuffer(offset, source, size);
+    /* Rayman's startup vignettes are whole 640-wide RGB565 images written
+       directly to the display buffer with no polygon render to present them. */
+    const unsigned row_bytes = 640 * sizeof(uint16_t);
+    const unsigned vram_size = 8 * 1024 * 1024;
+    if (result == 0 && size >= row_bytes * 476 && size <= row_bytes * 556 &&
+        size % row_bytes == 0 && offset <= vram_size - size)
+        present_frame((const uint16_t *)(uintptr_t)(0xA5000000u + offset), size / row_bytes);
+    return result;
 }
