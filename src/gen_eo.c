@@ -1,0 +1,92 @@
+/* Straight-line functions with calls and guards (batch gen_eo): generated from the code and checked by tests. Calls are
+   to the game or library function at the address, with the arguments in r4-r7 and fr4-fr11 as set. */
+
+struct o0_short { short v; };
+struct oC_short { char p[0xC]; short v; };
+int FUN_8c05bae0(int a4, int a5, int a6, int a7);
+
+int FUN_8c05bae0(int a4, int a5, int a6, int a7)
+{
+
+    register int R2;
+    register int R3;
+    register float F2;
+    register float F3;
+    register int T_;
+    register int FPUL_;
+    register int v0_0;
+    register int v0_1;
+    register int v0_2;
+    register int v0_3;
+    register int v0_4;
+    register int v0_5;
+    register int v0_6;
+    register int v0_7;
+    register float w0_0;
+    register float w0_1;
+    register float w0_2;
+    v0_1 = a4;
+    v0_2 = a5;
+    v0_4 = a6;
+    v0_0 = a7;
+    v0_5 = (0x8C2E2540);
+    if ((((((struct o0_short *)0x8C0C879C)->v)) != 0)) goto L_8C05BAF6;
+    *(unsigned int *)((v0_5 + 0x0)) = 0x1001;
+    L_8C05BBEC:;
+    v0_6 = (0x7FFF);
+    L_8C05BC28:;
+    return v0_6;
+    L_8C05BAF6:;
+    v0_3 = ((short)v0_1);
+    if (((int)(short)v0_1 < 0)) goto L_8C05BB02;
+    if (!(((int)v0_3 <= (int)0xB))) goto L_8C05BB02;
+    if ((((unsigned short)((((struct oC_short *)0x8C0C879C)->v)) & ((int)0x1 << (int)v0_3)) != 0)) goto L_8C05BB20;
+    *(unsigned int *)((v0_5 + 0x0)) = 0x1002;
+    goto L_8C05BBEC;
+    L_8C05BB02:;
+    *(unsigned int *)((v0_5 + 0x0)) = 0x1005;
+    goto L_8C05BBEC;
+    L_8C05BB20:;
+    v0_6 = (0x8C2E2574);
+    v0_7 = ((short)v0_4);
+    v0_3 = (((short)v0_1 << 2));
+    if (((int)(short)v0_4 <= (int)(unsigned short)(*(short *)(((0xE + (*(int *)((((short)v0_1 << 2) + 0x8C2E2574)))) + 0x0))))) goto L_8C05BB60;
+    *(unsigned int *)((v0_5 + 0x0)) = 0x100B;
+    goto L_8C05BBEC;
+    L_8C05BB60:;
+    v0_1 = *(short *)(((0xC + (*(int *)((v0_3 + v0_6)))) + 0x0));
+    v0_6 = ((short)v0_2);
+    v0_5 = (0x8C2E2544);
+    v0_1 = ((((((unsigned short)v0_1 - v0_7) << 1) + ((unsigned short)v0_1 - v0_7)) << 2));
+    v0_4 = (0x8C2E25A4);
+    w0_0 = ((1.0f + 1.0f));
+    if (((short)v0_2 == 1)) goto L_8C05BB8E;
+    if ((v0_6 == 2)) goto L_8C05BBB6;
+    goto L_8C05BBEC;
+    L_8C05BBB6:;
+    v0_2 = *(int *)((v0_5 + v0_3));
+    v0_5 = *(short *)(((0x16 + v0_2) + 0x0));
+    v0_6 = *(short *)(((0x14 + v0_2) + 0x0));
+    w0_1 = (float)(*(short *)(((0xA + ((*(int *)((v0_4 + v0_3))) + v0_1)) + 0x0)));
+    v0_1 = (v0_5);
+    v0_2 = (v0_6);
+    w0_1 = w0_1;
+    FPUL_ = ((v0_5 - v0_6));
+    L_8C05BBDA:;
+    w0_2 = (((float)(v0_2 + v0_1) / w0_0));
+    w0_0 = (((float)FPUL_ / w0_0));
+    FPUL_ = ((v0_2 + v0_1));
+    *(float *)((v0_0 + 0x0)) = ((w0_1 - w0_2) / w0_0);
+    v0_6 = (0x0);
+    goto L_8C05BC28;
+    L_8C05BB8E:;
+    v0_2 = *(int *)((v0_5 + v0_3));
+    v0_5 = *(short *)(((0xE + v0_2) + 0x0));
+    v0_6 = *(short *)(((0xC + v0_2) + 0x0));
+    w0_1 = (float)(*(short *)(((0x8 + ((*(int *)((v0_4 + v0_3))) + v0_1)) + 0x0)));
+    v0_1 = (v0_5);
+    v0_2 = (v0_6);
+    w0_1 = w0_1;
+    FPUL_ = ((v0_5 - v0_6));
+    goto L_8C05BBDA;
+}

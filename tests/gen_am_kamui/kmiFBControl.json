@@ -1,0 +1,139 @@
+{
+ "dev": [
+  {
+   "about": "rescue: empty case",
+   "regs": {}
+  },
+  {
+   "about": "directed: flips 8C0D301E (not taken)",
+   "regs": {},
+   "poke": {
+    "8C2EF0C8": "01000000"
+   }
+  },
+  {
+   "about": "directed: flips 8C0D3040 (taken)",
+   "regs": {
+    "r5": "00000001"
+   }
+  },
+  {
+   "about": "directed: flips 8C0D30E4 (taken)",
+   "regs": {
+    "r4": "00000003"
+   }
+  },
+  {
+   "about": "directed: flips 8C0D321E (taken)",
+   "regs": {},
+   "poke": {
+    "8C2EF0C8": "20000000"
+   }
+  },
+  {
+   "about": "directed: flips 8C0D3048 (not taken)",
+   "regs": {
+    "r5": "00000001"
+   },
+   "poke": {
+    "8C2EF0C8": "ffffffff"
+   }
+  },
+  {
+   "about": "directed: flips 8C0D30DA (not taken)",
+   "regs": {},
+   "poke": {
+    "8C0F3620": "20000000"
+   }
+  },
+  {
+   "about": "directed: flips 8C0D31AE (not taken)",
+   "regs": {},
+   "poke": {
+    "8C2EF0C8": "0c000000"
+   }
+  },
+  {
+   "about": "directed: flips 8C0D32CC (not taken)",
+   "regs": {
+    "r5": "00000001"
+   },
+   "poke": {
+    "8C2EF0C8": "60000000"
+   }
+  },
+  {
+   "about": "directed: flips 8C0D32E4 (taken)",
+   "regs": {
+    "r5": "00000001"
+   },
+   "poke": {
+    "8C2EF0C8": "00000080"
+   }
+  }
+ ],
+ "holdout": [
+  {
+   "about": "rescue: empty case",
+   "regs": {}
+  },
+  {
+   "about": "directed: flips 8C0D3028 (taken)",
+   "regs": {},
+   "poke": {
+    "8C2EF0C8": "2c000000"
+   }
+  },
+  {
+   "about": "directed: flips 8C0D30D2 (taken)",
+   "regs": {},
+   "poke": {
+    "8C0F3620": "00000000"
+   }
+  },
+  {
+   "about": "directed: flips 8C0D30F0 (not taken)",
+   "regs": {
+    "r4": "00000001"
+   }
+  },
+  {
+   "about": "directed: flips 8C0D3456 (taken)",
+   "regs": {},
+   "poke": {
+    "8C2EF0C8": "42000000"
+   }
+  },
+  {
+   "about": "directed: flips 8C0D30D6 (not taken)",
+   "regs": {},
+   "poke": {
+    "8C0F3620": "18000000"
+   }
+  },
+  {
+   "about": "directed: flips 8C0D30FC (not taken)",
+   "regs": {
+    "r4": "00000002"
+   }
+  },
+  {
+   "about": "directed: flips 8C0D32C4 (not taken)",
+   "regs": {
+    "r5": "00000001"
+   },
+   "poke": {
+    "8C2EF0C8": "64000000"
+   }
+  },
+  {
+   "about": "directed: flips 8C0D32D8 (not taken)",
+   "regs": {
+    "r5": "00000001"
+   },
+   "poke": {
+    "8C2EF0C8": "24000000"
+   }
+  }
+ ]
+}

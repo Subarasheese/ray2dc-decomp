@@ -1,0 +1,16 @@
+{
+ "dev": [
+  {
+   "about": "shutdown flag clear",
+   "regs": {}
+  }
+ ],
+ "holdout": [
+  {
+   "about": "shutdown flag set",
+   "poke": {
+    "8C0C44E8": "01000000"
+   }
+  }
+ ]
+}

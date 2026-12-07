@@ -1,0 +1,65 @@
+{
+ "dev": [
+  {
+   "about": "rescue: empty case",
+   "regs": {}
+  },
+  {
+   "about": "directed: flips 8C0E4D0A (taken)",
+   "regs": {},
+   "poke": {
+    "0000002E": "01"
+   }
+  },
+  {
+   "about": "directed: flips 8C0E4DE0 (taken)",
+   "regs": {},
+   "poke": {
+    "000010C4": "01000000"
+   }
+  },
+  {
+   "about": "directed: flips 8C0E4ED2 (taken)",
+   "regs": {},
+   "poke": {
+    "0DFFFF04": "01000000"
+   }
+  },
+  {
+   "about": "directed: flips 8C0E4E9A (taken)",
+   "regs": {},
+   "poke": {
+    "000010C4": "01000000",
+    "0DFFFF04": "01000000"
+   }
+  }
+ ],
+ "holdout": [
+  {
+   "about": "rescue: empty case",
+   "regs": {}
+  },
+  {
+   "about": "directed: flips 8C0E4D50 (taken)",
+   "regs": {},
+   "poke": {
+    "000010CC": "01000000"
+   }
+  },
+  {
+   "about": "directed: flips 8C0E4E56 (taken)",
+   "regs": {
+    "r7": "00000001"
+   }
+  },
+  {
+   "about": "directed: flips 8C0E4E04 (taken)",
+   "regs": {
+    "r7": "00000001"
+   },
+   "poke": {
+    "000010C4": "01000000"
+   }
+  }
+ ]
+}

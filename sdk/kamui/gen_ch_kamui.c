@@ -1,0 +1,197 @@
+/* Straight-line functions with calls and guards (batch gen_ch): generated from the code and checked by tests. Calls are
+   to the game or library function at the address, with the arguments in r4-r7 and fr4-fr11 as set. */
+
+typedef struct { int w[2]; } Stk2;
+struct o0_float { float v; };
+struct o0_int { int v; };
+struct o0_uchar { unsigned char v; };
+struct o0_uint { unsigned int v; };
+struct o1_uchar { char p[0x1]; unsigned char v; };
+struct o10_float { char p[0x10]; float v; };
+struct o10_int { char p[0x10]; int v; };
+struct o14_float { char p[0x14]; float v; };
+struct o14_int { char p[0x14]; int v; };
+struct o14_uint { char p[0x14]; unsigned int v; };
+struct o17C_uchar { char p[0x17C]; unsigned char v; };
+struct o18_int { char p[0x18]; int v; };
+struct o1C_int { char p[0x1C]; int v; };
+struct o1C_uchar { char p[0x1C]; unsigned char v; };
+struct o2_uchar { char p[0x2]; unsigned char v; };
+struct o20_float { char p[0x20]; float v; };
+struct o24_int { char p[0x24]; int v; };
+struct o2C_short { char p[0x2C]; short v; };
+struct o30_uint { char p[0x30]; unsigned int v; };
+struct o4_float { char p[0x4]; float v; };
+struct o4_int { char p[0x4]; int v; };
+struct o4_uint { char p[0x4]; unsigned int v; };
+struct o500_uint { char p[0x500]; unsigned int v; };
+struct o54_int { char p[0x54]; int v; };
+struct o58_uint { char p[0x58]; unsigned int v; };
+struct o60_int { char p[0x60]; int v; };
+struct o60_uint { char p[0x60]; unsigned int v; };
+struct o68_int { char p[0x68]; int v; };
+struct o72_short { char p[0x72]; short v; };
+struct o8_float { char p[0x8]; float v; };
+struct o8_int { char p[0x8]; int v; };
+struct o8_uint { char p[0x8]; unsigned int v; };
+struct o830_int { char p[0x830]; int v; };
+struct o88_float { char p[0x88]; float v; };
+struct o8C_float { char p[0x8C]; float v; };
+struct o90_float { char p[0x90]; float v; };
+struct o94_float { char p[0x94]; float v; };
+struct o98_float { char p[0x98]; float v; };
+struct o9C_float { char p[0x9C]; float v; };
+struct o9C_uchar { char p[0x9C]; unsigned char v; };
+struct o9D_uchar { char p[0x9D]; unsigned char v; };
+struct o9E_uchar { char p[0x9E]; unsigned char v; };
+struct oA0_int { char p[0xA0]; int v; };
+struct oC_float { char p[0xC]; float v; };
+struct oC_int { char p[0xC]; int v; };
+struct oC_uint { char p[0xC]; unsigned int v; };
+struct oE8_float { char p[0xE8]; float v; };
+struct oEC_float { char p[0xEC]; float v; };
+struct oF0_float { char p[0xF0]; float v; };
+struct oF4_float { char p[0xF4]; float v; };
+extern int FUN_0c187a88();
+int ERM_fn_vClearLastError(void);
+int ERM_fn_vUpdateLastError(int, int, int, int, int, int, int, int, int, int);
+int FUN_8c0132c4(int);
+int POS_fn_vSetRotationMatrix(int, int, int, int);
+int POS_fn_vGetRotationVector(int, int, int, int);
+int POS_fn_vGetTranslationVector(int, int);
+int erase_association(int);
+int get_param_objet(int, int, int, int, int, int);
+int SND_fn_lSendRequestSound(int, int, int, int, int);
+int FUN_8c0199c4(int);
+int FUN_8c01a7e0(int, int, int, int, float, float, float);
+int FUN_8c022520(int, int, int, int, float);
+int FUN_8c027f00(int, int, float, float, float, float, float);
+int FUN_8c0399d8(void);
+int fn_v3dDataSetUserEventFlag(int, int, int, int);
+int FUN_8c046e40(int, int, int, int);
+int FUN_8c047e8c(int, int);
+int FUN_8c048160(int, int, int);
+int FUN_8c04f812(void);
+int fn_vKillEngineObjectOrAlwaysByPointer(int);
+int PLA_fn_vRefreshGlobalMatrixUnderCharacter(int);
+int FUN_8c05689e(int);
+int FUN_8c0568e0(int, int);
+int FUN_8c05a3fa(int);
+int FUN_8c05a716(int);
+float FUN_8c05e55c(int, int);
+int FUN_8c05e6ea(int, int);
+int FUN_8c05e7e8(int, int, int, int);
+int SND_fn_bSetParamSnd(int, int);
+extern int SND_fn_vStopSnd();
+int SND_fn_vStopTransitionSnd(int);
+int SND_fn_rGetRandomSnd(int);
+int SND_fn_vEnterCriticalSectionThreadSnd_(void);
+int SND_fn_vQuitCriticalSectionThreadSnd(void);
+int SND_fn_vMouchardThreadsnd(void);
+int FUN_8c063d46(int, int);
+int FUN_8c064e90(int);
+int FUN_8c0686b8(int, int, int);
+int FUN_8c0686d0(void);
+int FUN_8c0687c0(int);
+int fn_p_stOperatorGetPerso(int, int, int, int);
+int FUN_8c07275c(int, int, int, int);
+int fn_ucSetDsgVar(int, int, int, int);
+int fn_vSetProcedureActionReturn(int);
+int FUN_8c073bbe(int, int, int, int);
+int FUN_8c073c22(int, int, int, int, int);
+int FUN_8c073c8e(int, int, int, int);
+int FUN_8c076800(int, int);
+int FUN_8c0809b0(int, int, int);
+int FUN_8c080b60(int);
+int FUN_8c08202c(int, int);
+int FUN_8c087f46(int);
+int FUN_8c09e064(int);
+int FUN_8c09e160(int);
+int FUN_8c09e53e(int);
+int FUN_8c09ea62(int);
+int FUN_8c0a0b96(int);
+int FUN_8c0a291a(int);
+extern int _builtin_get_imask(void);
+extern void _builtin_set_imask(int);
+int _mult64(int, int, int, int);
+int _pow10(int, int, int);
+int _rnd(int, int);
+int gdFsGetStat(int);
+int gdFsGetTransStat(int);
+int kmyMemCopy(int, int, int);
+int sprintf(int, int, int, int, int, int);
+int strncpy(int, int, int);
+int buIsReady(int);
+int CAM_fn_p_stGetBestPos(int a4, int a5, int a6, int a7);
+void FUN_8c039bc0(void);
+int _power(int a4, int a5, int a6, int a7);
+int FUN_8c01f000(int a4, int a5, int a6, float f4);
+int SND_pc_fn_pstCreateBankDescriptor(int a4, int a5);
+int FUN_8c05a9b2(int a4, int a5, int a6);
+int FUN_8c07d160(void);
+int fn_p_stGetCollisionWithCollideMaterial(int a4, int a5, int a6, int a7);
+float FUN_8c092146(int a4, int a5, float f4, float f5);
+int FUN_8c0a2ba6(int a4, int a5, int a6, float f4);
+int fn_p_stWorldMapProc(int a4, int a5, int a6, int a7);
+int fn_p_stKillPersoAndClearVariableProcedure(int a4, int a5, int a6, int a7);
+int SND_fn_vStopBeforeUnLoadResSnd(int a4, int a5, int a6, int a7);
+int GLI_xCreateLight(int a4, int a5);
+float MEC_fn_vDeleteClimbBackFace(int a4, int a5, int a6, int a7, float f4, float f5);
+int fn_p_stListZDDZDEProcedure(int a4, int a5, int a6, int a7);
+int FUN_8c034cfe(int a4, int a5, float f4);
+int fn_p_stAGOProcedure(int a4, int a5, int a6, int a7);
+int fn_vMicroAlloc(int a4);
+int FUN_8c080a20(int a4);
+int SND_fn_tdGetEffectiveResourceRandom(Stk2 s);
+int fn_vUpdateCurrentActivationForCharacter(int a4);
+int INT_fn_bDetectIntersectSegmentWithSphere(int a4, int a5, int a6, float f4);
+int fn_vPlayEvent(int a4, int a5, int a6);
+int syG2DmaOpen(int a4, int a5);
+int fn_vRajAllVolumeForLine(int a4);
+int FUN_8c065fca(void);
+int FUN_8c0e05e0(int a4, int a5);
+
+
+int FUN_8c0e05e0(int a4, int a5)
+{
+    int stk[9];
+    register int t1;
+    register int t2;
+    register int t4;
+    register int t6;
+    int t9;
+    int t11;
+
+    t1 = (((struct o4_int *)0x8C0F3BDC)->v);
+    *(unsigned int *)(((((int)stk + 0) + 0x4) + 0x0)) = ((((struct o0_int *)0x8C0F3BDC)->v));
+    *(unsigned int *)(((((int)stk + 0) + 0x4) + 0x4)) = t1;
+    t2 = (((struct oC_int *)0x8C0F3BDC)->v);
+    *(unsigned int *)(((((int)stk + 0) + 0x4) + 0x8)) = ((((struct o8_int *)0x8C0F3BDC)->v));
+    *(unsigned int *)(((((int)stk + 0) + 0x4) + 0xC)) = t2;
+    t4 = (((struct o14_int *)0x8C0F3BDC)->v);
+    *(unsigned int *)(((((int)stk + 0) + 0x4) + 0x10)) = ((((struct o10_int *)0x8C0F3BDC)->v));
+    *(unsigned int *)(((((int)stk + 0) + 0x4) + 0x14)) = t4;
+    t6 = (((struct o1C_int *)0x8C0F3BDC)->v);
+    *(unsigned int *)(((((int)stk + 0) + 0x4) + 0x18)) = ((((struct o18_int *)0x8C0F3BDC)->v));
+    *(unsigned int *)(((((int)stk + 0) + 0x4) + 0x1C)) = t6;
+    if (((*(int *)((a4 + 0x4))) & 0x179F8) == 0) {
+        return 0xA;
+    }
+    t9 = *(int *)((a4 + 0x0));
+    *(unsigned int *)(((int)stk + 0)) = (a5 & 0x1);
+    *(unsigned int *)((a4 + 0x0)) = (((a5 & 0x1) << 2) | (t9 & 0xFFFFFFFB));
+    if (((*(int *)((a4 + 0x4))) & 0x180) != 0) {
+        t11 = *(int *)((a4 + 0x0));
+        *(unsigned int *)((a4 + 0x0)) = (((int)0x1 << (int)((*(int *)(((((((unsigned int)((unsigned int)(0x30 & t11) >> 2) >> 1) | (*(int *)(((int)stk + 0)))) << 2) + (((int)stk + 0) + 0x4)) + 0x0))) + 0x8)) | (t11 & 0xFFFF80FF));
+        if ((((*(int *)((a4 + 0x0))) & 0x200) != 0) && ((0x7F00 & t9) == 0x400)) {
+            *(unsigned int *)(((int)stk + 0)) = a4;
+            kmyMemCopy(((*(int *)(((int)stk + 0))) + 0x10), (a4 + 0x20), 0x10);
+        } else {
+            if ((((*(int *)((a4 + 0x0))) & 0x400) != 0) && ((0x7F00 & t9) == 0x200)) {
+                *(unsigned int *)(((int)stk + 0)) = a4;
+                kmyMemCopy(((*(int *)(((int)stk + 0))) + 0x20), (a4 + 0x10), 0x10);
+            }
+        }
+    }
+    return 0x0;
+}

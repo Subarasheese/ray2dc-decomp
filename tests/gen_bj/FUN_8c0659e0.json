@@ -1,0 +1,286 @@
+{
+ "dev": [
+  {
+   "about": "case 1",
+   "poke": {},
+   "regs": {
+    "r4": "FFFFFE80"
+   }
+  },
+  {
+   "about": "case 0",
+   "poke": {},
+   "regs": {
+    "r4": "FFFFFF04"
+   }
+  },
+  {
+   "about": "case 3",
+   "poke": {},
+   "regs": {
+    "r4": "FFFFFF41"
+   }
+  },
+  {
+   "about": "case 4",
+   "poke": {},
+   "regs": {
+    "r4": "00000000"
+   }
+  },
+  {
+   "about": "case 5",
+   "poke": {},
+   "regs": {
+    "r4": "FFFFFF09"
+   }
+  },
+  {
+   "about": "case 6",
+   "poke": {},
+   "regs": {
+    "r4": "FFFFFFFF"
+   }
+  },
+  {
+   "about": "case 10",
+   "poke": {},
+   "regs": {
+    "r4": "FFFFFF10"
+   }
+  },
+  {
+   "about": "case 13",
+   "poke": {},
+   "regs": {
+    "r4": "FFFFFF0B"
+   }
+  },
+  {
+   "about": "case 14",
+   "poke": {},
+   "regs": {
+    "r4": "FFFFFF08"
+   }
+  },
+  {
+   "about": "case 21",
+   "poke": {},
+   "regs": {
+    "r4": "FFFFFF21"
+   }
+  },
+  {
+   "about": "case 22",
+   "poke": {},
+   "regs": {
+    "r4": "FFFFFF0A"
+   }
+  },
+  {
+   "about": "case 26",
+   "poke": {},
+   "regs": {
+    "r4": "FFFFFF00"
+   }
+  },
+  {
+   "about": "case 45",
+   "poke": {},
+   "regs": {
+    "r4": "FFFFFF05"
+   }
+  },
+  {
+   "about": "case 52",
+   "poke": {},
+   "regs": {
+    "r4": "FFFFFF40"
+   }
+  },
+  {
+   "about": "case 57",
+   "poke": {},
+   "regs": {
+    "r4": "FFFFFF03"
+   }
+  },
+  {
+   "about": "case 78",
+   "poke": {},
+   "regs": {
+    "r4": "FFFFFF20"
+   }
+  },
+  {
+   "about": "case 114",
+   "poke": {},
+   "regs": {
+    "r4": "FFFFFF06"
+   }
+  },
+  {
+   "about": "case 7",
+   "poke": {},
+   "regs": {
+    "r4": "FFFFFF07"
+   }
+  },
+  {
+   "about": "directed: flips 8C0659FE (taken)",
+   "poke": {},
+   "regs": {
+    "r4": "FFFFFF81"
+   }
+  },
+  {
+   "about": "directed: flips 8C065A10 (taken)",
+   "poke": {},
+   "regs": {
+    "r4": "FFFFFF01"
+   }
+  }
+ ],
+ "holdout": [
+  {
+   "about": "case 41",
+   "poke": {},
+   "regs": {
+    "r4": "FFFFFEFF"
+   }
+  },
+  {
+   "about": "case 70",
+   "poke": {},
+   "regs": {
+    "r4": "FFFFFE08"
+   }
+  },
+  {
+   "about": "case 37",
+   "poke": {},
+   "regs": {
+    "r4": "FFFFFEFF"
+   }
+  },
+  {
+   "about": "case 74",
+   "poke": {},
+   "regs": {
+    "r4": "80000000"
+   }
+  },
+  {
+   "about": "case 108",
+   "poke": {},
+   "regs": {
+    "r4": "FFFFFF0B"
+   }
+  },
+  {
+   "about": "case 53",
+   "poke": {},
+   "regs": {
+    "r4": "FFFFFE0A"
+   }
+  },
+  {
+   "about": "case 69",
+   "poke": {},
+   "regs": {
+    "r4": "000000FA"
+   }
+  },
+  {
+   "about": "case 111",
+   "poke": {},
+   "regs": {
+    "r4": "0000007F"
+   }
+  },
+  {
+   "about": "case 62",
+   "poke": {},
+   "regs": {
+    "r4": "FFFFFE0A"
+   }
+  },
+  {
+   "about": "case 64",
+   "poke": {},
+   "regs": {
+    "r4": "FFFFFF22"
+   }
+  },
+  {
+   "about": "case 97",
+   "poke": {},
+   "regs": {
+    "r4": "FFFFFF09"
+   }
+  },
+  {
+   "about": "case 88",
+   "poke": {},
+   "regs": {
+    "r4": "40000000"
+   }
+  },
+  {
+   "about": "case 80",
+   "poke": {},
+   "regs": {
+    "r4": "FFFFFE20"
+   }
+  },
+  {
+   "about": "case 116",
+   "poke": {},
+   "regs": {
+    "r4": "0000007E"
+   }
+  },
+  {
+   "about": "case 100",
+   "poke": {},
+   "regs": {
+    "r4": "000000FA"
+   }
+  },
+  {
+   "about": "case 48",
+   "poke": {},
+   "regs": {
+    "r4": "40000000"
+   }
+  },
+  {
+   "about": "case 28",
+   "poke": {},
+   "regs": {
+    "r4": "FFFFFF41"
+   }
+  },
+  {
+   "about": "case 72",
+   "poke": {},
+   "regs": {
+    "r4": "4E6E6B28"
+   }
+  },
+  {
+   "about": "directed: flips 8C065A06 (taken)",
+   "poke": {},
+   "regs": {
+    "r4": "FFFFFF83"
+   }
+  },
+  {
+   "about": "directed: flips 8C065AA6 (taken)",
+   "poke": {},
+   "regs": {
+    "r4": "FFFF0000"
+   }
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "dev": [
+  {
+   "about": "operation status 0, payload 1",
+   "regs": {
+    "r5": "00000001"
+   },
+   "poke": {
+    "8C2D20D0": "00000000"
+   },
+   "calls": [
+    {
+     "r0": "00000000"
+    },
+    {
+     "r0": "00000000"
+    }
+   ]
+  },
+  {
+   "about": "operation status -1, payload 2",
+   "regs": {
+    "r5": "00000002"
+   },
+   "poke": {
+    "8C2D20D0": "ffffffff"
+   },
+   "calls": [
+    {
+     "r0": "00000000"
+    },
+    {
+     "r0": "00000000"
+    }
+   ]
+  },
+  {
+   "about": "operation status -1, payload 4",
+   "regs": {
+    "r5": "00000004"
+   },
+   "poke": {
+    "8C2D20D0": "ffffffff"
+   },
+   "calls": [
+    {
+     "r0": "00000000"
+    },
+    {
+     "r0": "00000000"
+    }
+   ]
+  },
+  {
+   "about": "operation status -1, payload 6",
+   "regs": {
+    "r5": "00000006"
+   },
+   "poke": {
+    "8C2D20D0": "ffffffff"
+   },
+   "calls": [
+    {
+     "r0": "00000000"
+    },
+    {
+     "r0": "00000000"
+    }
+   ]
+  }
+ ],
+ "holdout": [
+  {
+   "about": "operation status -1, payload 0",
+   "regs": {
+    "r5": "00000000"
+   },
+   "poke": {
+    "8C2D20D0": "ffffffff"
+   },
+   "calls": [
+    {
+     "r0": "00000000"
+    },
+    {
+     "r0": "00000000"
+    }
+   ]
+  },
+  {
+   "about": "operation status 1, payload 3",
+   "regs": {
+    "r5": "00000003"
+   },
+   "poke": {
+    "8C2D20D0": "01000000"
+   },
+   "calls": [
+    {
+     "r0": "00000000"
+    },
+    {
+     "r0": "00000000"
+    }
+   ]
+  },
+  {
+   "about": "operation status 5, payload 5",
+   "regs": {
+    "r5": "00000005"
+   },
+   "poke": {
+    "8C2D20D0": "05000000"
+   },
+   "calls": [
+    {
+     "r0": "00000000"
+    },
+    {
+     "r0": "00000000"
+    }
+   ]
+  },
+  {
+   "about": "operation status 2, payload 7",
+   "regs": {
+    "r5": "00000007"
+   },
+   "poke": {
+    "8C2D20D0": "02000000"
+   },
+   "calls": [
+    {
+     "r0": "00000000"
+    },
+    {
+     "r0": "00000000"
+    }
+   ]
+  }
+ ]
+}

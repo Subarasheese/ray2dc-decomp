@@ -1,0 +1,645 @@
+644 candidates
+8c010284  after FUN_8c010130             pointed to from 8c010280
+8c0102b0  after FUN_8c0102a4             pointed to from 8c01031c
+8c01031c  after FUN_8c0102b8             pointed to from 8c010318
+8c010328  after FUN_8c0102b8             pointed to from 8c010304
+8c01032c  after FUN_8c0102b8             pointed to from 8c010308
+8c01039c  after FUN_8c010334             pointed to from 8c010384
+8c010860  after FUN_8c0106c2             pointed to from 8c0109a0
+8c010e80  after FUN_8c010d92             pointed to from 8c010f64
+8c011000  after FUN_8c010fa0             function start; pointed to from 8c011068
+8c0139c0  after FUN_8c0138e0             pointed to from 8c013cec
+8c017928  after fn_rGetDeTune             pointed to from 8c0c4490; pointed to from 8c0c4494; pointed to from 8c0c4498; pointed to from 8c0c44
+8c01792c  after fn_rGetDeTune             pointed to from 8c0c44a8
+8c017930  after fn_rGetDeTune             pointed to from 8c0c44ac
+8c017948  after fn_rGetDeTune             pointed to from 8c0c44b0
+8c01794c  after fn_rGetDeTune             pointed to from 8c0c44b4
+8c017950  after fn_rGetDeTune             pointed to from 8c0c44b8
+8c017962  after fn_rGetDeTune             pointed to from 8c0c44bc
+8c017974  after fn_rGetDeTune             pointed to from 8c0c44c0
+8c017986  after fn_rGetDeTune             pointed to from 8c017a90
+8c01798a  after fn_rGetDeTune             leaf: pool load + rts; pointed to from 8c017a94
+8c017990  after fn_rGetDeTune             pointed to from 8c017a98
+8c0179c0  after fn_rGetDeTune             pointed to from 8c0c44c4; pointed to from 8c0c44c8; pointed to from 8c0c44cc; pointed to from 8c0c44
+8c0179ca  after fn_rGetDeTune             pointed to from 8c0c44dc
+8c018f16  after FUN_8c018d80             pointed to from 8c0754ec
+8c01d322  after FUN_8c01bb4a             pointed to from 8c05ce44
+8c021ca0  after FUN_8c021a40             pointed to from 8c02202c
+8c0264c2  after FUN_8c026320             pointed to from 8c048dd8, inside FUN_8c026320 (merged?); pointed to from 8c096c50, inside FUN_8c0263
+8c0295a2  after fn_p_stAlw_IsMine             pointed to from 8c0c9aa8
+8c0296b6  after FUN_8c029684             pointed to from 8c0c9a30; pointed to from 8c0c9aa0
+8c0296e0  after FUN_8c029684             function start; pointed to from 8c0cacd8; pointed to from 8c0cace0
+8c02fc6a  after FUN_8c02fc50             pointed to from 8c0cb330
+8c02fc84  after FUN_8c02fc50             pointed to from 8c0cb338
+8c02fc9e  after FUN_8c02fc50             pointed to from 8c0cb340
+8c02fcb8  after FUN_8c02fc50             pointed to from 8c0cb348
+8c031938  after fn_p_stSoundProcedure             pointed to from 8c0cab40; pointed to from 8c0cab48; pointed to from 8c0cab50; pointed to from 8c0cab
+8c0319ba  after fn_p_stKeyboardProcedure             pointed to from 8c0ca978
+8c032540  after fn_p_stMenuAndVignetteProcedure             pointed to from 8c0ca918
+8c032544  after fn_p_stMenuAndVignetteProcedure             pointed to from 8c0ca920
+8c0329e0  after fn_p_stLoopKeyWord             pointed to from 8c0ca9d0
+8c032a8a  after fn_p_stBreakKeyword             pointed to from 8c0ca8e8; pointed to from 8c0ca8f0; pointed to from 8c0ca8f8; pointed to from 8c0ca9
+8c036df2  after FUN_8c036cee             pointed to from 8c0b0028
+8c036e42  after FUN_8c036cee             pointed to from 8c071bdc
+8c0385c0  after FUN_8c03853e             pointed to from 8c0386b4
+8c0385e6  after FUN_8c0385d8             pointed to from 8c0386bc
+8c0385ea  after FUN_8c0385d8             pointed to from 8c0386c4
+8c038880  after FUN_8c038780             pointed to from 8c07a990
+8c038d02  after FUN_8c038bec             pointed to from 8c087138
+8c038d04  after FUN_8c038bec             pointed to from 8c0953c4
+8c038d08  after FUN_8c038bec             pointed to from 8c051c9c; pointed to from 8c06b1e8
+8c038d1c  after FUN_8c038bec             pointed to from 8c04e2c0
+8c039118  after FUN_8c038e80             pointed to from 8c0299ac
+8c046360  after fn_vBrainCopyClone             pointed to from 8c058628
+8c0474b8  after FUN_8c0474b4             pointed to from 8c04e764
+8c047920  after fn_vLoadEngineClock             pointed to from 8c0c3f04
+8c04a8cc  after FUN_8c04a8c0             pointed to from 8c04e524
+8c04cbb2  after FUN_8c04cbaa             pointed to from 8c04ccac
+8c04efe0  after FUN_8c04ee88             function start; pointed to from 8c04f668
+8c04f162  after FUN_8c04f0e0             pointed to from 8c04f680
+8c04f436  after GAM_pc_RetObjetInfoAnim             pointed to from 8c04f6a8
+8c04f43a  after GAM_pc_RetObjetInfoAnim             pointed to from 8c04f6ac
+8c04f480  after GAM_pc_RetObjetInfoAnim             pointed to from 8c04f6b0
+8c04f484  after GAM_pc_RetObjetInfoAnim             pointed to from 8c04f6b4
+8c04f488  after GAM_pc_RetObjetInfoAnim             pointed to from 8c04f6b8
+8c04f48c  after GAM_pc_RetObjetInfoAnim             pointed to from 8c04f6bc
+8c04f490  after GAM_pc_RetObjetInfoAnim             pointed to from 8c04f6c0
+8c04f4dc  after RetObjetSonoreExtraCoefMusic             pointed to from 8c04f6c8
+8c04f4e0  after RetObjetSonoreExtraCoefMusic             pointed to from 8c04f6cc
+8c04f4f4  after GAM_pc_RetObjetInfoMusic             function start; pointed to from 8c04f6e0
+8c0500c8  after FUN_8c050060             pointed to from 8c05033c
+8c05146c  after fn_vMSSoundSetBackGroundDistance             pointed to from 8c04f6e4
+8c05180c  after fn_vMSWayDesinit             function start; pointed to from 8c0c3f18
+8c055a58  after fn_vSectInfoDesinit             pointed to from 8c0c3f48
+8c058bfa  after fn_vUpdateCurrentActivationForCharacter             pointed to from 8c058c80
+8c05a280  after fn_lGetZdxListNumberOfElements             pointed to from 8c04e724
+8c05a520  after FUN_8c05a4c0             pointed to from 8c014d40
+8c05a5a0  after FUN_8c05a4c0             pointed to from 8c014d48
+8c05e686  after FUN_8c05e670             pointed to from 8c014e04
+8c060be0  after SND_fn_vResumeAllSnd             function start; pointed to from 8c0191b8
+8c060c38  after SND_fn_bIsMusicPlayingSound       pointed to from 8c019240
+8c060c3e  after SND_fn_bIsMusicPlayingSound       pointed to from 8c019244
+8c060f64  after SND_fn_vPauseTransitionSnd             function start; pointed to from 8c0191a8
+8c060f78  after SND_fn_vPauseTransitionSnd             function start; pointed to from 8c0191b0
+8c060f8c  after SND_fn_vPauseTransitionSnd             pointed to from 8c0190e0
+8c060f92  after SND_fn_vPauseTransitionSnd             pointed to from 8c0190e4
+8c06108a  after FUN_8c061000             pointed to from 8c019248
+8c061090  after FUN_8c061000             pointed to from 8c01924c
+8c0610e0  after FUN_8c061000             pointed to from 8c019250
+8c0611da  after SND_fn_tduGetLowestResourceSnd             pointed to from 8c0192e8
+8c0611e0  after SND_fn_tduGetLowestResourceSnd             pointed to from 8c0192ec
+8c0614e4  after FUN_8c0614e0             pointed to from 8c017c30
+8c0625b4  after FUN_8c062452             pointed to from 8c0ab31c
+8c062c5c  after FUN_8c062ba0             pointed to from 8c0971a0
+8c062c60  after FUN_8c062ba0             pointed to from 8c0971a8
+8c062da0  after FUN_8c062ca0             pointed to from 8c097120
+8c063388  after SND_fn_vMouchardThreadsnd             pointed to from 8c0191a4
+8c0633a0  after SND_fn_vMouchardThreadsnd             pointed to from 8c013a6c
+8c065e1c  after FUN_8c065dc0             pointed to from 8c065db4
+8c069680  after fn_p_stCode4VitesseHorizontaleDuPerso             pointed to from 8c0c9de0
+8c06b5c4  after fn_p_GetBooleanInArray             pointed to from 8c0ca3e8
+8c06b5c8  after fn_p_GetBooleanInArray             pointed to from 8c0ca3f0
+8c06b5d4  after fn_p_GetBooleanInArray             pointed to from 8c0ca3f8
+8c06b5e4  after fn_p_GetBooleanInArray             pointed to from 8c0ca400
+8c06b78c  after FUN_8c06b76a             pointed to from 8c0ca440
+8c06b866  after fn_p_stGetNbSlotsAvailable             pointed to from 8c0ca468; pointed to from 8c0ca470
+8c06ba00  after fn_p_stGetStdGameLimit             pointed to from 8c0ca4f8
+8c06bb80  after FUN_8c06ba0e             function start; pointed to from 8c0c9c38
+8c06c6f8  after fn_p_stLocalToGlobal             pointed to from 8c0c9da8; pointed to from 8c0c9db0; pointed to from 8c0c9db8; pointed to from 8c0c9d
+8c06d8ee  after fn_p_st_SPO_GetDrawFlag             pointed to from 8c0c9de8
+8c06dca0  after FUN_8c06dc18             function start; pointed to from 8c0cb598
+8c06f2a0  after fn_p_stFixePositionFade             pointed to from 8c06f404
+8c06f2ba  after fn_p_stFixePositionFade             pointed to from 8c06f400
+8c06f2d4  after fn_p_stFixePositionFade             pointed to from 8c06f408
+8c06f32e  after fn_p_stFixePositionFade             pointed to from 8c06f40c
+8c06f420  after fn_p_stSortArray             pointed to from 8c0cb4d0; pointed to from 8c0cb4d8
+8c06f690  after fn_p_stSetSoundVolume             function start; pointed to from 8c0cb508
+8c06fc00  after fn_p_stTextSuperImposed             function start; pointed to from 8c0cb838; pointed to from 8c0cb83c; pointed to from 8c0cb840; pointe
+8c07259a  after fn_ulSizeOfDsgVar             pointed to from 8c0c7798
+8c0725a6  after fn_ulSizeOfDsgVar             pointed to from 8c0c77b0
+8c0725cc  after fn_ulSizeOfDsgVar             pointed to from 8c0c7864
+8c0725fe  after FUN_8c0725e2             pointed to from 8c0c7804
+8c07260a  after FUN_8c0725e2             pointed to from 8c0c7810
+8c072640  after FUN_8c0725e2             pointed to from 8c0c77a4
+8c07264c  after FUN_8c0725e2             pointed to from 8c0c77e0
+8c072662  after FUN_8c0725e2             pointed to from 8c0c77d4
+8c072678  after FUN_8c0725e2             pointed to from 8c0c77ec
+8c072690  after FUN_8c0725e2             pointed to from 8c0c77bc
+8c07269a  after FUN_8c0725e2             pointed to from 8c0c7744
+8c0726a6  after FUN_8c0725e2             pointed to from 8c0c7750
+8c0726b2  after FUN_8c0725e2             pointed to from 8c0c775c
+8c0726c0  after FUN_8c0725e2             pointed to from 8c0c7768
+8c0726cc  after FUN_8c0725e2             pointed to from 8c0c7774
+8c0726da  after FUN_8c0725e2             pointed to from 8c0c7780
+8c0726e6  after FUN_8c0725e2             pointed to from 8c0c778c
+8c072796  after FUN_8c07275c             pointed to from 8c0c779c
+8c0727ac  after FUN_8c07275c             pointed to from 8c0c77b4
+8c0727c4  after FUN_8c07275c             pointed to from 8c0c7868
+8c072800  after FUN_8c07275c             pointed to from 8c0c77e4
+8c072808  after FUN_8c07275c             pointed to from 8c0c77d8
+8c07282e  after FUN_8c07281a             pointed to from 8c0c77f0
+8c072836  after FUN_8c07281a             pointed to from 8c0c7808
+8c07283e  after FUN_8c07281a             pointed to from 8c0c7814
+8c072846  after FUN_8c07281a             pointed to from 8c0c77a8
+8c072996  after FUN_8c072978             pointed to from 8c0c77fc
+8c072b68  after fn_p_stEvalMacro             pointed to from 8c0c7d18
+8c072b76  after fn_p_stEvalMacro             pointed to from 8c0c7d1c
+8c072c2c  after fn_p_stEvalDsgVarRef             pointed to from 8c0c7cc0
+8c072c3a  after fn_p_stEvalDsgVarRef             pointed to from 8c0c7cc8
+8c072c48  after fn_p_stEvalDsgVarRef             pointed to from 8c0c7cf4
+8c072c56  after fn_p_stEvalDsgVarRef             pointed to from 8c0c7d0c
+8c072c64  after fn_p_stEvalDsgVarRef             pointed to from 8c0c7cec
+8c072c72  after fn_p_stEvalDsgVarRef             pointed to from 8c0c7cf0
+8c072c80  after fn_p_stEvalDsgVarRef             pointed to from 8c0c7cc4
+8c072d68  after fn_p_stEvalConstantVector             pointed to from 8c0c7cf8
+8c072d76  after fn_p_stEvalConstantVector             pointed to from 8c0c7cd8; pointed to from 8c0c7d04
+8c072d84  after fn_p_stEvalConstantVector             pointed to from 8c0c7cdc
+8c072d92  after fn_p_stEvalConstantVector             pointed to from 8c0c7cd4
+8c072da2  after fn_p_stEvalConstantVector             pointed to from 8c0c7ce0
+8c072db0  after fn_p_stEvalConstantVector             pointed to from 8c0c7d08
+8c072dbe  after fn_p_stEvalConstantVector             pointed to from 8c0c7ce8
+8c072dcc  after fn_p_stEvalConstantVector             pointed to from 8c0c7cb0
+8c072dd8  after fn_p_stEvalConstantVector             pointed to from 8c0c7ca8
+8c072de6  after fn_p_stEvalConstantVector             pointed to from 8c0c7cac
+8c072e20  after fn_p_stEvalConstantVector             pointed to from 8c0c7d00
+8c072e2e  after fn_p_stEvalConstantVector             pointed to from 8c0c7cfc
+8c072e3c  after fn_p_stEvalConstantVector             pointed to from 8c0c7d10
+8c072e4a  after fn_p_stEvalConstantVector             pointed to from 8c0c7d20
+8c072e58  after fn_p_stEvalConstantVector             pointed to from 8c0c7d24
+8c072e66  after fn_p_stEvalConstantVector             pointed to from 8c0c7d28
+8c072e74  after fn_p_stEvalConstantVector             pointed to from 8c0c7ce4; pointed to from 8c0c7d14; pointed to from 8c0c7d30
+8c072eae  after fn_p_stEvalKeyWord             function start; pointed to from 8c0c7c94
+8c072f3a  after fn_p_stEvalFunction             function start; pointed to from 8c0c7c98
+8c0741e0  after FUN_8c07415e             function start; pointed to from 8c0cb5b0
+8c07a770  after FUN_8c07a75c             pointed to from 8c0388a4
+8c07afb2  after GLI_lGetLightType             pointed to from 8c050a20
+8c07b1ee  after FUN_8c07b13e             pointed to from 8c07b970
+8c07b240  after FUN_8c07b13e             pointed to from 8c07b96c
+8c07b27e  after FUN_8c07b13e             pointed to from 8c07b968
+8c08029e  after FUN_8c080120             pointed to from 8c0d02b8
+8c084d08  after GEO_lCullingBox             pointed to from 8c062478, inside GEO_lCullingBox (merged?)
+8c08adc0  after FUN_8c08a840             function start; pointed to from 8c0c69d0
+8c08aec6  after FUN_8c08ae8e             pointed to from 8c0c69dc
+8c08aeca  after FUN_8c08ae8e             pointed to from 8c0c69e0
+8c08aece  after FUN_8c08ae8e             pointed to from 8c0c69e4
+8c08af00  after FUN_8c08ae8e             pointed to from 8c0c69e8
+8c08b400  after FUN_8c08b33a             function start; pointed to from 8c0c6a08
+8c08b880  after FUN_8c08b860             function start; pointed to from 8c0c6a18
+8c08b960  after FUN_8c08b940             function start; pointed to from 8c0c6a1c
+8c08bf60  after FUN_8c08be9a             function start; pointed to from 8c0c6a2c
+8c08c2d6  after FUN_8c08c270             pointed to from 8c0c6a34
+8c08c360  after FUN_8c08c270             pointed to from 8c0c6a38
+8c094da2  after SND_fn_vStopRandom             function start; pointed to from 8c0c6eb0
+8c094e14  after FUN_8c094dfa             function start; pointed to from 8c0c6ec0
+8c094f2e  after SND_fn_tduGetLowestResourceRandom             pointed to from 8c0612a8
+8c0955a8  after SND_fn_bSetParamSeq             pointed to from 8c0c6e34
+8c0955e0  after SND_fn_bSetParamSeq             pointed to from 8c0c6e30
+8c0955e4  after SND_fn_bSetParamSeq             pointed to from 8c0610ac
+8c0955e8  after SND_fn_bSetParamSeq             pointed to from 8c0612a0
+8c095e64  after SND_fn_vStopSwitch             function start; pointed to from 8c0c6e80
+8c095ff8  after SND_fn_bIsResourceSwitch             pointed to from 8c0612a4
+8c0967a4  after SND_fn_bSetParamTheme             pointed to from 8c0c6edc
+8c096816  after SND_fn_vResumeTheme             pointed to from 8c060ac0
+8c09681a  after SND_fn_vResumeTheme             pointed to from 8c0c6ed8
+8c09681e  after SND_fn_vResumeTheme             pointed to from 8c0610b0
+8c096860  after SND_fn_vResumeTheme             pointed to from 8c0612ac
+8c096f84  after FUN_8c096f6a             pointed to from 8c0c6de0, inside FUN_8c096f6a (merged?)
+8c096fe8  after FUN_8c096fb6             pointed to from 8c0c6de4
+8c09708e  after FUN_8c097074             function start; pointed to from 8c0c6ddc
+8c097174  after FUN_8c09715a             pointed to from 8c061190, inside FUN_8c09715a (merged?)
+8c09717a  after FUN_8c09715a             pointed to from 8c060c08
+8c097192  after thunk_FUN_8c09999e       pointed to from 8c060cd0
+8c097198  after thunk_FUN_8c09999e       pointed to from 8c060cd4
+8c0975c0  after FUN_8c0975bc             pointed to from 8c061258
+8c0975c6  after FUN_8c0975bc             pointed to from 8c061254
+8c097600  after FUN_8c0975bc             pointed to from 8c061264
+8c097db0  after FUN_8c097dac             pointed to from 8c0609d8
+8c097dfc  after FUN_8c097db4             pointed to from 8c0c6e1c
+8c097e70  after FUN_8c097e00             pointed to from 8c0c6e14
+8c097ea4  after FUN_8c097e00             pointed to from 8c0c6e08
+8c097ec2  after FUN_8c097e00             pointed to from 8c0c6e0c
+8c097f20  after FUN_8c097f1c             pointed to from 8c060fe4
+8c097f24  after FUN_8c097f1c             pointed to from 8c0c6e18
+8c097f28  after FUN_8c097f1c             pointed to from 8c0610a8
+8c097f60  after FUN_8c097f2c             pointed to from 8c061198
+8c097f64  after FUN_8c097f2c             pointed to from 8c061268
+8c097f80  after FUN_8c097f2c             pointed to from 8c060484
+8c097f88  after FUN_8c097f2c             pointed to from 8c0c6df8
+8c097f90  after FUN_8c097f8c             pointed to from 8c0c6e04
+8c097fa8  after FUN_8c097fa4             pointed to from 8c0c6df0
+8c097fac  after FUN_8c097fa4             pointed to from 8c0c6df4
+8c097fb0  after FUN_8c097fa4             pointed to from 8c0609d4
+8c097fb4  after FUN_8c097fa4             pointed to from 8c0c6dfc
+8c097fc0  after FUN_8c097fa4             pointed to from 8c0c6e00
+8c097fc4  after FUN_8c097fa4             pointed to from 8c0610a4
+8c097fd4  after FUN_8c097fd0             pointed to from 8c06118c
+8c097ff4  after FUN_8c097fd0             pointed to from 8c061194
+8c098cd6  after FUN_8c098bc0             pointed to from 8c098e64
+8c099836  after FUN_8c099800             pointed to from 8c0ab1d8
+8c0999a8  after FUN_8c0999a4             pointed to from 8c0ab310
+8c0999b4  after FUN_8c0999b0             pointed to from 8c0ab304
+8c0999b8  after FUN_8c0999b0             pointed to from 8c0ab308
+8c099a2c  after FUN_8c099a28             pointed to from 8c0ab26c
+8c099a68  after FUN_8c099a64             pointed to from 8c0ab324
+8c099a6c  after FUN_8c099a64             pointed to from 8c0ab320
+8c099a74  after FUN_8c099a70             pointed to from 8c0ab264
+8c099a78  after FUN_8c099a70             pointed to from 8c0ab328
+8c099c32  after FUN_8c099c20             pointed to from 8c099fc0
+8c09c160  after FUN_8c09bfee             pointed to from 8c09c140
+8c09c356  after FUN_8c09c344             pointed to from 8c09c3d8
+8c09c35a  after FUN_8c09c344             pointed to from 8c09c3d4
+8c09c35e  after FUN_8c09c344             pointed to from 8c09c3d0
+8c09c362  after FUN_8c09c344             pointed to from 8c09c3cc
+8c09c366  after FUN_8c09c344             pointed to from 8c09c3c8
+8c09c36a  after FUN_8c09c344             pointed to from 8c09c3c4
+8c09c36e  after FUN_8c09c344             pointed to from 8c09c3c0
+8c09c372  after FUN_8c09c344             pointed to from 8c09c3bc
+8c09c376  after FUN_8c09c344             pointed to from 8c09c3b8
+8c09c37a  after FUN_8c09c344             pointed to from 8c09c3b4
+8c09c37e  after FUN_8c09c344             pointed to from 8c09c3b0
+8c09c382  after FUN_8c09c344             pointed to from 8c09c3ac
+8c09c386  after FUN_8c09c344             pointed to from 8c09c3a8
+8c09c38a  after FUN_8c09c344             pointed to from 8c09c3a4
+8c09c38e  after FUN_8c09c344             pointed to from 8c09c3a0
+8c09c392  after FUN_8c09c344             pointed to from 8c09c39c
+8c09c394  after FUN_8c09c344             pointed to from 8c09c398
+8c09c398  after FUN_8c09c344             pointed to from 8c09c350
+8c09c40e  after FUN_8c09c3dc             pointed to from 8c09c45c
+8c09c412  after FUN_8c09c3dc             pointed to from 8c09c458
+8c09c416  after FUN_8c09c3dc             pointed to from 8c09c454
+8c09c41a  after FUN_8c09c3dc             pointed to from 8c09c450
+8c09c41e  after FUN_8c09c3dc             pointed to from 8c09c44c
+8c09c422  after FUN_8c09c3dc             pointed to from 8c09c448
+8c09c426  after FUN_8c09c3dc             pointed to from 8c09c444
+8c09c42a  after FUN_8c09c3dc             pointed to from 8c09c440
+8c09c42e  after FUN_8c09c3dc             pointed to from 8c09c43c
+8c09c432  after FUN_8c09c3dc             pointed to from 8c09c438
+8c09cfd4  after FUN_8c09cf84             pointed to from 8c045178
+8c09dbe0  after FUN_8c09db78             pointed to from 8c0cc21c
+8c09dbe4  after FUN_8c09db78             pointed to from 8c0cc210
+8c09dbe8  after FUN_8c09db78             pointed to from 8c0cc204
+8c09dbfe  after FUN_8c09db78             pointed to from 8c0cc1f8
+8c09dc04  after FUN_8c09db78             pointed to from 8c0cc228
+8c09dc3c  after FUN_8c09dc0a             pointed to from 8c0cc218
+8c09dc40  after FUN_8c09dc0a             pointed to from 8c0cc20c
+8c09dc44  after FUN_8c09dc0a             pointed to from 8c0cc200
+8c09dc5a  after FUN_8c09dc0a             pointed to from 8c0cc1f4
+8c09dc70  after FUN_8c09dc0a             pointed to from 8c0cc224
+8c0a0646  after FUN_8c0a0580             pointed to from 8c0a0c08
+8c0ab14c  after FUN_8c0ab120             pointed to from 8c097028
+8c0ab186  after thunk_FUN_8c099800       pointed to from 8c097110
+8c0ab1a6  after FUN_8c0ab1a2             pointed to from 8c097490
+8c0ab200  after FUN_8c0ab1a2             pointed to from 8c097498
+8c0ab20a  after thunk_FUN_8c099ab0       pointed to from 8c097114
+8c0ab216  after thunk_FUN_8c099a28       pointed to from 8c097128
+8c0ab2a6  after thunk_FUN_8c099a64       pointed to from 8c0971c4
+8c0ab2ac  after thunk_FUN_8c099a64       pointed to from 8c0971c8
+8c0ab2b8  after thunk_FUN_8c0999ac       pointed to from 8c0971b4
+8c0ab2d6  after FUN_8c0ab2d2             pointed to from 8c0971b0
+8c0ab2e0  after FUN_8c0ab2d2             pointed to from 8c0975f4
+8c0ab2e6  after FUN_8c0ab2d2             pointed to from 8c0975f8
+8c0ac8e0  after FUN_8c0ac600             pointed to from 8c0c9664
+8c0ac8ec  after FUN_8c0ac600             pointed to from 8c0c9644
+8c0ac902  after FUN_8c0ac600             pointed to from 8c0c9648
+8c0ac91c  after FUN_8c0ac600             pointed to from 8c0c9650
+8c0ac928  after FUN_8c0ac600             pointed to from 8c0c964c
+8c0ac934  after FUN_8c0ac600             pointed to from 8c0c9654
+8c0ac940  after FUN_8c0ac600             pointed to from 8c0c9658
+8c0ac94c  after FUN_8c0ac600             pointed to from 8c0c965c
+8c0ac958  after FUN_8c0ac600             pointed to from 8c0c9660
+8c0ac9e0  after fn_p_stSkipThenElseParameter             pointed to from 8c0c9638
+8c0ac9f4  after fn_p_stElseKeyWord             function start; pointed to from 8c0c9630
+8c0acda0  after fn_p_stEngineGotoKeyWord             function start; pointed to from 8c0c9890; pointed to from 8c0c9898; pointed to from 8c0c98a0; pointe
+8c0ad822  after AI_fn_p_stIsJoypadConnected             pointed to from 8c0c9a78
+8c0ad844  after AI_fn_p_stIsButtonPadJustPressed             pointed to from 8c0c9a88
+8c0ad8b8  after fn_p_stIsMusicPlaying             pointed to from 8c0c9ad8
+8c0ad988  after fn_p_stIsMusicPlaying             pointed to from 8c0c9af0; pointed to from 8c0c9af8
+8c0ad9e0  after fn_p_stIsMusicPlaying             pointed to from 8c0ca108
+8c0aff08  after fn_p_stTravelOnAGraph             pointed to from 8c01ebf8
+8c0b0856  after fn_p_stDotProduct             pointed to from 8c0ca110
+8c0b0880  after fn_p_stDotProduct             function start; pointed to from 8c0ca64c
+8c0b0aa0  after FUN_8c0b0a60             function start; pointed to from 8c0cae10
+8c0b0ba0  after FUN_8c0b0a60             function start; pointed to from 8c0cae18
+8c0b1b20  after FUN_8c0b19d8             function start; pointed to from 8c0c9b00; pointed to from 8c0c9b08; pointed to from 8c0c9b10; pointe
+8c0b2302  after CAM_fn_p_stGetSectorCameraType             pointed to from 8c04f5e8; pointed to from 8c04f628
+8c0b2e02  after FUN_8c0b2de6             pointed to from 8c0428b0
+8c0b2e32  after FUN_8c0b2e20             pointed to from 8c04945c
+8c0b2fa6  after FUN_8c0b2fa4             pointed to from 8c013f74, inside FUN_8c0b2fa4 (merged?)
+8c0b35ec  after FUN_8c0b349e             pointed to from 8c0768b4; pointed to from 8c0769d8; pointed to from 8c09ee98; pointed to from 8c0d7d
+8c0b3ac4  after FUN_8c0b3a6c             pointed to from 8c0cc120; pointed to from 8c0cc138; pointed to from 8c0cc144; pointed to from 8c0cc1
+8c0b3ac8  after FUN_8c0b3a6c             pointed to from 8c0cc170
+8c0b3adc  after FUN_8c0b3a6c             pointed to from 8c0cc17c
+8c0b3af0  after FUN_8c0b3a6c             pointed to from 8c0cc188
+8c0b3b02  after FUN_8c0b3a6c             pointed to from 8c0cc18c
+8c0b3b40  after FUN_8c0b3a6c             pointed to from 8c0cc194
+8c0b3b52  after FUN_8c0b3a6c             pointed to from 8c0cc198
+8c0b3b86  after FUN_8c0b3b64             pointed to from 8c0cc12c
+8c0b3dd0  after FUN_8c0b3db4             pointed to from 8c0cc1a4
+8c0b3de2  after FUN_8c0b3db4             pointed to from 8c0cc1ac
+8c0b3df0  after FUN_8c0b3db4             pointed to from 8c0cc1b0
+8c0b3dfa  after FUN_8c0b3db4             pointed to from 8c0cc1b8
+8c0b3e08  after FUN_8c0b3db4             pointed to from 8c0cc1bc
+8c0b3e12  after FUN_8c0b3db4             pointed to from 8c0cc1c4
+8c0b3e20  after FUN_8c0b3db4             pointed to from 8c0cc1c8
+8c0b3e2a  after FUN_8c0b3db4             pointed to from 8c0cc1d0
+8c0b3e38  after FUN_8c0b3db4             pointed to from 8c0cc1d4
+8c0b3e80  after FUN_8c0b3db4             pointed to from 8c0cc1dc
+8c0b3e8e  after FUN_8c0b3db4             pointed to from 8c0cc1e0
+8c0b3e98  after FUN_8c0b3db4             pointed to from 8c0cc1e8
+8c0b3ea6  after FUN_8c0b3db4             pointed to from 8c0cc1ec
+8c0b67e2  after COL_fn_vCollideStaticSphereWithStaticEdge             pointed to from 8c011290
+8c0b6c84  after FUN_8c0b6c40             pointed to from 8c0cc5f4
+8c0b6c88  after FUN_8c0b6c40             pointed to from 8c0106fc
+8c0bd924  after FUN_8c0b6c40             pointed to from 8c0b344c
+8c0bda90  after FUN_8c0b6c40             pointed to from 8c0b6058
+8c0c65f4  after FUN_8c0b6c40             pointed to from 8c05a328
+8c0c6688  after FUN_8c0b6c40             pointed to from 8c05a3d0
+8c0c68d4  after FUN_8c0b6c40             pointed to from 8c05c12c
+8c0c694c  after FUN_8c0b6c40             pointed to from 8c05cce4; pointed to from 8c05cd8c; pointed to from 8c08ab00; pointed to from 8c08ad
+8c0c6c54  after FUN_8c0b6c40             pointed to from 8c05ea68
+8c0c7120  after FUN_8c0b6c40             pointed to from 8c0634e8
+8c0cbd34  after FUN_8c0b6c40             pointed to from 8c0a31e0
+8c0cd5ba  after FUN_8c0cd57c             pointed to from 8c0cd728
+8c0cd5d4  after FUN_8c0cd57c             pointed to from 8c0cd720
+8c0cda3a  after FUN_8c0cd91c             pointed to from 8c0f2f58, inside FUN_8c0cd91c (merged?)
+8c0cdb24  after FUN_8c0cd91c             pointed to from 8c0f2f5c, inside FUN_8c0cd91c (merged?)
+8c0cdb86  after FUN_8c0cd91c             pointed to from 8c0f2f68, inside FUN_8c0cd91c (merged?)
+8c0cdc92  after FUN_8c0cd91c             pointed to from 8c0f2f6c, inside FUN_8c0cd91c (merged?)
+8c0cdc96  after FUN_8c0cd91c             pointed to from 8c0f2f70, inside FUN_8c0cd91c (merged?)
+8c0cde30  after FUN_8c0cddb8             pointed to from 8c0f2f88
+8c0cdea6  after FUN_8c0cde34             pointed to from 8c0f2f90
+8c0cdeca  after FUN_8c0cde34             pointed to from 8c0f2f94
+8c0cded2  after FUN_8c0cde34             pointed to from 8c0f2f78
+8c0cdeda  after FUN_8c0cde34             pointed to from 8c0f2f7c
+8c0ce034  after FUN_8c0cdfa4             pointed to from 8c0f2fbc
+8c0ce180  after FUN_8c0ce074             function start; pointed to from 8c0f2fa8
+8c0ce278  after FUN_8c0ce074             function start; pointed to from 8c0f2fac
+8c0ce594  after FUN_8c0ce4fe             pointed to from 8c0f2fc0
+8c0cf0d0  after FUN_8c0cf0a0             pointed to from 8c097e98
+8c0cfa62  after FUN_8c0cf89c             pointed to from 8c0cf9e4
+8c0cfadc  after FUN_8c0cf89c             pointed to from 8c0cfa6c
+8c0cfaf0  after FUN_8c0cf89c             pointed to from 8c0cf91c
+8c0cfcb6  after FUN_8c0cfafa             pointed to from 8c0cfc38
+8c0cfd30  after FUN_8c0cfafa             pointed to from 8c0cfcc0
+8c0cfd44  after FUN_8c0cfafa             pointed to from 8c0cfb70
+8c0cff0a  after FUN_8c0cfd4e             pointed to from 8c0cfe8c
+8c0cff84  after FUN_8c0cfd4e             pointed to from 8c0cff14
+8c0cff98  after FUN_8c0cfd4e             pointed to from 8c0cfdc4
+8c0d0332  after FUN_8c0d030e             pointed to from 8c0d0230
+8c0d037c  after FUN_8c0d030e             pointed to from 8c0d0360
+8c0d0784  after FUN_8c0d077a             pointed to from 8c0f30cc
+8c0d083c  after FUN_8c0d077a             pointed to from 8c0f30d4
+8c0d10a6  after FUN_8c0d1096             pointed to from 8c0d1118
+8c0d1294  after FUN_8c0d116e             pointed to from 8c0d127c
+8c0d12b8  after FUN_8c0d116e             pointed to from 8c0d13a4
+8c0d1a20  after FUN_8c0d19c0             pointed to from 8c0d2dd0
+8c0d2060  after FUN_8c0d1fd2             pointed to from 8c0ccd3c
+8c0d2300  after FUN_8c0d1fd2             pointed to from 8c0ccd40
+8c0d2440  after FUN_8c0d1fd2             pointed to from 8c0ccd28
+8c0d2680  after FUN_8c0d1fd2             pointed to from 8c0ccd30
+8c0d2a80  after FUN_8c0d2a20             function start; pointed to from 8c0ccd2c
+8c0d2d40  after FUN_8c0d2ca0             pointed to from 8c0d29fc; pointed to from 8c0d2dcc
+8c0d2d46  after FUN_8c0d2ca0             pointed to from 8c0de94c
+8c0d3920  after FUN_8c0d38e0             function start; pointed to from 8c0d3a78
+8c0d393c  after FUN_8c0d392e             pointed to from 8c0d3a58
+8c0d3940  after FUN_8c0d392e             pointed to from 8c0d3a60
+8c0d3946  after FUN_8c0d392e             pointed to from 8c0d3a64
+8c0d3ea0  after FUN_8c0d3c80             function start; pointed to from 8c0d419c
+8c0d5420  after FUN_8c0d5280             pointed to from 8c0d560c
+8c0d71f4  after FUN_8c0d70d4             function start; pointed to from 8c0f3940
+8c0d73b0  after FUN_8c0d72f6             pointed to from 8c0f3954
+8c0d7408  after FUN_8c0d73d4             function start; pointed to from 8c0f3960
+8c0d74f0  after FUN_8c0d74e2             pointed to from 8c0f3984
+8c0d7aa4  after FUN_8c0d794a             pointed to from 8c0d05a0; pointed to from 8c0d7d78
+8c0d83c4  after FUN_8c0d8220             pointed to from 8c0d8624
+8c0d84aa  after FUN_8c0d8438             pointed to from 8c0d862c
+8c0d84b2  after FUN_8c0d8438             pointed to from 8c0d8630
+8c0d9266  after FUN_8c0d91f2             pointed to from 8c0cf7cc
+8c0d9280  after FUN_8c0d9278             leaf: pool load + rts; pointed to from 8c0cf818
+8c0da96c  after FUN_8c0da958             pointed to from 8c0cd608
+8c0da9a8  after FUN_8c0da994             pointed to from 8c0d7404
+8c0da9bc  after FUN_8c0da994             pointed to from 8c0d754c
+8c0db4c4  after FUN_8c0db488             function start; pointed to from 8c0db5cc
+8c0dce80  after FUN_8c0dcdc0             pointed to from 8c0dcf08
+8c0dce84  after FUN_8c0dcdc0             pointed to from 8c0dcf04
+8c0dcea8  after FUN_8c0dcdc0             pointed to from 8c0dcf0c
+8c0dcf40  after FUN_8c0dced8             function start; pointed to from 8c0dd21c
+8c0dd118  after FUN_8c0dd020             pointed to from 8c0dd20c
+8c0de8b2  after FUN_8c0de800             pointed to from 8c0de960
+8c0df11e  after FUN_8c0df104             pointed to from 8c0df228
+8c0df180  after FUN_8c0df104             pointed to from 8c0df238
+8c0e0280  after FUN_8c0e0220             function start; pointed to from 8c0d5c24
+8c0e0300  after FUN_8c0e0220             function start; pointed to from 8c0d5b78
+8c0e263a  after FUN_8c0e2572             pointed to from 8c0f4478
+8c0e3914  after FUN_8c0e3854             pointed to from 8c0d7c3c
+8c0e3970  after FUN_8c0e3924             pointed to from 8c0d7c30
+8c0e3974  after FUN_8c0e3924             pointed to from 8c0d7c4c; pointed to from 8c0d7d28
+8c0e3b0c  after FUN_8c0e39a4             pointed to from 8c0d7c38
+8c0e495a  after FUN_8c0e4950             pointed to from 8c0d8fc8
+8c0e5cbc  after FUN_8c0e5c90             pointed to from 8c0d8740; pointed to from 8c0d9410; pointed to from 8c0d9518; pointed to from 8c0d96
+8c0e60a0  after thunk_FUN_8c0f0e06       pointed to from 8c0e60c8
+8c0e60a4  after thunk_FUN_8c0f0e06       pointed to from 8c0e60d0
+8c0e60a8  after thunk_FUN_8c0f0e06       pointed to from 8c0e60d8
+8c0e60ac  after thunk_FUN_8c0f0e06       pointed to from 8c0e60e0
+8c0e60b0  after thunk_FUN_8c0f0e06       pointed to from 8c0e60e8
+8c0e60b4  after thunk_FUN_8c0f0e06       pointed to from 8c0e60f0
+8c0e60b8  after thunk_FUN_8c0f0e06       pointed to from 8c0e60f8
+8c0e6110  after thunk_FUN_8c0f0e06       pointed to from 8c0e6100
+8c0ec880  after FUN_8c0ec840             function start; pointed to from 8c0dcd90
+8c0ef220  after FUN_8c0ef1e0             pointed to from 8c0ef2e4
+8c0f0db8  after FUN_8c0f0da8             pointed to from 8c0e6630
+8c0f0dc2  after FUN_8c0f0da8             pointed to from 8c0e6638
+8c0f0dca  after FUN_8c0f0da8             pointed to from 8c0e6634
+8c0f0dd2  after FUN_8c0f0da8             pointed to from 8c0e663c
+8c0f2512  after FUN_8c0f24d4             pointed to from 8c0f0e40; pointed to from 8c0f26f4
+8c010260  after FUN_8c010130             function start
+8c010310  after FUN_8c0102b8             leaf: pool load + rts
+8c010558  after FUN_8c01052c             function start
+8c0107d0  after FUN_8c0106c2             function start
+8c0107fc  after FUN_8c0106c2             function start
+8c010828  after FUN_8c0106c2             function start
+8c0109e0  after FUN_8c010940             leaf: pool load + rts
+8c0109e6  after FUN_8c010940             leaf: pool load + rts
+8c0109ec  after FUN_8c010940             leaf: pool load + rts
+8c0109f2  after FUN_8c010940             leaf: pool load + rts
+8c0109f8  after FUN_8c010940             leaf: pool load + rts
+8c010a08  after FUN_8c010940             leaf: pool load + rts
+8c010a0e  after FUN_8c010940             leaf: pool load + rts
+8c010a14  after FUN_8c010940             leaf: pool load + rts
+8c010a1a  after FUN_8c010940             leaf: pool load + rts
+8c014e52  after FUN_8c014e20             leaf: pool load + rts
+8c015bde  after POS_fn_vRotateX             function start
+8c0179c4  after fn_rGetDeTune             leaf: pool load + rts
+8c018370  after FUN_8c018338             function start
+8c01842e  after SND_fn_vKillObjectSound2             function start
+8c01850e  after SND_fn_vKillAllObjectSound             function start
+8c018e20  after FUN_8c018d80             function start
+8c018ec0  after FUN_8c018d80             function start
+8c018f40  after FUN_8c018d80             function start
+8c01934c  after FUN_8c019320             function start
+8c0193a0  after FUN_8c019320             function start
+8c0193f8  after FUN_8c019320             function start
+8c0194d6  after FUN_8c0194a0             function start
+8c019508  after FUN_8c0194a0             function start
+8c019560  after FUN_8c0194a0             function start
+8c0195b4  after FUN_8c0194a0             function start
+8c019640  after FUN_8c0194a0             function start
+8c01968e  after FUN_8c0194a0             function start
+8c01976a  after FUN_8c019720             function start
+8c0197e0  after FUN_8c019720             function start
+8c019ca0  after FUN_8c019c04             function start
+8c01a3ac  after FUN_8c01a342             function start
+8c01a4b0  after FUN_8c01a44c             function start
+8c0306aa  after FUN_8c03064e             leaf: pool load + rts
+8c032de0  after fn_p_stJFFTXTProcedure             function start
+8c034460  after FUN_8c033d00             function start
+8c038546  after FUN_8c03853e             leaf: pool load + rts
+8c039d40  after FUN_8c039d08             function start
+8c03d4a4  after FUN_8c03d4a0             leaf: pool load + rts
+8c03d4aa  after FUN_8c03d4a0             leaf: pool load + rts
+8c0450e2  after fn_lAToI             function start
+8c045f78  after FUN_8c045f72             leaf: pool load + rts
+8c04997a  after FUN_8c049948             function start
+8c04a920  after fn_p_stDynamGetDynamicsSO             function start
+8c04e600  after fn_vMakeCharacterReact             function start
+8c04e6dc  after fn_vInitGameLoop             function start
+8c05097e  after FUN_8c05096c             function start
+8c05098c  after FUN_8c05096c             function start
+8c0509b4  after FUN_8c0509a8             function start
+8c052538  after FUN_8c052520             function start
+8c055d2c  after FUN_8c055cc0             leaf: pool load + rts
+8c05a340  after FUN_8c05a2e0             function start
+8c05a3f4  after GMT_fn_b_ulIsValid             leaf: pool load + rts
+8c05a422  after FUN_8c05a416             function start
+8c05a4cc  after FUN_8c05a4c0             function start
+8c05a4da  after FUN_8c05a4c0             function start
+8c05a4e6  after FUN_8c05a4c0             function start
+8c05a622  after FUN_8c05a4c0             leaf: pool load + rts
+8c05a628  after FUN_8c05a4c0             leaf: pool load + rts
+8c05a62e  after FUN_8c05a4c0             leaf: pool load + rts
+8c05a634  after FUN_8c05a4c0             leaf: pool load + rts
+8c05a63a  after FUN_8c05a4c0             leaf: pool load + rts
+8c05a640  after FUN_8c05a4c0             leaf: pool load + rts
+8c05bee0  after FUN_8c05bdc0             function start
+8c05c260  after FUN_8c05c234             leaf: pool load + rts
+8c05cec0  after FUN_8c05ce20             function start
+8c05cec4  after FUN_8c05ce20             function start
+8c05e080  after FUN_8c05d8a0             function start
+8c05e9a0  after FUN_8c05e964             function start
+8c060484  after SND_fn_bLoadResBinarySnd             function start
+8c0606c0  after SND_fn_iInitSnd             function start
+8c0608a4  after SND_fn_bSetParamSnd             function start
+8c060ce0  after SND_fn_vDesInitSnd             function start
+8c060cf8  after SND_fn_vDesInitSnd             function start
+8c060fd4  after SND_fn_rGetPosSnd             function start
+8c060fe0  after SND_fn_rGetPosSnd             function start
+8c0610a4  after FUN_8c061000             function start
+8c061500  after FUN_8c0614e0             function start
+8c061a74  after FUN_8c061a30             leaf: pool load + rts
+8c061fc0  after SND_fn_rGetRandomSnd             function start
+8c063500  after FUN_8c0634c2             function start
+8c063742  after SND_fn_bGetOneDataDirectory             leaf: pool load + rts
+8c063d40  after FUN_8c063c20             leaf: pool load + rts
+8c065018  after FUN_8c064f20             leaf: pool load + rts
+8c065b36  after FUN_8c0659e0             leaf: pool load + rts
+8c065b3c  after FUN_8c0659e0             leaf: pool load + rts
+8c065b42  after FUN_8c0659e0             leaf: pool load + rts
+8c065b48  after FUN_8c0659e0             leaf: pool load + rts
+8c065ba0  after FUN_8c0659e0             leaf: pool load + rts
+8c065ba6  after FUN_8c0659e0             leaf: pool load + rts
+8c065bac  after FUN_8c0659e0             leaf: pool load + rts
+8c065bb2  after FUN_8c0659e0             leaf: pool load + rts
+8c065bb8  after FUN_8c0659e0             leaf: pool load + rts
+8c065bbe  after FUN_8c0659e0             leaf: pool load + rts
+8c065bc4  after FUN_8c0659e0             leaf: pool load + rts
+8c065bca  after FUN_8c0659e0             leaf: pool load + rts
+8c065bd0  after FUN_8c0659e0             leaf: pool load + rts
+8c065d00  after FUN_8c065c20             leaf: pool load + rts
+8c065d06  after FUN_8c065c20             leaf: pool load + rts
+8c065d0c  after FUN_8c065c20             leaf: pool load + rts
+8c065d12  after FUN_8c065c20             leaf: pool load + rts
+8c065d18  after FUN_8c065c20             leaf: pool load + rts
+8c065d1e  after FUN_8c065c20             leaf: pool load + rts
+8c065d24  after FUN_8c065c20             leaf: pool load + rts
+8c065d2a  after FUN_8c065c20             leaf: pool load + rts
+8c065d30  after FUN_8c065c20             leaf: pool load + rts
+8c068576  after FUN_8c068530             function start
+8c068742  after FUN_8c0686fc             function start
+8c072f58  after fn_vSetProcedureActionReturn             leaf: pool load + rts
+8c079da0  after INT_fn_bDetectIntersectGeomObjWithGeomObj             function start
+8c079fa0  after FUN_8c079f48             function start
+8c07a76a  after FUN_8c07a75c             leaf: pool load + rts
+8c07a834  after FUN_8c07a7d0             function start
+8c07a8e0  after FUN_8c07a878             function start
+8c07a8e8  after FUN_8c07a878             function start
+8c07a988  after FUN_8c07a878             function start
+8c07a98c  after FUN_8c07a878             function start
+8c07ab20  after FUN_8c07aa7e             function start
+8c07aef6  after GLI_vFogGetColor             function start
+8c07b616  after FUN_8c07b400             function start
+8c08087a  after FUN_8c080840             leaf: pool load + rts
+8c0842c0  after fn_hIfExistProhibitedState             function start
+8c0843c0  after FUN_8c084346             function start
+8c08442a  after FUN_8c084346             function start
+8c0872e0  after GEO_vEndModifyObject2             function start
+8c087318  after GEO_vEndModifyObject2             function start
+8c087f40  after GMT_fn_xMultipleTestCollideIdentifier             leaf: pool load + rts
+8c088160  after FUN_8c0880d6             function start
+8c088240  after FUN_8c0881cc             function start
+8c088a40  after FUN_8c0887dc             function start
+8c088eec  after FUN_8c088ee0             function start
+8c08a778  after FUN_8c08a684             leaf: pool load + rts
+8c08a7a0  after FUN_8c08a684             leaf: pool load + rts
+8c08ad00  after FUN_8c08a840             function start
+8c08b888  after FUN_8c08b860             function start
+8c08edf4  after MEC_fn_vWalkManager             function start
+8c08fd48  after MEC_p_stDynamicsBaseMechanics             function start
+8c097660  after FUN_8c0975bc             function start
+8c09c6a2  after FUN_8c09c5cc             function start
+8c09c7a2  after FUN_8c09c6bc             function start
+8c09cf7a  after FUN_8c09cf34             function start
+8c09cfca  after FUN_8c09cf84             function start
+8c09d03e  after FUN_8c09cff8             function start
+8c09d322  after FUN_8c09d2dc             function start
+8c0a28a0  after FUN_8c0a2888             function start
+8c0ab83e  after FUN_8c0ab6a8             function start
+8c0ab96e  after FUN_8c0ab888             function start
+8c0abad2  after FUN_8c0ab98c             function start
+8c0abcee  after FUN_8c0abaf8             function start
+8c0ac19a  after FUN_8c0ac154             function start
+8c0ac5fa  after FUN_8c0ac1f8             function start
+8c0b15e4  after FUN_8c0b1566             function start
+8c0b307a  after FUN_8c0b2fa4             function start
+8c0b3192  after FUN_8c0b30f0             function start
+8c0b32f2  after FUN_8c0b31b0             function start
+8c0b341e  after FUN_8c0b3328             function start
+8c0b3a54  after FUN_8c0b3964             function start
+8c0b3ab2  after FUN_8c0b3a6c             function start
+8c0b5e4a  after FUN_8c0b5e0c             function start
+8c0ccc5c  after FUN_8c0ccc2c             function start
+8c0cd60c  after FUN_8c0cd5e2             function start
+8c0cf6f2  after FUN_8c0cf6ca             function start
+8c0cf76c  after FUN_8c0cf72e             function start
+8c0cf9e8  after FUN_8c0cf89c             function start
+8c0cfa70  after FUN_8c0cf89c             function start
+8c0cfc3c  after FUN_8c0cfafa             function start
+8c0cfcc4  after FUN_8c0cfafa             function start
+8c0cfe90  after FUN_8c0cfd4e             function start
+8c0cff18  after FUN_8c0cfd4e             function start
+8c0d0b22  after FUN_8c0d0ad0             leaf: pool load + rts
+8c0d0b28  after FUN_8c0d0ad0             leaf: pool load + rts
+8c0d11c0  after FUN_8c0d116e             function start
+8c0d8724  after FUN_8c0d86c6             function start
+8c0d9260  after FUN_8c0d91f2             leaf: pool load + rts
+8c0d974c  after FUN_8c0d96d0             function start
+8c0d9b6a  after buSetProgressCallback       leaf: pool load + rts
+8c0d9fa0  after FUN_8c0d9f4a             function start
+8c0d9fcc  after FUN_8c0d9f4a             function start
+8c0da4d4  after FUN_8c0da490             leaf: pool load + rts
+8c0dda28  after FUN_8c0dda14             function start
+8c0decf4  after FUN_8c0dea20             leaf: pool load + rts
+8c0decfa  after FUN_8c0dea20             leaf: pool load + rts
+8c0ded00  after FUN_8c0dea20             leaf: pool load + rts
+8c0ded40  after FUN_8c0dea20             function start
+8c0def40  after FUN_8c0deee0             leaf: pool load + rts
+8c0def80  after FUN_8c0deee0             function start

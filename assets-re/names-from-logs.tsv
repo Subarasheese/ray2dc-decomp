@@ -1,0 +1,1096 @@
+# No INFO.LOG / TEXTURE_*.LOG address falls in the executable (0x8C010000..0x8C0E46E0) or its BSS:
+# every one of the 121662 INFO.LOG and 9654 TEXTURE log addresses lies in a level image (<LEVEL>.DAT) or in the FIX image
+# (FIX.DAT, RAM 0x8CCE4B20..0x8CDDBE6C; lowest logged address overall is 0x8CAD403C). The logs therefore name only level/fix data.
+# Below: the fixed (FIX.DAT) objects, which every level log repeats identically (810 objects x 78 logs, same address,
+# same name, same src_addr) plus the 280 FIX textures from TEXTURE_FIX.LOG. fix_off = offset in FIX.DAT.
+dc_addr	fix_off	kind	name	src_addr
+0x8ccf7100	0x125e0	eST_State	Lums - Wait	0x17bf14
+0x8ccf7120	0x12600	eST_State	Lums - SUN_St_lums_violet	0x17c00c
+0x8ccf7140	0x12620	eST_State	Lums - STH_lum_rouge2A	0x17c104
+0x8ccf7160	0x12640	eST_State	Lums - STH_lum_bleu2	0x17c1fc
+0x8ccf7180	0x12660	eST_State	Lums - STH_lum_jaune2A	0x17c2f4
+0x8ccf71a0	0x12680	eST_State	Lums - MIC_State	0x17c3ec
+0x8ccf71c0	0x126a0	eST_State	Lums - MIC_State2	0x17c4e4
+0x8ccf71e0	0x126c0	eST_State	Lums - MIC_State1	0x17c5dc
+0x8ccf7200	0x126e0	eST_State	Lums - MIC_State5	0x17c6d4
+0x8ccf7220	0x12700	eST_State	Lums - MIC_State7	0x17c7cc
+0x8ccf7240	0x12720	eST_State	Lums - MIC_State6	0x17c8c4
+0x8ccf7260	0x12740	eST_State	Lums - FRH_St_lums_seul	0x17c94c
+0x8ccf7280	0x12760	eST_State	Lums - ARG_St_lums_violet	0x17ca44
+0x8ccf72a0	0x12780	eST_State	Lums - ARG_St_big_lum_pose	0x17cacc
+0x8ccf72c0	0x127a0	eST_State	Lums - STN_St_lums_vert	0x17cbc4
+0x8ccf72e0	0x127c0	eST_Anim3d	Lums\lums_vol	0x17bf9c
+0x8ccf72fc	0x127dc	eST_Anim3d	Lums\lums_violet	0x17c094
+0x8ccf7318	0x127f8	eST_Anim3d	Lums\lums_rouge	0x17c18c
+0x8ccf7334	0x12814	eST_Anim3d	Lums\lums_bleu	0x17c284
+0x8ccf7350	0x12830	eST_Anim3d	Lums\lums_jaune	0x17c37c
+0x8ccf736c	0x1284c	eST_Anim3d	Lums\lums_bulle	0x17c474
+0x8ccf7388	0x12868	eST_Anim3d	Lums\lums_bulle3	0x17c56c
+0x8ccf73a4	0x12884	eST_Anim3d	Lums\lums_bulle2	0x17c664
+0x8ccf73c0	0x128a0	eST_Anim3d	Lums\lums_bulle4	0x17c75c
+0x8ccf73dc	0x128bc	eST_Anim3d	Lums\lums_bulle5	0x17c854
+0x8ccf73f8	0x128d8	eST_Anim3d	Lums\lums_seul	0x17c9d4
+0x8ccf7414	0x128f4	eST_Anim3d	Lums\big_lum_pose	0x17cb54
+0x8ccf7430	0x12910	eST_Anim3d	Lums\lums_vert	0x17cc4c
+0x8ccfc6e8	0x17bc8	eST_State	menumap - Wait	0x17ba50
+0x8ccfc708	0x17be8	eST_State	menumap - YAM_St_menu2	0x17bb48
+0x8ccfc728	0x17c08	eST_Anim3d	menumap\menu	0x17bad8
+0x8ccfc744	0x17c24	eST_Anim3d	menumap\menu2	0x17bbd0
+0x8ccfd9f8	0x18ed8	eST_State	alphabet - Wait	0x175d64
+0x8ccfda18	0x18ef8	eST_State	alphabet - OLD_St_typo_made_it2	0x175e5c
+0x8ccfda38	0x18f18	eST_State	alphabet - OLD_St_typo_time_out2	0x175f54
+0x8ccfda58	0x18f38	eST_State	alphabet - OLD_St_typo_made_fixe	0x17604c
+0x8ccfda78	0x18f58	eST_State	alphabet - OLD_St_typo_vide	0x176144
+0x8ccfda98	0x18f78	eST_State	alphabet - CTO_NoState	0x17623c
+0x8ccfdab8	0x18f98	eST_State	alphabet - STN_St_go2	0x1762c4
+0x8ccfdad8	0x18fb8	eST_State	alphabet - STN_St_try_again2	0x1763bc
+0x8ccfdaf8	0x18fd8	eST_State	alphabet - STN_St_yeah2	0x1764b4
+0x8ccfdb18	0x18ff8	eST_State	alphabet - STN_St_yahoo2	0x1765ac
+0x8ccfdb38	0x19018	eST_State	alphabet - NIK_St_acc_denied_dep	0x1766a4
+0x8ccfdb58	0x19038	eST_State	alphabet - NIK_St_acc_denied_cycle	0x17679c
+0x8ccfdb78	0x19058	eST_State	alphabet - NIK_St_acc_granted_dep	0x176894
+0x8ccfdb98	0x19078	eST_State	alphabet - NIK_St_acc_granted_cycle	0x17698c
+0x8ccfdbb8	0x19098	eST_Anim3d	alphabet\typo_time_race2	0x175dec
+0x8ccfdbd4	0x190b4	eST_Anim3d	alphabet\typo_made_it2	0x175ee4
+0x8ccfdbf0	0x190d0	eST_Anim3d	alphabet\typo_time_out2	0x175fdc
+0x8ccfdc0c	0x190ec	eST_Anim3d	alphabet\typo_made_fixe	0x1760d4
+0x8ccfdc28	0x19108	eST_Anim3d	alphabet\typo_vide	0x1761cc
+0x8ccfdc44	0x19124	eST_Anim3d	alphabet\go2	0x17634c
+0x8ccfdc60	0x19140	eST_Anim3d	alphabet\try_again2	0x176444
+0x8ccfdc7c	0x1915c	eST_Anim3d	alphabet\yeah2	0x17653c
+0x8ccfdc98	0x19178	eST_Anim3d	alphabet\yahoo2	0x176634
+0x8ccfdcb4	0x19194	eST_Anim3d	alphabet\acc_denied_dep	0x17672c
+0x8ccfdcd0	0x191b0	eST_Anim3d	alphabet\acc_denied_cycle	0x176824
+0x8ccfdcec	0x191cc	eST_Anim3d	alphabet\acc_granted_dep	0x17691c
+0x8ccfdd08	0x191e8	eST_Anim3d	alphabet\acc_granted_cycle	0x176a14
+0x8cd20064	0x3b544	eST_State	faisceau - Wait	0x1734d4
+0x8cd20084	0x3b564	eST_State	faisceau - SUN_St_champ_force_f	0x1735cc
+0x8cd200a4	0x3b584	eST_State	faisceau - SUN_St_champ_force_c	0x1736c4
+0x8cd200c4	0x3b5a4	eST_State	faisceau - SUN_St_champ_force_vide	0x1737bc
+0x8cd200e4	0x3b5c4	eST_State	faisceau - SUN_St_champ_force_d	0x1738b4
+0x8cd20104	0x3b5e4	eST_State	faisceau - SUN_St_faisceau_rouge	0x1739ac
+0x8cd20124	0x3b604	eST_State	faisceau - CHR_St_faisceau	0x173aa4
+0x8cd20144	0x3b624	eST_State	faisceau - CHR_St_faisceau_mort10c	0x173b9c
+0x8cd20164	0x3b644	eST_State	faisceau - SUN_St_faisceau	0x173c94
+0x8cd20184	0x3b664	eST_State	faisceau - CHR_St_sbire_faisc	0x173d1c
+0x8cd201a4	0x3b684	eST_State	faisceau - CHR_St_sbire_faisc_tir	0x173e14
+0x8cd201c4	0x3b6a4	eST_State	faisceau - SUN_St_BOULE	0x173f0c
+0x8cd201e4	0x3b6c4	eST_State	faisceau - OLD_St_faisceau_rouge	0x174004
+0x8cd20204	0x3b6e4	eST_State	faisceau - FRH_State	0x1740fc
+0x8cd20224	0x3b704	eST_State	faisceau - OLD_State	0x1741f4
+0x8cd20244	0x3b724	eST_State	faisceau - OLD_State1	0x17427c
+0x8cd20264	0x3b744	eST_State	faisceau - FRH_CopyOfFRH_State	0x174304
+0x8cd20284	0x3b764	eST_State	faisceau - YAM_St_faisceau_mapmonde	0x17438c
+0x8cd202a4	0x3b784	eST_State	faisceau - MIC_St_faisceau_rouge_ombr	0x174484
+0x8cd202c4	0x3b7a4	eST_State	faisceau - MIC_St_faisceau_bleu	0x17457c
+0x8cd202e4	0x3b7c4	eST_Anim3d	faisceau\faisceau10CM	0x17355c
+0x8cd20300	0x3b7e0	eST_Anim3d	faisceau\champ_force_f	0x173654
+0x8cd2031c	0x3b7fc	eST_Anim3d	faisceau\champ_force_c	0x17374c
+0x8cd20338	0x3b818	eST_Anim3d	faisceau\champ_force_vide	0x173844
+0x8cd20354	0x3b834	eST_Anim3d	faisceau\champ_force_d	0x17393c
+0x8cd20370	0x3b850	eST_Anim3d	faisceau\faisceau_rougemort	0x173a34
+0x8cd2038c	0x3b86c	eST_Anim3d	faisceau\faisceau	0x173b2c
+0x8cd203a8	0x3b888	eST_Anim3d	faisceau\faisceau_rougemort10CM	0x173c24
+0x8cd203c4	0x3b8a4	eST_Anim3d	faisceau\sbire_faisc	0x173da4
+0x8cd203e0	0x3b8c0	eST_Anim3d	faisceau\sbire_faisc_tir	0x173e9c
+0x8cd203fc	0x3b8dc	eST_Anim3d	faisceau\Boule_tir	0x173f94
+0x8cd20418	0x3b8f8	eST_Anim3d	faisceau\faisceau_rouge	0x17408c
+0x8cd20434	0x3b914	eST_Anim3d	faisceau\BOULE	0x174184
+0x8cd20450	0x3b930	eST_Anim3d	faisceau\faisceau_mapmonde	0x174414
+0x8cd2046c	0x3b94c	eST_Anim3d	faisceau\faisceau_bleu_ombr	0x17450c
+0x8cd20488	0x3b968	eST_Anim3d	faisceau\faisceau_bleu	0x174604
+0x8cd26ce0	0x421c0	eST_State	projectiles - YLT_St_pr_lums_jaune	0x172a00
+0x8cd26d00	0x421e0	eST_State	projectiles - BNT_St_pr_lums_f	0x172af8
+0x8cd26d20	0x42200	eST_Anim3d	projectiles\pr_lums_c	0x172a88
+0x8cd26d3c	0x4221c	eST_Anim3d	projectiles\pr_lums_f	0x172b80
+0x8cd26dc0	0x422a0	eST_State	icones - Wait	0x171c78
+0x8cd26de0	0x422c0	eST_State	icones - FRH_St_med_ly	0x171d70
+0x8cd26e00	0x422e0	eST_State	icones - FRH_St_jauge_pause	0x171df8
+0x8cd26e20	0x42300	eST_State	icones - FRH_St_med_pbarbu	0x171ef0
+0x8cd26e40	0x42320	eST_State	icones - FRH_St_med_jano	0x171fe8
+0x8cd26e60	0x42340	eST_State	icones - FRH_St_med_baleine	0x1720e0
+0x8cd26e80	0x42360	eST_State	icones - FRH_St_med_ptizetre	0x1721d8
+0x8cd26ea0	0x42380	eST_State	icones - FRH_St_med_pticouronne	0x1722d0
+0x8cd26ec0	0x423a0	eST_State	icones - FRH_St_med_murfy	0x1723c8
+0x8cd26ee0	0x423c0	eST_Anim3d	icones\med_ly	0x171d00
+0x8cd26efc	0x423dc	eST_Anim3d	icones\jauge_pause	0x171e80
+0x8cd26f18	0x423f8	eST_Anim3d	icones\med_pbarbu	0x171f78
+0x8cd26f34	0x42414	eST_Anim3d	icones\med_jano	0x172070
+0x8cd26f50	0x42430	eST_Anim3d	icones\med_baleine	0x172168
+0x8cd26f6c	0x4244c	eST_Anim3d	icones\med_ptizetre	0x172260
+0x8cd26f88	0x42468	eST_Anim3d	icones\med_pticouronne	0x172358
+0x8cd26fa4	0x42484	eST_Anim3d	icones\med_murfy	0x172450
+0x8cd2a220	0x45700	eST_State	Gen_YAM - Inerte	0x17194c
+0x8cd2a24c	0x4572c	eST_State	World - NoState	0x171354
+0x8cd2a26c	0x4574c	eST_State	Camera - WaitUp	0x1705d4
+0x8cd2a28c	0x4576c	eST_State	Camera - WaitDown	0x17065c
+0x8cd2a2ac	0x4578c	eST_State	rayman - Wait	0x14c32c
+0x8cd2a2cc	0x457ac	eST_State	rayman - YLT_St_ry_marche2	0x14c520
+0x8cd2a2ec	0x457cc	eST_State	rayman - YLT_RunState	0x14c6f8
+0x8cd2a30c	0x457ec	eST_State	rayman - YLT_St_ry_saut1_fin	0x14c8b4
+0x8cd2a32c	0x4580c	eST_State	rayman - YLT_St_ry_saut1_montee	0x14ca8c
+0x8cd2a34c	0x4582c	eST_State	rayman - YLT_St_ry_saut1_debut	0x14cc64
+0x8cd2a36c	0x4584c	eST_State	rayman - YLT_State1	0x14cdcc
+0x8cd2a38c	0x4586c	eST_State	rayman - YLT_State3	0x14d068
+0x8cd2a3ac	0x4588c	eST_State	rayman - YLT_State2	0x14d240
+0x8cd2a3cc	0x458ac	eST_State	rayman - YLT_St_ry_recul2_arret	0x14d4dc
+0x8cd2a3ec	0x458cc	eST_State	rayman - JAC_SusMarche	0x14d6b4
+0x8cd2a40c	0x458ec	eST_State	rayman - JAC_SusAttente	0x14d7e4
+0x8cd2a42c	0x4590c	eST_State	rayman - YLT_St_ry_marche2_dep	0x14d984
+0x8cd2a44c	0x4592c	eST_State	rayman - YLT_St_ry_marche2_fin	0x14db5c
+0x8cd2a46c	0x4594c	eST_State	rayman - YLT_St_ry_sus_stop	0x14dd34
+0x8cd2a48c	0x4596c	eST_State	rayman - YLT_St_ry_sus_accrochage	0x14ded4
+0x8cd2a4ac	0x4598c	eST_State	rayman - YLT_St_ry_sus_start	0x14e004
+0x8cd2a4cc	0x459ac	eST_State	rayman - YLT_St_ry_saut1_cycled	0x14e134
+0x8cd2a4ec	0x459cc	eST_State	rayman - YLT_St_ry_sus_lache2	0x14e328
+0x8cd2a50c	0x459ec	eST_State	rayman - YLT_St_ry_sus_lache1	0x14e58c
+0x8cd2a52c	0x45a0c	eST_State	rayman - YLT_St_ry_acr_attente	0x14e7f0
+0x8cd2a54c	0x45a2c	eST_State	rayman - YLT_St_ry_acr_accrochage	0x14e8e8
+0x8cd2a56c	0x45a4c	eST_State	rayman - JAC_HeliDebut	0x14e9e0
+0x8cd2a58c	0x45a6c	eST_State	rayman - JAC_HeliCycle	0x14ec28
+0x8cd2a5ac	0x45a8c	eST_State	rayman - JAC_HeliFin	0x14ee70
+0x8cd2a5cc	0x45aac	eST_State	rayman - JAC_HeliRetour	0x14f0d4
+0x8cd2a5ec	0x45acc	eST_State	rayman - JAC_HeliRetour2	0x14f31c
+0x8cd2a60c	0x45aec	eST_State	rayman - JAC_State2	0x14f564
+0x8cd2a62c	0x45b0c	eST_State	rayman - JAC_SusPoingRetour2	0x14f758
+0x8cd2a64c	0x45b2c	eST_State	rayman - JAC_SusPoingRetour1	0x14f8f8
+0x8cd2a66c	0x45b4c	eST_State	rayman - YLT_St_ry_acr_ret_base	0x14fa98
+0x8cd2a68c	0x45b6c	eST_State	rayman - YLT_St_ry_pausing	0x14fbac
+0x8cd2a6ac	0x45b8c	eST_State	rayman - CHG_St_ry_mur_attent	0x14fd84
+0x8cd2a6cc	0x45bac	eST_State	rayman - CHG_St_ry_mur_haut	0x14ff24
+0x8cd2a6ec	0x45bcc	eST_State	rayman - CHG_St_ry_mur_bas	0x150070
+0x8cd2a70c	0x45bec	eST_State	rayman - CHG_St_ry_mur_G	0x1501bc
+0x8cd2a72c	0x45c0c	eST_State	rayman - CHG_St_ry_mur_D	0x150308
+0x8cd2a74c	0x45c2c	eST_State	rayman - CHG_St_ry_mur_stopH	0x150454
+0x8cd2a76c	0x45c4c	eST_State	rayman - CHG_St_ry_mur_stopB	0x1505f4
+0x8cd2a78c	0x45c6c	eST_State	rayman - CHG_St_ry_mur_stopD	0x150794
+0x8cd2a7ac	0x45c8c	eST_State	rayman - CHG_St_ry_mur_stopG	0x150934
+0x8cd2a7cc	0x45cac	eST_State	rayman - CHG_St_ry_mur_startH	0x150ad4
+0x8cd2a7ec	0x45ccc	eST_State	rayman - CHG_St_ry_mur_startB	0x150c20
+0x8cd2a80c	0x45cec	eST_State	rayman - CHG_St_ry_mur_startD	0x150d6c
+0x8cd2a82c	0x45d0c	eST_State	rayman - CHG_St_ry_mur_startG	0x150eb8
+0x8cd2a84c	0x45d2c	eST_State	rayman - CHG_St_ry_mur_acroch	0x151004
+0x8cd2a86c	0x45d4c	eST_State	rayman - CHG_St_ry_mur_decroch	0x1511a4
+0x8cd2a88c	0x45d6c	eST_State	rayman - CHG_VarappeDecroche	0x151344
+0x8cd2a8ac	0x45d8c	eST_State	rayman - BNT_Nage_AvanceVersAttente	0x151570
+0x8cd2a8cc	0x45dac	eST_State	rayman - BNT_Nage_TourneGaucheVersAttente	0x15172c
+0x8cd2a8ec	0x45dcc	eST_State	rayman - BNT_Nage_TourneDroiteVersAttente	0x1518e8
+0x8cd2a90c	0x45dec	eST_State	rayman - BNT_Nage_AttenteVersAvance	0x151aa4
+0x8cd2a92c	0x45e0c	eST_State	rayman - BNT_Nage_Attente	0x151c44
+0x8cd2a94c	0x45e2c	eST_State	rayman - BNT_Nage_Avance	0x151e00
+0x8cd2a96c	0x45e4c	eST_State	rayman - BNT_Nage_TourneDroite	0x151fa0
+0x8cd2a98c	0x45e6c	eST_State	rayman - BNT_Nage_AttenteVersTourneGauche	0x152140
+0x8cd2a9ac	0x45e8c	eST_State	rayman - BNT_Nage_AttenteVersTourneDroite	0x1522e0
+0x8cd2a9cc	0x45eac	eST_State	rayman - BNT_Nage_TourneGauche	0x152480
+0x8cd2a9ec	0x45ecc	eST_State	rayman - YLT_St_ry_bloc_D	0x152620
+0x8cd2aa0c	0x45eec	eST_State	rayman - YLT_St_ry_bloc_DEPART	0x152750
+0x8cd2aa2c	0x45f0c	eST_State	rayman - YLT_St_ry_bloc_G	0x152880
+0x8cd2aa4c	0x45f2c	eST_State	rayman - YLT_St_ry_bloc_AV	0x1529b0
+0x8cd2aa6c	0x45f4c	eST_State	rayman - YLT_St_ry_bloc_AR	0x152ae0
+0x8cd2aa8c	0x45f6c	eST_State	rayman - YLT_State7	0x152c10
+0x8cd2aaac	0x45f8c	eST_State	rayman - YLT_St_ry_bloc_STOP	0x152cd0
+0x8cd2aacc	0x45fac	eST_State	rayman - YLT_State5	0x152ea8
+0x8cd2aaec	0x45fcc	eST_State	rayman - YLT_State6	0x152f68
+0x8cd2ab0c	0x45fec	eST_State	rayman - BNT_Nage_Paf	0x153028
+0x8cd2ab2c	0x4600c	eST_State	rayman - BNT_Nage_TourneGaucheVersAvance	0x1531ac
+0x8cd2ab4c	0x4602c	eST_State	rayman - BNT_Nage_TourneDroiteVersAvance	0x1532dc
+0x8cd2ab6c	0x4604c	eST_State	rayman - YLT_St_ry_tourD2	0x15340c
+0x8cd2ab8c	0x4606c	eST_State	rayman - YLT_State21	0x153520
+0x8cd2abac	0x4608c	eST_State	rayman - BNT_Grappin_AvanceVersRecule	0x153634
+0x8cd2abcc	0x460ac	eST_State	rayman - BNT_Grappin_Avance	0x15372c
+0x8cd2abec	0x460cc	eST_State	rayman - BNT_Grappin_ReculeVersAvance	0x153840
+0x8cd2ac0c	0x460ec	eST_State	rayman - BNT_Grappin_Recule	0x153938
+0x8cd2ac2c	0x4610c	eST_State	rayman - BNT_Nage_SautVersNage	0x153a4c
+0x8cd2ac4c	0x4612c	eST_State	rayman - YLT_St_ry_attente2_blink	0x153c08
+0x8cd2ac6c	0x4614c	eST_State	rayman - YLT_State24	0x153dfc
+0x8cd2ac8c	0x4616c	eST_State	rayman - YLT_State25	0x153f80
+0x8cd2acac	0x4618c	eST_State	rayman - BNT_Nage_AttenteBlink	0x154104
+0x8cd2accc	0x461ac	eST_State	rayman - BNT_St_ry_na_TR_na1_march2	0x1542c0
+0x8cd2acec	0x461cc	eST_State	rayman - BNT_Nage_CoursVersAvance	0x154460
+0x8cd2ad0c	0x461ec	eST_State	rayman - BNT_Nage_DeboutVersAttente	0x154600
+0x8cd2ad2c	0x4620c	eST_State	rayman - BNT_Nage_MarcheVersAvance	0x1547bc
+0x8cd2ad4c	0x4622c	eST_State	rayman - BNT_St_ry_na_TR_na1_cour2	0x15495c
+0x8cd2ad6c	0x4624c	eST_State	rayman - BNT_NageVersChute	0x154afc
+0x8cd2ad8c	0x4626c	eST_State	rayman - BNT_St_ry_na_mort_cycle	0x154d28
+0x8cd2adac	0x4628c	eST_State	rayman - BNT_St_ry_na_mort	0x154e3c
+0x8cd2adcc	0x462ac	eST_State	rayman - YLT_St_ry_so2_montee	0x154f34
+0x8cd2adec	0x462cc	eST_State	rayman - YLT_St_ry_so2_crete	0x1550f0
+0x8cd2ae0c	0x462ec	eST_State	rayman - YLT_St_ry_so2_cycleM	0x155354
+0x8cd2ae2c	0x4630c	eST_State	rayman - YLT_State22	0x155510
+0x8cd2ae4c	0x4632c	eST_State	rayman - YLT_St_ry_marche2_tr_so_ma2	0x155704
+0x8cd2ae6c	0x4634c	eST_State	rayman - YLT_St_ry_glis_tr_glis_co	0x1558dc
+0x8cd2ae8c	0x4636c	eST_State	rayman - YLT_St_ry_glis_c1	0x155a98
+0x8cd2aeac	0x4638c	eST_State	rayman - YLT_St_ry_glis_tr_co_glis	0x155c00
+0x8cd2aecc	0x463ac	eST_State	rayman - YLT_St_ry_glis_fin	0x155d68
+0x8cd2aeec	0x463cc	eST_State	rayman - BNT_Nage_ReculeVersAttente	0x155f40
+0x8cd2af0c	0x463ec	eST_State	rayman - YLT_St_ry_ton_wait_c1	0x1560fc
+0x8cd2af2c	0x4640c	eST_State	rayman - YLT_St_ry_ton_march_c1	0x15622c
+0x8cd2af4c	0x4642c	eST_State	rayman - YLT_St_ry_ton_lanceH	0x15635c
+0x8cd2af6c	0x4644c	eST_State	rayman - YLT_St_ry_ton_roket_c1	0x156534
+0x8cd2af8c	0x4646c	eST_State	rayman - YLT_St_ry_ton_march_fin	0x156648
+0x8cd2afac	0x4648c	eST_State	rayman - YLT_St_ry_ton_march_dep	0x156778
+0x8cd2afcc	0x464ac	eST_State	rayman - YLT_St_ry_ton_recul_fin	0x15688c
+0x8cd2afec	0x464cc	eST_State	rayman - YLT_St_ry_ton_roket_dep	0x1569bc
+0x8cd2b00c	0x464ec	eST_State	rayman - YLT_St_ry_ton_lanceV	0x156ad0
+0x8cd2b02c	0x4650c	eST_State	rayman - YLT_St_ry_ton_roket_TR_c1_so	0x156ca8
+0x8cd2b04c	0x4652c	eST_State	rayman - CHR_St_ry_saut4_crete	0x156ed4
+0x8cd2b06c	0x4654c	eST_State	rayman - CHR_St_ry_saut4_cycled	0x157058
+0x8cd2b08c	0x4656c	eST_State	rayman - CHR_St_ry_saut4_cycleM	0x1571dc
+0x8cd2b0ac	0x4658c	eST_State	rayman - CHR_St_ry_saut4_montee	0x157360
+0x8cd2b0cc	0x465ac	eST_State	rayman - CHR_State1	0x1574e4
+0x8cd2b0ec	0x465cc	eST_State	rayman - BNT_St_ry_ton_lanceV	0x1575dc
+0x8cd2b10c	0x465ec	eST_State	rayman - BNT_St_ry_ton_lanceH	0x157664
+0x8cd2b12c	0x4660c	eST_State	rayman - BNT_Nage_Tir1VersAttente	0x1576ec
+0x8cd2b14c	0x4662c	eST_State	rayman - BNT_Nage_Tir2VersAttente	0x1578a8
+0x8cd2b16c	0x4664c	eST_State	rayman - YLT_St_ry_vide	0x157a64
+0x8cd2b18c	0x4666c	eST_State	rayman - FRD_State_ParoiAttente	0x157b5c
+0x8cd2b1ac	0x4668c	eST_State	rayman - FRD_State_ParoiAvance	0x157ce0
+0x8cd2b1cc	0x466ac	eST_State	rayman - FRD_State_ParoiRecul	0x157e2c
+0x8cd2b1ec	0x466cc	eST_State	rayman - FRD_St_ry_paroi_recul_debut	0x157f78
+0x8cd2b20c	0x466ec	eST_State	rayman - FRD_State_ParoiAvanceDeb	0x1580c4
+0x8cd2b22c	0x4670c	eST_State	rayman - FRD_State_ParoiAvanceFin	0x158210
+0x8cd2b24c	0x4672c	eST_State	rayman - FRD_State_ParoiReculFin	0x158394
+0x8cd2b26c	0x4674c	eST_State	rayman - FRD_State_ParoiAttenteFin	0x158518
+0x8cd2b28c	0x4676c	eST_State	rayman - FRD_State_ParoiAttenteDeb	0x15869c
+0x8cd2b2ac	0x4678c	eST_State	rayman - YLT_St_ry_poin_fin2	0x1587e8
+0x8cd2b2cc	0x467ac	eST_State	rayman - YLT_St_ry_poin_fin1	0x1589c0
+0x8cd2b2ec	0x467cc	eST_State	rayman - YLT_St_ry_susB_D	0x158b98
+0x8cd2b30c	0x467ec	eST_State	rayman - YLT_State26	0x158cc8
+0x8cd2b32c	0x4680c	eST_State	rayman - YLT_St_ry_susB_AV	0x158df8
+0x8cd2b34c	0x4682c	eST_State	rayman - YLT_St_ry_susB_G	0x158f28
+0x8cd2b36c	0x4684c	eST_State	rayman - YLT_St_ry_susB_start	0x159058
+0x8cd2b38c	0x4686c	eST_State	rayman - YLT_State28	0x159188
+0x8cd2b3ac	0x4688c	eST_State	rayman - YLT_State31	0x159248
+0x8cd2b3cc	0x468ac	eST_State	rayman - YLT_State32	0x159308
+0x8cd2b3ec	0x468cc	eST_State	rayman - CHG_St_ry_paf_electrique	0x1593c8
+0x8cd2b40c	0x468ec	eST_State	rayman - YLT_St_ry_heli_trans_at	0x1594c0
+0x8cd2b42c	0x4690c	eST_State	rayman - YLT_St_ry_heli_trans_marche	0x159698
+0x8cd2b44c	0x4692c	eST_State	rayman - CHG_St_ry_inf	0x15988c
+0x8cd2b46c	0x4694c	eST_State	rayman - CHG_St_ry_inf_start	0x159984
+0x8cd2b48c	0x4696c	eST_State	rayman - CHG_St_ry_na_paf1	0x159a7c
+0x8cd2b4ac	0x4698c	eST_State	rayman - CHG_St_ry_paf_air	0x159b04
+0x8cd2b4cc	0x469ac	eST_State	rayman - CHG_St_ry_paf_sol	0x159c18
+0x8cd2b4ec	0x469cc	eST_State	rayman - CHG_PafEcraseFinTransition	0x159d48
+0x8cd2b50c	0x469ec	eST_State	rayman - BNT_NageAttenteVersDebout	0x159f20
+0x8cd2b52c	0x46a0c	eST_State	rayman - CHG_St_ry_paf_chut_infini_cycle	0x15a0f8
+0x8cd2b54c	0x46a2c	eST_State	rayman - YLT_St_ry_ejecte_c1	0x15a180
+0x8cd2b56c	0x46a4c	eST_State	rayman - YLT_St_ry_ejecte_TR_C1_so2crete	0x15a2b0
+0x8cd2b58c	0x46a6c	eST_State	rayman - BNT_RamasseTonneauAuSol	0x15a46c
+0x8cd2b5ac	0x46a8c	eST_State	rayman - BNT_AttrapeTonneauAuVol	0x15a580
+0x8cd2b5cc	0x46aac	eST_State	rayman - CHR_PafEtourdiNormal	0x15a694
+0x8cd2b5ec	0x46acc	eST_State	rayman - BNT_St_ry_ton_roket_c2	0x15a86c
+0x8cd2b60c	0x46aec	eST_State	rayman - BNT_Nage_RetourneVersNormal	0x15a964
+0x8cd2b62c	0x46b0c	eST_State	rayman - BNT_Nage_AttenteSeRetourne	0x15ab20
+0x8cd2b64c	0x46b2c	eST_State	rayman - BNT_Nage_AttenteRetourne	0x15ac94
+0x8cd2b66c	0x46b4c	eST_State	rayman - BNT_St_ry_mortpiranha_cycle1	0x15ae24
+0x8cd2b68c	0x46b6c	eST_State	rayman - BNT_St_ry_mortpiranha_cycle3	0x15af1c
+0x8cd2b6ac	0x46b8c	eST_State	rayman - BNT_St_ry_mortpiranha_cycle2	0x15b014
+0x8cd2b6cc	0x46bac	eST_State	rayman - BNT_St_ry_meurt	0x15b10c
+0x8cd2b6ec	0x46bcc	eST_State	rayman - BNT_St_ry_naissance	0x15b220
+0x8cd2b70c	0x46bec	eST_State	rayman - BNT_St_ry_mortlave_cycle1	0x15b318
+0x8cd2b72c	0x46c0c	eST_State	rayman - BNT_St_ry_mortlave_fin	0x15b410
+0x8cd2b74c	0x46c2c	eST_State	rayman - BNT_St_ry_mortlave_tr_so_cycle	0x15b508
+0x8cd2b76c	0x46c4c	eST_State	rayman - YLT_St_ry_sus_paf	0x15b600
+0x8cd2b78c	0x46c6c	eST_State	rayman - CHR_St_ry_glis_tr_at2_glis	0x15b6f8
+0x8cd2b7ac	0x46c8c	eST_State	rayman - BNT_EcraseCycle	0x15b860
+0x8cd2b7cc	0x46cac	eST_State	rayman - BNT_EcraseDebut	0x15b974
+0x8cd2b7ec	0x46ccc	eST_State	rayman - BNT_St_RMDansLeSiegeRusse	0x15ba6c
+0x8cd2b80c	0x46cec	eST_State	rayman - YLT_St_ry_glis_c1_tournG	0x15baf4
+0x8cd2b82c	0x46d0c	eST_State	rayman - YLT_St_ry_glis_c1_tournD	0x15bc5c
+0x8cd2b84c	0x46d2c	eST_State	rayman - YLT_St_ry_glis_c1_tr_tournG	0x15bdc4
+0x8cd2b86c	0x46d4c	eST_State	rayman - YLT_St_ry_glis_c1_tr_tournD	0x15bf2c
+0x8cd2b88c	0x46d6c	eST_State	rayman - YLT_St_ry_glis_tournD_tr_c1	0x15c094
+0x8cd2b8ac	0x46d8c	eST_State	rayman - YLT_St_ry_glis_tournG_tr_c1	0x15c1fc
+0x8cd2b8cc	0x46dac	eST_State	rayman - YLT_St_ry_marche1	0x15c364
+0x8cd2b8ec	0x46dcc	eST_State	rayman - YLT_St_ry_trot	0x15c520
+0x8cd2b90c	0x46dec	eST_State	rayman - DS1_St_ry_marche1_dep	0x15c6dc
+0x8cd2b92c	0x46e0c	eST_State	rayman - DS1_St_ry_marche1_2_fin	0x15c898
+0x8cd2b94c	0x46e2c	eST_State	rayman - BNT_St_ry_vide_apres_meurt	0x15ca70
+0x8cd2b96c	0x46e4c	eST_State	rayman - BNT_St_RM_Victoire01	0x15caf8
+0x8cd2b98c	0x46e6c	eST_State	rayman - BNT_St_ry_joie_deb1	0x15cbf0
+0x8cd2b9ac	0x46e8c	eST_State	rayman - BNT_St_ry_dance	0x15cce8
+0x8cd2b9cc	0x46eac	eST_State	rayman - BNT_St_ry_joie_retour	0x15cde0
+0x8cd2b9ec	0x46ecc	eST_State	rayman - BNT_St_ry_joie_deb	0x15ced8
+0x8cd2ba0c	0x46eec	eST_State	rayman - BNT_St_ry_fin_map	0x15cf60
+0x8cd2ba2c	0x46f0c	eST_State	rayman - BNT_Nage_SautVersAvance	0x15d058
+0x8cd2ba4c	0x46f2c	eST_State	rayman - BNT_St_ry_poin_delai2	0x15d188
+0x8cd2ba6c	0x46f4c	eST_State	rayman - BNT_St_ry_poin_debut	0x15d3d0
+0x8cd2ba8c	0x46f6c	eST_State	rayman - BNT_St_ry_poin_ANT	0x15d58c
+0x8cd2baac	0x46f8c	eST_State	rayman - BNT_St_ry_poin_tir2	0x15d7b8
+0x8cd2bacc	0x46fac	eST_State	rayman - BNT_St_ry_poin_tir1	0x15d9e4
+0x8cd2baec	0x46fcc	eST_State	rayman - BNT_St_ry_poin_delai1	0x15dc10
+0x8cd2bb0c	0x46fec	eST_State	rayman - BNT_St_ry_sus_po_debut	0x15de58
+0x8cd2bb2c	0x4700c	eST_State	rayman - BNT_St_ry_sus_po_ANT	0x15e014
+0x8cd2bb4c	0x4702c	eST_State	rayman - BNT_St_ry_sus_po_tir1	0x15e1d0
+0x8cd2bb6c	0x4704c	eST_State	rayman - BNT_St_ry_sus_po_delai1	0x15e38c
+0x8cd2bb8c	0x4706c	eST_State	rayman - BNT_St_ry_sus_po_tir2	0x15e564
+0x8cd2bbac	0x4708c	eST_State	rayman - BNT_St_ry_sus_po_delai2	0x15e720
+0x8cd2bbcc	0x470ac	eST_State	rayman - BNT_St_ry_heli_poin_cycle	0x15e8f8
+0x8cd2bbec	0x470cc	eST_State	rayman - BNT_St_ry_heli_poin_delai2	0x15eb40
+0x8cd2bc0c	0x470ec	eST_State	rayman - BNT_St_ry_heli_poin_tir2	0x15eda4
+0x8cd2bc2c	0x4710c	eST_State	rayman - BNT_St_ry_heli_poin_debu	0x15efd0
+0x8cd2bc4c	0x4712c	eST_State	rayman - BNT_St_ry_na_waitT_delai1	0x15f1a8
+0x8cd2bc6c	0x4714c	eST_State	rayman - BNT_St_ry_na_waitT_dep	0x15f330
+0x8cd2bc8c	0x4716c	eST_State	rayman - BNT_St_ry_na_waitT_tir1	0x15f49c
+0x8cd2bcac	0x4718c	eST_State	rayman - BNT_St_ry_na_waitT_delai2	0x15f608
+0x8cd2bccc	0x471ac	eST_State	rayman - BNT_St_ry_na_waitT_tir2	0x15f790
+0x8cd2bcec	0x471cc	eST_State	rayman - BNT_Nage_Tir1VersAvance	0x15f8fc
+0x8cd2bd0c	0x471ec	eST_State	rayman - BNT_Nage_Tir2VersAvance	0x15fa10
+0x8cd2bd2c	0x4720c	eST_State	rayman - BNT_St_ry_so_po_tir2	0x15fb24
+0x8cd2bd4c	0x4722c	eST_State	rayman - BNT_St_ry_so_po_tir1	0x15fddc
+0x8cd2bd6c	0x4724c	eST_State	rayman - BNT_St_ry_so_po_delai1	0x160094
+0x8cd2bd8c	0x4726c	eST_State	rayman - BNT_St_ry_so_po_delai2	0x160368
+0x8cd2bdac	0x4728c	eST_State	rayman - BNT_St_ry_tir_AV_tir1	0x16063c
+0x8cd2bdcc	0x472ac	eST_State	rayman - BNT_St_ry_tir_AV_delai1	0x160814
+0x8cd2bdec	0x472cc	eST_State	rayman - BNT_St_ry_tir_D_tir1	0x160a08
+0x8cd2be0c	0x472ec	eST_State	rayman - BNT_St_ry_tir_G_delai2	0x160be0
+0x8cd2be2c	0x4730c	eST_State	rayman - BNT_St_ry_tir_AV_tir2	0x160dd4
+0x8cd2be4c	0x4732c	eST_State	rayman - BNT_St_ry_tir_AR_delai2	0x160fac
+0x8cd2be6c	0x4734c	eST_State	rayman - BNT_St_ry_tir_G_tir1	0x1611a0
+0x8cd2be8c	0x4736c	eST_State	rayman - BNT_St_ry_tir_AV_delai2	0x161378
+0x8cd2beac	0x4738c	eST_State	rayman - BNT_St_ry_tir_G_delai1	0x16156c
+0x8cd2becc	0x473ac	eST_State	rayman - BNT_St_ry_tir_AR_delai1	0x161760
+0x8cd2beec	0x473cc	eST_State	rayman - BNT_St_ry_tir_AR_tir1	0x161954
+0x8cd2bf0c	0x473ec	eST_State	rayman - BNT_St_ry_tir_D_delai1	0x161b2c
+0x8cd2bf2c	0x4740c	eST_State	rayman - BNT_St_ry_tir_D_delai2	0x161d20
+0x8cd2bf4c	0x4742c	eST_State	rayman - BNT_St_ry_tir_G_tir2	0x161f14
+0x8cd2bf6c	0x4744c	eST_State	rayman - BNT_St_ry_tir_AR_tir2	0x1620ec
+0x8cd2bf8c	0x4746c	eST_State	rayman - BNT_St_ry_tir_D_tir2	0x1622c4
+0x8cd2bfac	0x4748c	eST_State	rayman - BNT_St_tr_ry_tir_AV_tir1	0x16249c
+0x8cd2bfcc	0x474ac	eST_State	rayman - BNT_St_tr_ry_tir_AV_delai2	0x162604
+0x8cd2bfec	0x474cc	eST_State	rayman - BNT_St_tr_ry_tir_AV_delai1	0x162788
+0x8cd2c00c	0x474ec	eST_State	rayman - BNT_St_tr_ry_tir_AV_tir2	0x16290c
+0x8cd2c02c	0x4750c	eST_State	rayman - BNT_St_tr_ry_tir_D_tir1	0x162a74
+0x8cd2c04c	0x4752c	eST_State	rayman - BNT_St_tr_ry_tir_G_delai1	0x162bdc
+0x8cd2c06c	0x4754c	eST_State	rayman - BNT_St_tr_ry_tir_AR_delai1	0x162d60
+0x8cd2c08c	0x4756c	eST_State	rayman - BNT_St_tr_ry_tir_G_tir2	0x162ee4
+0x8cd2c0ac	0x4758c	eST_State	rayman - BNT_St_tr_ry_tir_AR_tir2	0x16304c
+0x8cd2c0cc	0x475ac	eST_State	rayman - BNT_St_tr_ry_tir_D_delai2	0x1631b4
+0x8cd2c0ec	0x475cc	eST_State	rayman - BNT_St_tr_ry_tir_D_tir2	0x163338
+0x8cd2c10c	0x475ec	eST_State	rayman - BNT_St_tr_ry_tir_AR_delai2	0x1634a0
+0x8cd2c12c	0x4760c	eST_State	rayman - BNT_St_tr_ry_tir_G_tir1	0x163624
+0x8cd2c14c	0x4762c	eST_State	rayman - BNT_St_tr_ry_tir_G_delai2	0x16378c
+0x8cd2c16c	0x4764c	eST_State	rayman - BNT_St_tr_ry_tir_AR_tir1	0x163910
+0x8cd2c18c	0x4766c	eST_State	rayman - BNT_St_tr_ry_tir_D_delai1	0x163a78
+0x8cd2c1ac	0x4768c	eST_State	rayman - BNT_St_ry_tir_course_tir2	0x163bfc
+0x8cd2c1cc	0x476ac	eST_State	rayman - BNT_St_ry_tir_course_delai2	0x163d64
+0x8cd2c1ec	0x476cc	eST_State	rayman - BNT_St_ry_tir_course_delai1	0x163ee8
+0x8cd2c20c	0x476ec	eST_State	rayman - BNT_St_ry_tir_course_tir1	0x16406c
+0x8cd2c22c	0x4770c	eST_State	rayman - BNT_St_tr_ry_poin_tir1	0x1641d4
+0x8cd2c24c	0x4772c	eST_State	rayman - BNT_St_tr_ry_poin_delai1	0x164390
+0x8cd2c26c	0x4774c	eST_State	rayman - BNT_St_tr_ry_poin_delai2	0x164568
+0x8cd2c28c	0x4776c	eST_State	rayman - BNT_St_tr_ry_poin_tir2	0x164740
+0x8cd2c2ac	0x4778c	eST_State	rayman - BNT_St_tr_ry_tir_course_tir1	0x1648fc
+0x8cd2c2cc	0x477ac	eST_State	rayman - BNT_St_tr_ry_tir_course_delai1	0x164a64
+0x8cd2c2ec	0x477cc	eST_State	rayman - BNT_St_tr_ry_tir_course_tir2	0x164be8
+0x8cd2c30c	0x477ec	eST_State	rayman - BNT_St_tr_ry_tir_course_delai2	0x164d50
+0x8cd2c32c	0x4780c	eST_State	rayman - BNT_St_ry_glis_tournD_tr_c1	0x164ed4
+0x8cd2c34c	0x4782c	eST_State	rayman - BNT_St_ry_glis_tournG_tr_c1	0x164fcc
+0x8cd2c36c	0x4784c	eST_State	rayman - BNT_St_ry_tr_cour_so_2	0x1650c4
+0x8cd2c38c	0x4786c	eST_State	rayman - BNT_St_ry_paroi_debut1	0x16529c
+0x8cd2c3ac	0x4788c	eST_State	rayman - BNT_St_tr_ry_sus_po_delai1	0x165404
+0x8cd2c3cc	0x478ac	eST_State	rayman - BNT_St_tr_ry_sus_po_tir2	0x16556c
+0x8cd2c3ec	0x478cc	eST_State	rayman - BNT_St_tr_ry_sus_po_tir1	0x1656b8
+0x8cd2c40c	0x478ec	eST_State	rayman - BNT_St_tr_ry_so_po_tir1	0x165804
+0x8cd2c42c	0x4790c	eST_State	rayman - BNT_St_tr_ry_so_po_delai1	0x165a4c
+0x8cd2c44c	0x4792c	eST_State	rayman - BNT_St_tr_ry_sus_po_delai2	0x165cb0
+0x8cd2c46c	0x4794c	eST_State	rayman - BNT_St_tr_ry_so_po_tir2	0x165e18
+0x8cd2c48c	0x4796c	eST_State	rayman - BNT_St_tr_ry_so_po_delai2	0x166060
+0x8cd2c4ac	0x4798c	eST_State	rayman - BNT_St_tr_ry_heli_poin_tir1	0x1662c4
+0x8cd2c4cc	0x479ac	eST_State	rayman - BNT_St_tr_ry_heli_poin_delai2	0x16650c
+0x8cd2c4ec	0x479cc	eST_State	rayman - BNT_St_ry_heli_poin_delai1	0x166700
+0x8cd2c50c	0x479ec	eST_State	rayman - BNT_St_ry_heli_poin_tir1	0x166948
+0x8cd2c52c	0x47a0c	eST_State	rayman - BNT_St_tr_ry_heli_poin_tir2	0x166b20
+0x8cd2c54c	0x47a2c	eST_State	rayman - BNT_St_tr_ry_heli_poin_delai1	0x166cf8
+0x8cd2c56c	0x47a4c	eST_State	rayman - BNT_St_ry_tir1_AR_accu	0x166ed0
+0x8cd2c58c	0x47a6c	eST_State	rayman - BNT_St_ry_tir1_D_accu	0x1670a8
+0x8cd2c5ac	0x47a8c	eST_State	rayman - BNT_St_ry_tir1_G_accu	0x167280
+0x8cd2c5cc	0x47aac	eST_State	rayman - BNT_St_ry_tir1_AV_accu	0x167458
+0x8cd2c5ec	0x47acc	eST_State	rayman - BNT_RouleBouleAvantVersCourse	0x167630
+0x8cd2c60c	0x47aec	eST_State	rayman - BNT_RouleBouleAvantVersCourseLente	0x1677ec
+0x8cd2c62c	0x47b0c	eST_State	rayman - BNT_St_ry_heli_trans_marche	0x167900
+0x8cd2c64c	0x47b2c	eST_State	rayman - BNT_St_ry_heli_trans_marche1	0x167a4c
+0x8cd2c66c	0x47b4c	eST_State	rayman - BNT_St_ry_heli_trans_marche2	0x167b98
+0x8cd2c68c	0x47b6c	eST_State	rayman - BNT_St_ry_saut1_cycled_tr_gliss	0x167ce4
+0x8cd2c6ac	0x47b8c	eST_State	rayman - BNT_St_ry_saut1_cycled_tr_gliss1	0x167e4c
+0x8cd2c6cc	0x47bac	eST_State	rayman - BNT_St_ry_saut1_cycled_tr_gliss2	0x167f44
+0x8cd2c6ec	0x47bcc	eST_State	rayman - BNT_St_tr_ry_na_waitT_tir1	0x16803c
+0x8cd2c70c	0x47bec	eST_State	rayman - BNT_St_tr_ry_na_waitT_delai1	0x168138
+0x8cd2c72c	0x47c0c	eST_State	rayman - BNT_St_tr_ry_na_waitT_delai2	0x168250
+0x8cd2c74c	0x47c2c	eST_State	rayman - BNT_St_tr_ry_na_waitT_tir2	0x168368
+0x8cd2c76c	0x47c4c	eST_State	rayman - BNT_St_ry_acr_ret_base_60_2	0x168464
+0x8cd2c78c	0x47c6c	eST_State	rayman - BNT_St_ry_bskt_2_1	0x16863c
+0x8cd2c7ac	0x47c8c	eST_State	rayman - BNT_St_ry_bskt_doa_debut	0x168734
+0x8cd2c7cc	0x47cac	eST_State	rayman - BNT_St_ry_bskt_cycle2	0x16882c
+0x8cd2c7ec	0x47ccc	eST_State	rayman - BNT_St_ry_bskt_doa_cycle	0x16895c
+0x8cd2c80c	0x47cec	eST_State	rayman - BNT_St_ry_bskt_cycle3	0x168a70
+0x8cd2c82c	0x47d0c	eST_State	rayman - BNT_St_ry_bskt_1_3	0x168ba0
+0x8cd2c84c	0x47d2c	eST_State	rayman - BNT_St_ry_bskt_4_3	0x168c98
+0x8cd2c86c	0x47d4c	eST_State	rayman - BNT_St_ry_bskt_cycle4	0x168d90
+0x8cd2c88c	0x47d6c	eST_State	rayman - BNT_St_ry_bskt_1_4	0x168ea4
+0x8cd2c8ac	0x47d8c	eST_State	rayman - BNT_St_ry_bskt_doa_fin	0x168f9c
+0x8cd2c8cc	0x47dac	eST_State	rayman - BNT_St_ry_bskt_debut2	0x169094
+0x8cd2c8ec	0x47dcc	eST_State	rayman - BNT_St_ry_bskt_cycle1	0x16918c
+0x8cd2c90c	0x47dec	eST_State	rayman - BNT_St_ry_bskt_3_2	0x1692bc
+0x8cd2c92c	0x47e0c	eST_State	rayman - BNT_St_ry_bskt_fin	0x1693b4
+0x8cd2c94c	0x47e2c	eST_State	rayman - BNT_St_ry_reflexion_deb	0x16958c
+0x8cd2c96c	0x47e4c	eST_State	rayman - BNT_St_ry_reflexion_cycl	0x1696a0
+0x8cd2c98c	0x47e6c	eST_State	rayman - BNT_St_ry_reflexion_fin	0x1697b4
+0x8cd2c9ac	0x47e8c	eST_State	rayman - IKI_STA_Grimace	0x1698ac
+0x8cd2c9cc	0x47eac	eST_Anim3d	rayman\ry_attente2	0x14c3b4
+0x8cd2ca54	0x47f34	eST_Anim3d	rayman\ry_marche2_60_recal	0x14c5a8
+0x8cd2cad0	0x47fb0	eST_Anim3d	rayman\ry_course2_60_recal	0x14c780
+0x8cd2cb40	0x48020	eST_Anim3d	rayman\ry_saut1_fin	0x14c93c
+0x8cd2cbbc	0x4809c	eST_Anim3d	rayman\ry_saut1_montee	0x14cb14
+0x8cd2cc38	0x48118	eST_Anim3d	rayman\ry_saut1_debut	0x14ccec
+0x8cd2cc84	0x48164	eST_Anim3d	rayman\ry_saut1_crete	0x14ce54
+0x8cd2cd54	0x48234	eST_Anim3d	rayman\ry_saut1_cycleM	0x14d0f0
+0x8cd2cdd0	0x482b0	eST_Anim3d	rayman\ry_saut1_cycled	0x14d2c8
+0x8cd2cea0	0x48380	eST_Anim3d	rayman\ry_recul2_arret	0x14d564
+0x8cd2cf1c	0x483fc	eST_Anim3d	rayman\ry_sus_marche	0x14d73c
+0x8cd2cf50	0x48430	eST_Anim3d	rayman\ry_sus_attent	0x14d86c
+0x8cd2cfb4	0x48494	eST_Anim3d	rayman\ry_marche2_dep	0x14da0c
+0x8cd2d030	0x48510	eST_Anim3d	rayman\ry_marche2_fin	0x14dbe4
+0x8cd2d0ac	0x4858c	eST_Anim3d	rayman\ry_sus_stop	0x14ddbc
+0x8cd2d110	0x485f0	eST_Anim3d	rayman\ry_sus_accrochage	0x14df5c
+0x8cd2d144	0x48624	eST_Anim3d	rayman\ry_sus_start	0x14e08c
+0x8cd2d214	0x486f4	eST_Anim3d	rayman\ry_sus_lache2	0x14e3b0
+0x8cd2d2cc	0x487ac	eST_Anim3d	rayman\ry_sus_lache1	0x14e614
+0x8cd2d384	0x48864	eST_Anim3d	rayman\ry_acr_attente	0x14e878
+0x8cd2d3a0	0x48880	eST_Anim3d	rayman\ry_acr_accrochage	0x14e970
+0x8cd2d3bc	0x4889c	eST_Anim3d	rayman\ry_heli_debut	0x14ea68
+0x8cd2d468	0x48948	eST_Anim3d	rayman\ry_heli_cycle	0x14ecb0
+0x8cd2d514	0x489f4	eST_Anim3d	rayman\ry_heli_fin	0x14eef8
+0x8cd2d5cc	0x48aac	eST_Anim3d	rayman\ry_heli_poin_retour	0x14f15c
+0x8cd2d678	0x48b58	eST_Anim3d	rayman\ry_heli_poin_retour2	0x14f3a4
+0x8cd2d7c0	0x48ca0	eST_Anim3d	rayman\ry_sus_po_retour2	0x14f7e0
+0x8cd2d824	0x48d04	eST_Anim3d	rayman\ry_sus_po_retour1	0x14f980
+0x8cd2d888	0x48d68	eST_Anim3d	rayman\ry_acr_ret_base_60	0x14fb20
+0x8cd2d8b0	0x48d90	eST_Anim3d	rayman\ry_pausing	0x14fc34
+0x8cd2d92c	0x48e0c	eST_Anim3d	rayman\ry_mur_attent	0x14fe0c
+0x8cd2d990	0x48e70	eST_Anim3d	rayman\ry_mur_haut	0x14ffac
+0x8cd2d9d0	0x48eb0	eST_Anim3d	rayman\ry_mur_bas	0x1500f8
+0x8cd2da10	0x48ef0	eST_Anim3d	rayman\ry_mur_G	0x150244
+0x8cd2da50	0x48f30	eST_Anim3d	rayman\ry_mur_D	0x150390
+0x8cd2da90	0x48f70	eST_Anim3d	rayman\ry_mur_stopH	0x1504dc
+0x8cd2daf4	0x48fd4	eST_Anim3d	rayman\ry_mur_stopB	0x15067c
+0x8cd2db58	0x49038	eST_Anim3d	rayman\ry_mur_stopD	0x15081c
+0x8cd2dbbc	0x4909c	eST_Anim3d	rayman\ry_mur_stopG	0x1509bc
+0x8cd2dc20	0x49100	eST_Anim3d	rayman\ry_mur_startH	0x150b5c
+0x8cd2dc60	0x49140	eST_Anim3d	rayman\ry_mur_startB	0x150ca8
+0x8cd2dca0	0x49180	eST_Anim3d	rayman\ry_mur_startD	0x150df4
+0x8cd2dce0	0x491c0	eST_Anim3d	rayman\ry_mur_startG	0x150f40
+0x8cd2dd20	0x49200	eST_Anim3d	rayman\ry_mur_acroch	0x15108c
+0x8cd2dd84	0x49264	eST_Anim3d	rayman\ry_mur_decroch	0x15122c
+0x8cd2dde8	0x492c8	eST_Anim3d	rayman\ry_mur_decroch2	0x1513cc
+0x8cd2de88	0x49368	eST_Anim3d	rayman\ry_na_fin1	0x1515f8
+0x8cd2def8	0x493d8	eST_Anim3d	rayman\ry_na_waitG_t2	0x1517b4
+0x8cd2df68	0x49448	eST_Anim3d	rayman\ry_na_waitD_t2	0x151970
+0x8cd2dfd8	0x494b8	eST_Anim3d	rayman\ry_na_dep1	0x151b2c
+0x8cd2e03c	0x4951c	eST_Anim3d	rayman\ry_na_wait_c1	0x151ccc
+0x8cd2e0ac	0x4958c	eST_Anim3d	rayman\ry_na_c1	0x151e88
+0x8cd2e110	0x495f0	eST_Anim3d	rayman\ry_na_waitD_c1	0x152028
+0x8cd2e174	0x49654	eST_Anim3d	rayman\ry_na_waitG_t1	0x1521c8
+0x8cd2e1d8	0x496b8	eST_Anim3d	rayman\ry_na_waitD_t1	0x152368
+0x8cd2e23c	0x4971c	eST_Anim3d	rayman\ry_na_waitG_c1	0x152508
+0x8cd2e2a0	0x49780	eST_Anim3d	rayman\ry_bloc_D	0x1526a8
+0x8cd2e2d4	0x497b4	eST_Anim3d	rayman\ry_bloc_DEPART	0x1527d8
+0x8cd2e308	0x497e8	eST_Anim3d	rayman\ry_bloc_G	0x152908
+0x8cd2e33c	0x4981c	eST_Anim3d	rayman\ry_bloc_AV	0x152a38
+0x8cd2e370	0x49850	eST_Anim3d	rayman\ry_bloc_AR	0x152b68
+0x8cd2e3bc	0x4989c	eST_Anim3d	rayman\ry_bloc_STOP	0x152d58
+0x8cd2e468	0x49948	eST_Anim3d	rayman\ry_na_paf1	0x1530b0
+0x8cd2e550	0x49a30	eST_Anim3d	rayman\ry_tourD2	0x153494
+0x8cd2e578	0x49a58	eST_Anim3d	rayman\ry_tourG2	0x1535a8
+0x8cd2e5a0	0x49a80	eST_Anim3d	rayman\ry_grapin1vers2	0x1536bc
+0x8cd2e5bc	0x49a9c	eST_Anim3d	rayman\ry_grapin1	0x1537b4
+0x8cd2e5e4	0x49ac4	eST_Anim3d	rayman\ry_grapin2vers1	0x1538c8
+0x8cd2e600	0x49ae0	eST_Anim3d	rayman\ry_grapin2	0x1539c0
+0x8cd2e628	0x49b08	eST_Anim3d	rayman\ry_na_TR_so_na	0x153ad4
+0x8cd2e698	0x49b78	eST_Anim3d	rayman\ry_attente2_blink	0x153c90
+0x8cd2e7f8	0x49cd8	eST_Anim3d	rayman\ry_na_wait_c3	0x15418c
+0x8cd2e868	0x49d48	eST_Anim3d	rayman\ry_na_TR_na1_march2	0x154348
+0x8cd2e8cc	0x49dac	eST_Anim3d	rayman\ry_na_TR_cour2_na1	0x1544e8
+0x8cd2e930	0x49e10	eST_Anim3d	rayman\ry_na_tr_attent2_waitc1	0x154688
+0x8cd2e9a0	0x49e80	eST_Anim3d	rayman\ry_na_TR_march2_na1	0x154844
+0x8cd2ea04	0x49ee4	eST_Anim3d	rayman\ry_na_TR_na1_cour2	0x1549e4
+0x8cd2ea68	0x49f48	eST_Anim3d	rayman\ry_na_TR_waitc1_soD	0x154b84
+0x8cd2eb08	0x49fe8	eST_Anim3d	rayman\ry_na_mort_cycle	0x154db0
+0x8cd2eb30	0x4a010	eST_Anim3d	rayman\ry_na_mort	0x154ec4
+0x8cd2eb4c	0x4a02c	eST_Anim3d	rayman\ry_so2_montee	0x154fbc
+0x8cd2ebbc	0x4a09c	eST_Anim3d	rayman\ry_so2_crete	0x155178
+0x8cd2ec74	0x4a154	eST_Anim3d	rayman\ry_so2_cycleM	0x1553dc
+0x8cd2ed80	0x4a260	eST_Anim3d	rayman\ry_marche2_TR_so_ma2	0x15578c
+0x8cd2edfc	0x4a2dc	eST_Anim3d	rayman\ry_glis_tr_glis_co	0x155964
+0x8cd2ee6c	0x4a34c	eST_Anim3d	rayman\ry_glis_c1	0x155b20
+0x8cd2eeb8	0x4a398	eST_Anim3d	rayman\ry_glis_tr_co_glis	0x155c88
+0x8cd2ef04	0x4a3e4	eST_Anim3d	rayman\ry_glis_fin	0x155df0
+0x8cd2ef80	0x4a460	eST_Anim3d	rayman\ry_na_ar_fin	0x155fc8
+0x8cd2eff0	0x4a4d0	eST_Anim3d	rayman\ry_ton_wait_c1	0x156184
+0x8cd2f024	0x4a504	eST_Anim3d	rayman\ry_ton_march_c1	0x1562b4
+0x8cd2f058	0x4a538	eST_Anim3d	rayman\ry_ton_lanceH	0x1563e4
+0x8cd2f0d4	0x4a5b4	eST_Anim3d	rayman\ry_ton_roket_c1	0x1565bc
+0x8cd2f0fc	0x4a5dc	eST_Anim3d	rayman\ry_ton_march_fin	0x1566d0
+0x8cd2f130	0x4a610	eST_Anim3d	rayman\ry_ton_march_dep	0x156800
+0x8cd2f158	0x4a638	eST_Anim3d	rayman\ry_ton_recul_fin	0x156914
+0x8cd2f18c	0x4a66c	eST_Anim3d	rayman\ry_ton_roket_dep	0x156a44
+0x8cd2f1b4	0x4a694	eST_Anim3d	rayman\ry_ton_lanceV	0x156b58
+0x8cd2f230	0x4a710	eST_Anim3d	rayman\ry_ton_roket_TR_c1_so	0x156d30
+0x8cd2f2d0	0x4a7b0	eST_Anim3d	rayman\ry_saut4_crete	0x156f5c
+0x8cd2f328	0x4a808	eST_Anim3d	rayman\ry_saut4_cycled	0x1570e0
+0x8cd2f380	0x4a860	eST_Anim3d	rayman\ry_saut4_cycleM	0x157264
+0x8cd2f3d8	0x4a8b8	eST_Anim3d	rayman\ry_saut4_montee	0x1573e8
+0x8cd2f460	0x4a940	eST_Anim3d	rayman\ry_na_waitT_fin1	0x157774
+0x8cd2f4d0	0x4a9b0	eST_Anim3d	rayman\ry_na_waitT_fin2	0x157930
+0x8cd2f540	0x4aa20	eST_Anim3d	rayman\ry_vide	0x157aec
+0x8cd2f55c	0x4aa3c	eST_Anim3d	rayman\ry_paroi_attente	0x157be4
+0x8cd2f5b4	0x4aa94	eST_Anim3d	rayman\ry_paroi_avance1	0x157d68
+0x8cd2f5f4	0x4aad4	eST_Anim3d	rayman\ry_paroi_recul1	0x157eb4
+0x8cd2f634	0x4ab14	eST_Anim3d	rayman\ry_paroi_recul_debut	0x158000
+0x8cd2f674	0x4ab54	eST_Anim3d	rayman\ry_paroi_avance_debut	0x15814c
+0x8cd2f6b4	0x4ab94	eST_Anim3d	rayman\ry_paroi_avance_fin	0x158298
+0x8cd2f70c	0x4abec	eST_Anim3d	rayman\ry_paroi_recul_fin	0x15841c
+0x8cd2f764	0x4ac44	eST_Anim3d	rayman\ry_paroi_debut1	0x1585a0
+0x8cd2f7bc	0x4ac9c	eST_Anim3d	rayman\ry_paroi_fin1	0x158724
+0x8cd2f7fc	0x4acdc	eST_Anim3d	rayman\ry_poin_fin2	0x158870
+0x8cd2f878	0x4ad58	eST_Anim3d	rayman\ry_poin_fin1	0x158a48
+0x8cd2f8f4	0x4add4	eST_Anim3d	rayman\ry_susB_D	0x158c20
+0x8cd2f928	0x4ae08	eST_Anim3d	rayman\ry_susB_AR	0x158d50
+0x8cd2f95c	0x4ae3c	eST_Anim3d	rayman\ry_susB_AV	0x158e80
+0x8cd2f990	0x4ae70	eST_Anim3d	rayman\ry_susB_G	0x158fb0
+0x8cd2f9c4	0x4aea4	eST_Anim3d	rayman\ry_susB_start	0x1590e0
+0x8cd2fa40	0x4af20	eST_Anim3d	rayman\ry_paf_electrique	0x159450
+0x8cd2fa5c	0x4af3c	eST_Anim3d	rayman\ry_heli_trans_at	0x159548
+0x8cd2fad8	0x4afb8	eST_Anim3d	rayman\ry_heli_trans_marche	0x159720
+0x8cd2fb60	0x4b040	eST_Anim3d	rayman\ry_paf_chut_infini_cycle	0x159914
+0x8cd2fb7c	0x4b05c	eST_Anim3d	rayman\ry_paf_chut_infini_dep	0x159a0c
+0x8cd2fb98	0x4b078	eST_Anim3d	rayman\ry_paf_air	0x159b8c
+0x8cd2fbc0	0x4b0a0	eST_Anim3d	rayman\ry_paf_sol	0x159ca0
+0x8cd2fbf4	0x4b0d4	eST_Anim3d	rayman\ry_paf_ecrase_fin	0x159dd0
+0x8cd2fc70	0x4b150	eST_Anim3d	rayman\ry_na_tr_waitc1_attent2	0x159fa8
+0x8cd2fcec	0x4b1cc	eST_Anim3d	rayman\ry_ejecte_c1	0x15a208
+0x8cd2fd20	0x4b200	eST_Anim3d	rayman\ry_ejecte_TR_C1_so2crete	0x15a338
+0x8cd2fd90	0x4b270	eST_Anim3d	rayman\ry_ton_prend	0x15a4f4
+0x8cd2fdb8	0x4b298	eST_Anim3d	rayman\ry_ton_atrap	0x15a608
+0x8cd2fde0	0x4b2c0	eST_Anim3d	rayman\ry_etourdi	0x15a71c
+0x8cd2fe5c	0x4b33c	eST_Anim3d	rayman\ry_ton_roket_c2	0x15a8f4
+0x8cd2fe78	0x4b358	eST_Anim3d	rayman\ry_na_wait_t2	0x15a9ec
+0x8cd2fee8	0x4b3c8	eST_Anim3d	rayman\ry_na_wait_t1	0x15aba8
+0x8cd2ff30	0x4b410	eST_Anim3d	rayman\ry_na_wait_c2	0x15ad1c
+0x8cd2ff84	0x4b464	eST_Anim3d	rayman\ry_mortpiranha_cycle1	0x15aeac
+0x8cd2ffa0	0x4b480	eST_Anim3d	rayman\ry_mortpiranha_cycle3	0x15afa4
+0x8cd2ffbc	0x4b49c	eST_Anim3d	rayman\ry_mortpiranha_cycle2	0x15b09c
+0x8cd2ffd8	0x4b4b8	eST_Anim3d	rayman\ry_meurt	0x15b194
+0x8cd30000	0x4b4e0	eST_Anim3d	rayman\ry_naissance	0x15b2a8
+0x8cd3001c	0x4b4fc	eST_Anim3d	rayman\ry_mortlave_cycle	0x15b3a0
+0x8cd30038	0x4b518	eST_Anim3d	rayman\ry_mortlave_fin	0x15b498
+0x8cd30054	0x4b534	eST_Anim3d	rayman\ry_mortlave_tr_so_cycle	0x15b590
+0x8cd30070	0x4b550	eST_Anim3d	rayman\ry_sus_paf	0x15b688
+0x8cd3008c	0x4b56c	eST_Anim3d	rayman\ry_glis_tr_at2_glis	0x15b780
+0x8cd300d8	0x4b5b8	eST_Anim3d	rayman\ry_paf_ecrase_cycle	0x15b8e8
+0x8cd30100	0x4b5e0	eST_Anim3d	rayman\ry_paf_ecrase_debut	0x15b9fc
+0x8cd3011c	0x4b5fc	eST_Anim3d	rayman\ry_glis_c1_tournG	0x15bb7c
+0x8cd30168	0x4b648	eST_Anim3d	rayman\ry_glis_c1_tournD	0x15bce4
+0x8cd301b4	0x4b694	eST_Anim3d	rayman\ry_glis_c1_tr_tournG	0x15be4c
+0x8cd30200	0x4b6e0	eST_Anim3d	rayman\ry_glis_c1_tr_tournD	0x15bfb4
+0x8cd3024c	0x4b72c	eST_Anim3d	rayman\ry_glis_tournD_tr_c1	0x15c11c
+0x8cd30298	0x4b778	eST_Anim3d	rayman\ry_glis_tournG_tr_c1	0x15c284
+0x8cd302e4	0x4b7c4	eST_Anim3d	rayman\ry_marche1_60	0x15c3ec
+0x8cd30354	0x4b834	eST_Anim3d	rayman\ry_trot_60_recal	0x15c5a8
+0x8cd303c4	0x4b8a4	eST_Anim3d	rayman\ry_marche1_dep	0x15c764
+0x8cd30434	0x4b914	eST_Anim3d	rayman\ry_marche1_2_fin	0x15c920
+0x8cd304b0	0x4b990	eST_Anim3d	rayman\ry_joie1	0x15cb80
+0x8cd304cc	0x4b9ac	eST_Anim3d	rayman\ry_joie_deb	0x15cc78
+0x8cd304e8	0x4b9c8	eST_Anim3d	rayman\ry_dance	0x15cd70
+0x8cd30504	0x4b9e4	eST_Anim3d	rayman\ry_joie_retour	0x15ce68
+0x8cd30520	0x4ba00	eST_Anim3d	rayman\ry_fin_map	0x15cfe8
+0x8cd30584	0x4ba64	eST_Anim3d	rayman\ry_poin_delai2	0x15d210
+0x8cd30630	0x4bb10	eST_Anim3d	rayman\ry_poin_debut	0x15d458
+0x8cd306a0	0x4bb80	eST_Anim3d	rayman\ry_poin_ANT	0x15d614
+0x8cd30740	0x4bc20	eST_Anim3d	rayman\ry_poin_tir2	0x15d840
+0x8cd307e0	0x4bcc0	eST_Anim3d	rayman\ry_poin_tir1	0x15da6c
+0x8cd30880	0x4bd60	eST_Anim3d	rayman\ry_poin_delai1	0x15dc98
+0x8cd3092c	0x4be0c	eST_Anim3d	rayman\ry_sus_po_debut	0x15dee0
+0x8cd3099c	0x4be7c	eST_Anim3d	rayman\ry_sus_po_ANT	0x15e09c
+0x8cd30a0c	0x4beec	eST_Anim3d	rayman\ry_sus_po_tir1	0x15e258
+0x8cd30a7c	0x4bf5c	eST_Anim3d	rayman\ry_sus_po_delai1	0x15e414
+0x8cd30af8	0x4bfd8	eST_Anim3d	rayman\ry_sus_po_tir2	0x15e5ec
+0x8cd30b68	0x4c048	eST_Anim3d	rayman\ry_sus_po_delai2	0x15e7a8
+0x8cd30be4	0x4c0c4	eST_Anim3d	rayman\ry_heli_poin_cycle	0x15e980
+0x8cd30c90	0x4c170	eST_Anim3d	rayman\ry_heli_poin_delai2	0x15ebc8
+0x8cd30d48	0x4c228	eST_Anim3d	rayman\ry_heli_poin_tir2	0x15ee2c
+0x8cd30de8	0x4c2c8	eST_Anim3d	rayman\ry_heli_poin_debu	0x15f058
+0x8cd30e64	0x4c344	eST_Anim3d	rayman\ry_na_waitT_delai1	0x15f230
+0x8cd30eb0	0x4c390	eST_Anim3d	rayman\ry_na_waitT_dep	0x15f3b8
+0x8cd30ef0	0x4c3d0	eST_Anim3d	rayman\ry_na_waitT_tir1	0x15f524
+0x8cd30f30	0x4c410	eST_Anim3d	rayman\ry_na_waitT_delai2	0x15f690
+0x8cd30f7c	0x4c45c	eST_Anim3d	rayman\ry_na_waitT_tir2	0x15f818
+0x8cd31034	0x4c514	eST_Anim3d	rayman\ry_so_po_tir2	0x15fbac
+0x8cd31110	0x4c5f0	eST_Anim3d	rayman\ry_so_po_tir1	0x15fe64
+0x8cd311ec	0x4c6cc	eST_Anim3d	rayman\ry_so_po_delai1	0x16011c
+0x8cd312d4	0x4c7b4	eST_Anim3d	rayman\ry_so_po_delai2	0x1603f0
+0x8cd313bc	0x4c89c	eST_Anim3d	rayman\ry_tir_AV_tir1	0x1606c4
+0x8cd31438	0x4c918	eST_Anim3d	rayman\ry_tir_AV_delai1	0x16089c
+0x8cd314c0	0x4c9a0	eST_Anim3d	rayman\ry_tir_D_tir1	0x160a90
+0x8cd3153c	0x4ca1c	eST_Anim3d	rayman\ry_tir_G_delai2	0x160c68
+0x8cd315c4	0x4caa4	eST_Anim3d	rayman\ry_tir_AV_tir2	0x160e5c
+0x8cd31640	0x4cb20	eST_Anim3d	rayman\ry_tir_AR_delai2	0x161034
+0x8cd316c8	0x4cba8	eST_Anim3d	rayman\ry_tir_G_tir1	0x161228
+0x8cd31744	0x4cc24	eST_Anim3d	rayman\ry_tir_AV_delai2	0x161400
+0x8cd317cc	0x4ccac	eST_Anim3d	rayman\ry_tir_G_delai1	0x1615f4
+0x8cd31854	0x4cd34	eST_Anim3d	rayman\ry_tir_AR_delai1	0x1617e8
+0x8cd318dc	0x4cdbc	eST_Anim3d	rayman\ry_tir_AR_tir1	0x1619dc
+0x8cd31958	0x4ce38	eST_Anim3d	rayman\ry_tir_D_delai1	0x161bb4
+0x8cd319e0	0x4cec0	eST_Anim3d	rayman\ry_tir_D_delai2	0x161da8
+0x8cd31a68	0x4cf48	eST_Anim3d	rayman\ry_tir_G_tir2	0x161f9c
+0x8cd31ae4	0x4cfc4	eST_Anim3d	rayman\ry_tir_AR_tir2	0x162174
+0x8cd31b60	0x4d040	eST_Anim3d	rayman\ry_tir_D_tir2	0x16234c
+0x8cd327f4	0x4dcd4	eST_Anim3d	rayman\ry_tr_cour_so_2	0x16514c
+0x8cd32d50	0x4e230	eST_Anim3d	rayman\ry_heli_poin_tir	0x16634c
+0x8cd32e98	0x4e378	eST_Anim3d	rayman\ry_heli_poin_delai	0x166788
+0x8cd330f4	0x4e5d4	eST_Anim3d	rayman\ry_tir1_AR_accu	0x166f58
+0x8cd33170	0x4e650	eST_Anim3d	rayman\ry_tir1_D_accu	0x167130
+0x8cd331ec	0x4e6cc	eST_Anim3d	rayman\ry_tir1_G_accu	0x167308
+0x8cd33268	0x4e748	eST_Anim3d	rayman\ry_tir1_AV_accu	0x1674e0
+0x8cd332e4	0x4e7c4	eST_Anim3d	rayman\ry_course2_tr_so_co3	0x1676b8
+0x8cd3348c	0x4e96c	eST_Anim3d	rayman\ry_saut1_cycled_tr_gliss	0x167d6c
+0x8cd335e0	0x4eac0	eST_Anim3d	rayman\ry_acr_ret_base_60_2	0x1684ec
+0x8cd3365c	0x4eb3c	eST_Anim3d	rayman\ry_bskt_2_1	0x1686c4
+0x8cd33678	0x4eb58	eST_Anim3d	rayman\ry_bskt_doa_debut	0x1687bc
+0x8cd33694	0x4eb74	eST_Anim3d	rayman\ry_bskt_cycle2	0x1688b4
+0x8cd336c8	0x4eba8	eST_Anim3d	rayman\ry_bskt_doa_cycle	0x1689e4
+0x8cd336f0	0x4ebd0	eST_Anim3d	rayman\ry_bskt_cycle3	0x168af8
+0x8cd33724	0x4ec04	eST_Anim3d	rayman\ry_bskt_1_3	0x168c28
+0x8cd33740	0x4ec20	eST_Anim3d	rayman\ry_bskt_4_3	0x168d20
+0x8cd3375c	0x4ec3c	eST_Anim3d	rayman\ry_bskt_cycle4	0x168e18
+0x8cd33784	0x4ec64	eST_Anim3d	rayman\ry_bskt_1_4	0x168f2c
+0x8cd337a0	0x4ec80	eST_Anim3d	rayman\ry_bskt_doa_fin	0x169024
+0x8cd337bc	0x4ec9c	eST_Anim3d	rayman\ry_bskt_debut2	0x16911c
+0x8cd337d8	0x4ecb8	eST_Anim3d	rayman\ry_bskt_cycle1	0x169214
+0x8cd3380c	0x4ecec	eST_Anim3d	rayman\ry_bskt_3_2	0x169344
+0x8cd33828	0x4ed08	eST_Anim3d	rayman\ry_bskt_fin	0x16943c
+0x8cd338a4	0x4ed84	eST_Anim3d	rayman\ry_reflexion_deb	0x169614
+0x8cd338cc	0x4edac	eST_Anim3d	rayman\ry_reflexion_cycl	0x169728
+0x8cd338f4	0x4edd4	eST_Anim3d	rayman\ry_reflexion_fin	0x16983c
+0x8cd33910	0x4edf0	eST_Anim3d	rayman\ry_grimace	0x169934
+0x8cd613e4	0x7c8c4	eST_Mind	Rayman	0x25f0024
+0x8cd61444	0x7c924	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:YLT_Init	0x25f0c0c
+0x8cd61454	0x7c934	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:YLT_Attente	0x25f0d1c
+0x8cd61464	0x7c944	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:YLT_SautReception	0x25f0e2c
+0x8cd61474	0x7c954	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:YLT_SautMontee	0x25f0f3c
+0x8cd61484	0x7c964	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:YLT_Helico	0x25f104c
+0x8cd61494	0x7c974	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:BNT_Nage	0x25f115c
+0x8cd614a4	0x7c984	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:YLT_BlocMode	0x25f126c
+0x8cd614b4	0x7c994	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:BNT_Grappin	0x25f137c
+0x8cd614c4	0x7c9a4	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:YLT_GiBlocMode	0x25f148c
+0x8cd614d4	0x7c9b4	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:YLT_Reinit	0x25f159c
+0x8cd614e4	0x7c9c4	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:YLT_Desactive	0x25f16ac
+0x8cd614f4	0x7c9d4	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:YLT_EntreDeux	0x25f17bc
+0x8cd61504	0x7c9e4	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:YLT_EntreDeuxAvance	0x25f18cc
+0x8cd61514	0x7c9f4	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:YLT_EntreDeuxRecul	0x25f19dc
+0x8cd61524	0x7ca04	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:CHG_RaymanPaf	0x25f1aec
+0x8cd61534	0x7ca14	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:CHG_RayPafAir	0x25f1bfc
+0x8cd61544	0x7ca24	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:CHG_RayPafEau	0x25f1d0c
+0x8cd61554	0x7ca34	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:CHG_RayPafEcrase	0x25f1e1c
+0x8cd61564	0x7ca44	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:YLT_PafSol	0x25f1f2c
+0x8cd61574	0x7ca54	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:YLT_TonneauFuseeComport	0x25f203c
+0x8cd61584	0x7ca64	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:YLT_Vide	0x25f214c
+0x8cd61594	0x7ca74	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:BNT_RayPafAttendLaMort	0x25f225c
+0x8cd615a4	0x7ca84	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:YLT_PafGi	0x25f236c
+0x8cd615b4	0x7ca94	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:YLT_ChuteInfinie	0x25f247c
+0x8cd615c4	0x7caa4	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:YLT_SautImpulsion	0x25f258c
+0x8cd615d4	0x7cab4	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:BNT_DansLeSiegeRusse	0x25f269c
+0x8cd615e4	0x7cac4	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:YLT_SautSommet	0x25f27ac
+0x8cd615f4	0x7cad4	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:YLT_Varappe	0x25f28bc
+0x8cd61604	0x7cae4	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:BNT_TonneauAttente	0x25f29cc
+0x8cd61614	0x7caf4	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:BNT_TonneauMarcheAvant	0x25f2adc
+0x8cd61624	0x7cb04	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:YLT_GiAttente	0x25f2bec
+0x8cd61634	0x7cb14	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:YLT_GiMarche	0x25f2cfc
+0x8cd61644	0x7cb24	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:BNT_AccrocheAuBord	0x25f2e0c
+0x8cd61654	0x7cb34	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:BNT_AccrocheRemonte	0x25f2f1c
+0x8cd61664	0x7cb44	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:BNT_NagePlonge	0x25f302c
+0x8cd61674	0x7cb54	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:BNT_NageSaute	0x25f313c
+0x8cd61684	0x7cb64	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:BNT_WalkRunComport	0x25f324c
+0x8cd61694	0x7cb74	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:BNT_AccrocheTentatives	0x25f335c
+0x8cd616a4	0x7cb84	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:BNT_NewPatin	0x25f346c
+0x8cd616b4	0x7cb94	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:BNT_PafElectrique	0x25f357c
+0x8cd616c4	0x7cba4	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:BNT_Atterrissage	0x25f368c
+0x8cd616d4	0x7cbb4	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:BNT_Basket	0x25f379c
+0x8cd616e4	0x7cbc4	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:BNT_TransePolochusComport	0x25f38ac
+0x8cd616f4	0x7cbd4	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:BNT_FadeDeLaMort	0x25f39bc
+0x8cd61704	0x7cbe4	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:BNT_FadeDeLaMortBis	0x25f3acc
+0x8cd61714	0x7cbf4	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:BNT_InitSuiteEtFin	0x25f3bdc
+0x8cd61724	0x7cc04	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rul^CreateIntelligence^CreateComport:IKI_AttenteGrimace	0x25f3cec
+0x8cd78de4	0x942c4	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rfx^CreateIntelligence^CreateComport:BNT_ReflexeMort	0x260b658
+0x8cd78df4	0x942d4	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rfx^CreateIntelligence^CreateComport:YLT_AucunReflexe	0x260b768
+0x8cd78e04	0x942e4	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rfx^CreateIntelligence^CreateComport:YLT_SautDetecteSol	0x260b878
+0x8cd78e14	0x942f4	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rfx^CreateIntelligence^CreateComport:YLT_ReflexeAttente	0x260b988
+0x8cd78e24	0x94304	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rfx^CreateIntelligence^CreateComport:YLT_SautCourant	0x260ba98
+0x8cd78e34	0x94314	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rfx^CreateIntelligence^CreateComport:JAC_GiReflexe	0x260bba8
+0x8cd78e44	0x94324	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rfx^CreateIntelligence^CreateComport:BNT_ReflexeNage	0x260bcb8
+0x8cd78e54	0x94334	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rfx^CreateIntelligence^CreateComport:BNT_ReflexeGrappin	0x260bdc8
+0x8cd78e64	0x94344	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rfx^CreateIntelligence^CreateComport:CHG_VarREflexe	0x260bed8
+0x8cd78e74	0x94354	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rfx^CreateIntelligence^CreateComport:FRD_Entr2Reflexe	0x260bfe8
+0x8cd78e84	0x94364	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rfx^CreateIntelligence^CreateComport:BNT_TonneauFuseeReflexe	0x260c0f8
+0x8cd78e94	0x94374	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rfx^CreateIntelligence^CreateComport:BNT_ReflexeDansLeSiegeRusse	0x260c208
+0x8cd78ea4	0x94384	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rfx^CreateIntelligence^CreateComport:BNT_ReflexeTonneauPorte	0x260c318
+0x8cd78eb4	0x94394	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rfx^CreateIntelligence^CreateComport:YLT_ReinitReflexe	0x260c428
+0x8cd78ec4	0x943a4	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rfx^CreateIntelligence^CreateComport:BNT_ReflexePatin	0x260c538
+0x8cd78ed4	0x943b4	eST_Comport	rayman\YLT_RaymanModel\YLT_RaymanModel.rfx^CreateIntelligence^CreateComport:BNT_SautImpulsionReflexe	0x260c648
+0x8cd85ffc	0xa14dc	eST_Mind	StdCamer	0x261b740
+0x8cd8605c	0xa153c	eST_Comport	Camera\StdCam\StdCam.rul^CreateIntelligence^CreateComport:CHR_Mario	0x261c190
+0x8cd8606c	0xa154c	eST_Comport	Camera\StdCam\StdCam.rul^CreateIntelligence^CreateComport:CHR_MarioGrappin	0x261c2a0
+0x8cd8607c	0xa155c	eST_Comport	Camera\StdCam\StdCam.rul^CreateIntelligence^CreateComport:CHR_Look	0x261c3b0
+0x8cd8608c	0xa156c	eST_Comport	Camera\StdCam\StdCam.rul^CreateIntelligence^CreateComport:CHR_MarioVarappe	0x261c4c0
+0x8cd8609c	0xa157c	eST_Comport	Camera\StdCam\StdCam.rul^CreateIntelligence^CreateComport:CHR_Infini	0x261c5d0
+0x8cd860ac	0xa158c	eST_Comport	Camera\StdCam\StdCam.rul^CreateIntelligence^CreateComport:BNT_Immobilisee	0x261c6e0
+0x8cd860bc	0xa159c	eST_Comport	Camera\StdCam\StdCam.rul^CreateIntelligence^CreateComport:CHR_MarioHelico	0x261c7f0
+0x8cd860cc	0xa15ac	eST_Comport	Camera\StdCam\StdCam.rul^CreateIntelligence^CreateComport:CHR_MarioGI	0x261c900
+0x8cd860dc	0xa15bc	eST_Comport	Camera\StdCam\StdCam.rul^CreateIntelligence^CreateComport:CHR_Libre	0x261ca10
+0x8cd860ec	0xa15cc	eST_Comport	Camera\StdCam\StdCam.rul^CreateIntelligence^CreateComport:CHR_MarioNage	0x261cb20
+0x8cd860fc	0xa15dc	eST_Comport	Camera\StdCam\StdCam.rul^CreateIntelligence^CreateComport:DS1_MarioGlisse	0x261cc30
+0x8cd8b71c	0xa6bfc	eST_Comport	Camera\StdCam\StdCam.rfx^CreateIntelligence^CreateComport:CHR_Reflexe	0x26223b0
+0x8cd927ec	0xadccc	eST_Mind	global	0x2629008
+0x8cd9284c	0xadd2c	eST_Comport	World\GlobalActorModel\GlobalActorModel.rul^CreateIntelligence^CreateComport:CHG_GlobalActorInit	0x2629bd8
+0x8cd9285c	0xadd3c	eST_Comport	World\GlobalActorModel\GlobalActorModel.rul^CreateIntelligence^CreateComport:CHG_GlobalActorLoop	0x2629ce8
+0x8cd957f4	0xb0cd4	eST_Mind	YAM_GenMenuMap_I1	0x262c3f8
+0x8cd95854	0xb0d34	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rul^CreateIntelligence^CreateComport:YAM_MapInit	0x262d238
+0x8cd95864	0xb0d44	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rul^CreateIntelligence^CreateComport:YAM_MapAttenteActivation	0x262d348
+0x8cd95874	0xb0d54	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rul^CreateIntelligence^CreateComport:YAM_MapDesactivation	0x262d458
+0x8cd95884	0xb0d64	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rul^CreateIntelligence^CreateComport:YAM_MapMenuChangeValeur	0x262d568
+0x8cd95894	0xb0d74	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rul^CreateIntelligence^CreateComport:YAM_MapMenuLangue	0x262d678
+0x8cd958a4	0xb0d84	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rul^CreateIntelligence^CreateComport:YAM_MapMenuLoad	0x262d788
+0x8cd958b4	0xb0d94	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rul^CreateIntelligence^CreateComport:YAM_MapMenuOptions	0x262d898
+0x8cd958c4	0xb0da4	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rul^CreateIntelligence^CreateComport:YAM_MapMenuPrincipal	0x262d9a8
+0x8cd958d4	0xb0db4	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rul^CreateIntelligence^CreateComport:YAM_MapMenuSound	0x262dab8
+0x8cd958e4	0xb0dc4	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rul^CreateIntelligence^CreateComport:YAM_MapMenuVideo	0x262dbc8
+0x8cd958f4	0xb0dd4	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rul^CreateIntelligence^CreateComport:YAM_MapLivrePolochus	0x262dcd8
+0x8cd95904	0xb0de4	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rul^CreateIntelligence^CreateComport:YAM_MapInit2	0x262dde8
+0x8cd95914	0xb0df4	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rul^CreateIntelligence^CreateComport:YAM_MapInitLivre	0x262def8
+0x8cd95924	0xb0e04	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rul^CreateIntelligence^CreateComport:YAM_MapMenuFinLoad	0x262e008
+0x8cd95934	0xb0e14	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rul^CreateIntelligence^CreateComport:MCK_MenuChangeValeurLuminosite	0x262e118
+0x8cd95944	0xb0e24	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rul^CreateIntelligence^CreateComport:MCK_MenuResolution	0x262e228
+0x8cd95954	0xb0e34	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rul^CreateIntelligence^CreateComport:MCK_Avertissement	0x262e338
+0x8cd95964	0xb0e44	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rul^CreateIntelligence^CreateComport:MCK_MenuControl	0x262e448
+0x8cd95974	0xb0e54	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rul^CreateIntelligence^CreateComport:MCK_MenuCalibration	0x262e558
+0x8cd95984	0xb0e64	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rul^CreateIntelligence^CreateComport:MCK_MenuCalibration2	0x262e668
+0x8cd95994	0xb0e74	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rul^CreateIntelligence^CreateComport:MCK_MenuYesNo	0x262e778
+0x8cd959a4	0xb0e84	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rul^CreateIntelligence^CreateComport:MCK_CheatChangeMap	0x262e888
+0x8cd959b4	0xb0e94	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rul^CreateIntelligence^CreateComport:MCK_MenuFinNoLoad	0x262e998
+0x8cd959c4	0xb0ea4	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rul^CreateIntelligence^CreateComport:NIK_C_Try60Hz	0x262eaa8
+0x8cd959d4	0xb0eb4	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rul^CreateIntelligence^CreateComport:NIK_C_Valid60Hz	0x262ebb8
+0x8cd959e4	0xb0ec4	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rul^CreateIntelligence^CreateComport:NIK_C_Indique4_3_OU_16_9	0x262ecc8
+0x8cd959f4	0xb0ed4	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rul^CreateIntelligence^CreateComport:NIK_C_CentrageEcran	0x262edd8
+0x8cd95a04	0xb0ee4	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rul^CreateIntelligence^CreateComport:NIK_C_Confirm_LOAD_Pour_Ecrasement	0x262eee8
+0x8cda0db0	0xbc290	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rfx^CreateIntelligence^CreateComport:YAM_MapNeRienFaire	0x263a564
+0x8cda0dc0	0xbc2a0	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rfx^CreateIntelligence^CreateComport:YAM_MapGestionModifValeur	0x263a674
+0x8cda0dd0	0xbc2b0	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rfx^CreateIntelligence^CreateComport:YAM_MapGestionMenuStandard	0x263a784
+0x8cda0de0	0xbc2c0	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rfx^CreateIntelligence^CreateComport:MCK_MapGestionModifValeurLum	0x263a894
+0x8cda0df0	0xbc2d0	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rfx^CreateIntelligence^CreateComport:MCK_MapGestionMultiPage	0x263a9a4
+0x8cda0e00	0xbc2e0	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rfx^CreateIntelligence^CreateComport:MCK_MapGestionMenuYesNo	0x263aab4
+0x8cda0e10	0xbc2f0	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rfx^CreateIntelligence^CreateComport:NIK_R_LitPad	0x263abc4
+0x8cda0e20	0xbc300	eST_Comport	Gen_YAM\YAM_GenMenuMap\YAM_GenMenuMap.rfx^CreateIntelligence^CreateComport:NIK_JFF_LITPAD	0x263acd4
+0x8cdaf9fc	0xcaedc	eST_Mind	ARG_IconeGestionnaire_I1	0x264a84c
+0x8cdafa5c	0xcaf3c	eST_Comport	icones\ARG_IconeGestionnaire\ARG_IconeGestionnaire.rul^CreateIntelligence^CreateComport:ARG_IG_init	0x264addc
+0x8cdafa6c	0xcaf4c	eST_Comport	icones\ARG_IconeGestionnaire\ARG_IconeGestionnaire.rul^CreateIntelligence^CreateComport:ARG_IG_main	0x264aeec
+0x8cdafa7c	0xcaf5c	eST_Comport	icones\ARG_IconeGestionnaire\ARG_IconeGestionnaire.rul^CreateIntelligence^CreateComport:ARG_IG_VieMaxPlus	0x264affc
+0x8cdb7d1c	0xd31fc	eST_Mind	Alw_Projectile_Rayman	0x2652f04
+0x8cdb7d7c	0xd325c	eST_Comport	projectiles\Alw_Projectile_Rayman_model\Alw_Projectile_Rayman_model.rul^CreateIntelligence^CreateComport:YLT_PoingInit	0x2653554
+0x8cdb7d8c	0xd326c	eST_Comport	projectiles\Alw_Projectile_Rayman_model\Alw_Projectile_Rayman_model.rul^CreateIntelligence^CreateComport:YLT_Shoot	0x2653664
+0x8cdb7d9c	0xd327c	eST_Comport	projectiles\Alw_Projectile_Rayman_model\Alw_Projectile_Rayman_model.rul^CreateIntelligence^CreateComport:BNT_PoingGrappin	0x2653774
+0x8cdb7dac	0xd328c	eST_Comport	projectiles\Alw_Projectile_Rayman_model\Alw_Projectile_Rayman_model.rul^CreateIntelligence^CreateComport:BNT_PoingGrappinInit	0x2653884
+0x8cdb7dbc	0xd329c	eST_Comport	projectiles\Alw_Projectile_Rayman_model\Alw_Projectile_Rayman_model.rul^CreateIntelligence^CreateComport:FRD_GrappinBisInit	0x2653994
+0x8cdb7dcc	0xd32ac	eST_Comport	projectiles\Alw_Projectile_Rayman_model\Alw_Projectile_Rayman_model.rul^CreateIntelligence^CreateComport:FRD_GrappinBisOnMeTire	0x2653aa4
+0x8cdb7ddc	0xd32bc	eST_Comport	projectiles\Alw_Projectile_Rayman_model\Alw_Projectile_Rayman_model.rul^CreateIntelligence^CreateComport:FRD_GrappinBisTireObjet	0x2653bb4
+0x8cdb7dec	0xd32cc	eST_Comport	projectiles\Alw_Projectile_Rayman_model\Alw_Projectile_Rayman_model.rul^CreateIntelligence^CreateComport:FRD_GrappinBisFin	0x2653cc4
+0x8cdbe1dc	0xd96bc	eST_Mind	ALW_TexteMenu	0x26596a4
+0x8cdbe23c	0xd971c	eST_Comport	alphabet\CHG_TexteMenu\CHG_TexteMenu.rul^CreateIntelligence^CreateComport:FRH_text_init	0x265978c
+0x8cdbe24c	0xd972c	eST_Comport	alphabet\CHG_TexteMenu\CHG_TexteMenu.rul^CreateIntelligence^CreateComport:DS1_text_fadein	0x265989c
+0x8cdbe25c	0xd973c	eST_Comport	alphabet\CHG_TexteMenu\CHG_TexteMenu.rul^CreateIntelligence^CreateComport:DS1_text_fadeout	0x26599ac
+0x8cdbe26c	0xd974c	eST_Comport	alphabet\CHG_TexteMenu\CHG_TexteMenu.rul^CreateIntelligence^CreateComport:STN_Texte	0x2659abc
+0x8cdbee4c	0xda32c	eST_Mind	ALW_FondMenu	0x265a5bc
+0x8cdbeeac	0xda38c	eST_Comport	menumap\ARG_FondMenu\ARG_FondMenu.rul^CreateIntelligence^CreateComport:DS1_FondMenu1Standard	0x265a62c
+0x8cdbf27c	0xda75c	eST_Mind	ALW_LumsCurseur	0x265a958
+0x8cdbf2dc	0xda7bc	eST_Comport	Lums\YAM_LumsCurseur\YAM_LumsCurseur.rul^CreateIntelligence^CreateComport:YAM_LumsCurseur1Standard	0x265aaa0
+0x8cdbf2ec	0xda7cc	eST_Comport	Lums\YAM_LumsCurseur\YAM_LumsCurseur.rul^CreateIntelligence^CreateComport:YAM_LumsCurseur0Init	0x265abb0
+0x8cdbf874	0xdad54	eST_Comport	Lums\YAM_LumsCurseur\YAM_LumsCurseur.rfx^CreateIntelligence^CreateComport:YAM_LumsCurseur0Deformation	0x265b258
+0x8cdd6d98	0xf2278	texture	effets_speciaux\ago_eclab2_aaa.PVR	0x24e2a6c
+0x8cdd7498	0xf2978	texture	fxdisc\iconetonneau_02.PVR	0x24ec7d8
+0x8cdd06a8	0xebb88	texture	effets_speciaux\shoot_silver_adnzw_mxy.PVR	0x24ed560
+0x8cdd8be8	0xf40c8	texture	effets_speciaux\etincelle_ad.PVR	0x24ede4c
+0x8cdd0430	0xeb910	texture	effets_speciaux\shoot_gold_adnzw_mxy.PVR	0x24ed270
+0x8cd35808	0x50ce8	texture	textures_personnages\divers\ray_rt_corp02.PVR	0x24b7f84
+0x8cd3dcd8	0x591b8	texture	textures_personnages\divers\ray_rt_meche2.PVR	0x24c2cf4
+0x8cd0a090	0x25570	texture	textures_alphabet\triangle_bleu_nz.PVR	0x2502468
+0x8ccf8340	0x13820	texture	textures_personnages\divers\lums_aile_adnzw.PVR	0x251de5c
+0x8cd27f30	0x43410	texture	textures_objets\divers\coeur_anu.PVR	0x24e76f8
+0x8cdd0b98	0xec078	texture	effets_speciaux\shoot_mega_adnzw_mxy.PVR	0x24edb40
+0x8cd469f8	0x61ed8	texture	textures_personnages\divers\ray_oeil_clos.PVR	0x24d8c24
+0x8cdd5da8	0xf1288	texture	textures_objets\divers\mask4b_ico_nz.PVR	0x24e5bbc
+0x8cd01698	0x1cb78	texture	textures_alphabet\s_exclamation_aaa.PVR	0x24fd2bc
+0x8cdd764c	0xf2b2c	texture	effets_speciaux\bigplouf4bis_aaa.PVR	0x24e2ca4
+0x8cd1c530	0x37a10	texture	textures_alphabet\s_padch_aaa.PVR	0x2505f2c
+0x8cd25ef4	0x413d4	texture	effets_speciaux\laser_map02_anu_txy.PVR	0x24f51c0
+0x8cdd5200	0xf06e0	texture	textures_alphabet\m_v_aaa.PVR	0x251b334
+0x8ccfb8a4	0x16d84	texture	textures_personnages\divers\gra02_lumbl_my_ad.PVR	0x252058c
+0x8cdda550	0xf5a30	texture	effets_speciaux\defla_centre2_adnzw_mxy.PVR	0x24ef3a0
+0x8ccfb354	0x16834	texture	textures_personnages\divers\gra02b_my_ad.PVR	0x2521d08
+0x8ccfaff8	0x164d8	texture	textures_personnages\divers\lums_corps_orange_ad_mxy.PVR	0x24db80c
+0x8cd0bc60	0x27140	texture	textures_alphabet\s_accgi_aaa.PVR	0x2510f2c
+0x8ccf9c30	0x15110	texture	textures_personnages\divers\lums_corpsvert_ad_mxy.PVR	0x251f92c
+0x8cd03f90	0x1f470	texture	textures_objets\divers\s_7_aaa.PVR	0x24fb000
+0x8cd1f950	0x3ae30	texture	textures_alphabet\s_padstart_aaa.PVR	0x2507738
+0x8cdd9034	0xf4514	texture	effets_speciaux\nuage09_aaa.PVR	0x24ee7e4
+0x8cd07010	0x224f0	texture	textures_alphabet\s_k_aaa.PVR	0x24fe9b4
+0x8cdd8a68	0xf3f48	texture	effets_speciaux\megatir_ad.PVR	0x24edcf0
+0x8cd09a80	0x24f60	texture	textures_alphabet\s_y_aaa.PVR	0x24f8cb4
+0x8ccf8618	0x13af8	texture	textures_personnages\divers\lums_corps_ad_mxy.PVR	0x24dac4c
+0x8cdd7674	0xf2b54	texture	effets_speciaux\bigplouf4_aaa.PVR	0x24e2d80
+0x8cd06a00	0x21ee0	texture	textures_alphabet\s_i_aaa.PVR	0x24f5e34
+0x8cd01ca8	0x1d188	texture	textures_alphabet\s_virgule_aaa.PVR	0x2500e04
+0x8cd1baa0	0x36f80	texture	textures_alphabet\s_padcg_aaa.PVR	0x2505454
+0x8cd03678	0x1eb58	texture	textures_objets\divers\s_4_aaa.PVR	0x24fa43c
+0x8cd3c2e0	0x577c0	texture	textures_personnages\divers\ray_maim_dos02.PVR	0x24c1288
+0x8cd22bf8	0x3e0d8	texture	effets_speciaux\faisc_centre_mort_adnzw.PVR	0x24f0c48
+0x8cd25f1c	0x413fc	texture	effets_speciaux\laser_map03_anu_txy.PVR	0x24f529c
+0x8cdd9af0	0xf4fd0	texture	textures_objets\divers\jauge_air_horizont.PVR	0x24e4f80
+0x8ccfb320	0x16800	texture	textures_personnages\divers\gra01b_my_ad.PVR	0x2521c2c
+0x8cd265e0	0x41ac0	texture	effets_speciaux\faisc2_tourelle_bleu_txy_ad.PVR	0x24f3b50
+0x8cdd905c	0xf453c	texture	effets_speciaux\nuage10_aaa.PVR	0x24ee8c0
+0x8cdd1868	0xecd48	texture	textures_objets\divers\m_1_aaa.PVR	0x2518544
+0x8cd0a420	0x25900	texture	textures_alphabet\s_exclamationinv_aaa.PVR	0x24fbbc4
+0x8cd29770	0x44c50	texture	textures_objets\divers\jauge_air.PVR	0x24eba74
+0x8ccfce28	0x18308	texture	effets_speciaux\menumap1_nzwtxy_aaa.PVR	0x251cbcc
+0x8ccfb8cc	0x16dac	texture	textures_personnages\divers\gra03_lumbl_my_ad.PVR	0x2520668
+0x8ccfb37c	0x1685c	texture	textures_personnages\divers\gra03b_my_ad.PVR	0x2521de4
+0x8cdd3fd0	0xef4b0	texture	textures_alphabet\m_n_aaa.PVR	0x2519c3c
+0x8cdd5f28	0xf1408	texture	textures_objets\divers\mask2_ico_nz.PVR	0x24e5d18
+0x8cd1cd80	0x38260	texture	textures_alphabet\s_padb_aaa.PVR	0x25030f4
+0x8cdd4bf0	0xf00d0	texture	textures_alphabet\m_t_aaa.PVR	0x251c054
+0x8cd0ad38	0x26218	texture	textures_alphabet\s_accga_aaa.PVR	0x250b1e4
+0x8cdd769c	0xf2b7c	texture	effets_speciaux\bigplouf3bis_aaa.PVR	0x24e2e5c
+0x8cd27428	0x42908	texture	textures_objets\divers\medaillon_nz.PVR	0x24e67f8
+0x8cd28d38	0x44218	texture	textures_objets\divers\jauge_in.PVR	0x24e97dc
+0x8ccfc320	0x17800	texture	textures_personnages\divers\gra01v_my_ad.PVR	0x252129c
+0x8ccfb870	0x16d50	texture	textures_personnages\divers\gra01_lumbl_my_ad.PVR	0x25204b0
+0x8cd1f340	0x3a820	texture	textures_alphabet\keyboard_arrow_nz.PVR	0x25162d4
+0x8cd1e190	0x39670	texture	textures_objets\divers\bal_ico_nz.PVR	0x24ea3b4
+0x8cd43278	0x5e758	texture	textures_personnages\divers\ray_oeil0w.PVR	0x24b6f7c
+0x8cd05ad8	0x20fb8	texture	textures_alphabet\s_d_aaa.PVR	0x24fc8e4
+0x8cdd2da0	0xee280	texture	textures_alphabet\m_e_aaa.PVR	0x251a95c
+0x8cd60730	0x7bc10	texture	effets_speciaux\flash6_adnzw.PVR	0x24da21c
+0x8cd1d028	0x38508	texture	textures_objets\divers\polochus_ico_nz.PVR	0x24e8ca8
+0x8cd01fb0	0x1d490	texture	textures_alphabet\s_guillemet_aaa.PVR	0x24f6b54
+0x8cd08548	0x23a28	texture	textures_alphabet\s_r_aaa.PVR	0x24f7718
+0x8cdd90ac	0xf458c	texture	effets_speciaux\nuage12_aaa.PVR	0x24eea78
+0x8cd08e60	0x24340	texture	textures_alphabet\s_u_aaa.PVR	0x24f82dc
+0x8cdd9df0	0xf52d0	texture	textures_objets\divers\arrowleft_nz.PVR	0x24e5238
+0x8ccfb918	0x16df8	texture	textures_personnages\divers\gra03_lum_my_ad.PVR	0x2520774
+0x8cd03068	0x1e548	texture	textures_objets\divers\s_2_aaa.PVR	0x24f9a64
+0x8cd09778	0x24c58	texture	textures_alphabet\s_x_aaa.PVR	0x25003f4
+0x8cdd3cc8	0xef1a8	texture	textures_alphabet\m_m_aaa.PVR	0x2519264
+0x8cdd76c4	0xf2ba4	texture	effets_speciaux\bigplouf3_aaa.PVR	0x24e2f38
+0x8cd23ba8	0x3f088	texture	effets_speciaux\faisc_mort_txy_adnzw.PVR	0x24f199c
+0x8cd1b800	0x36ce0	texture	textures_objets\divers\ptizetre_ico2_nz.PVR	0x24e7408
+0x8ccfc354	0x17834	texture	textures_personnages\divers\gra02v_my_ad.PVR	0x2521378
+0x8cd0bf68	0x27448	texture	textures_alphabet\s_accai_aaa.PVR	0x24ff6d4
+0x8cd0c578	0x27a58	texture	textures_alphabet\s_accgo_aaa.PVR	0x250d734
+0x8cd1d8d8	0x38db8	texture	textures_alphabet\s_paddb_aaa.PVR	0x2503edc
+0x8cdd60a8	0xf1588	texture	textures_objets\divers\mask2b_ico_nz.PVR	0x24e5e74
+0x8cd0c880	0x27d60	texture	textures_alphabet\s_accao_aaa.PVR	0x24fecfc
+0x8cdd1258	0xec738	texture	textures_alphabet\m_exclamation_aaa.PVR	0x2517b6c
+0x8cdd9084	0xf4564	texture	effets_speciaux\nuage11_aaa.PVR	0x24ee99c
+0x8cd5fd88	0x7b268	texture	effets_speciaux\flash3_adnzw.PVR	0x24d977c
+0x8cdd90d4	0xf45b4	texture	effets_speciaux\nuage13_aaa.PVR	0x24eeb54
+0x8cdd8d68	0xf4248	texture	effets_speciaux\etincelle_rouge_ad.PVR	0x24edfa8
+0x8ccfb940	0x16e20	texture	textures_personnages\divers\gra02_lum_my_ad.PVR	0x2520850
+0x8cd351f8	0x506d8	texture	textures_personnages\divers\ray_rt_foulardnz.PVR	0x24b4db8
+0x8cdd76ec	0xf2bcc	texture	effets_speciaux\bigplouf2bis_aaa.PVR	0x24e3014
+0x8cd48a68	0x63f48	texture	textures_personnages\divers\ray_oeildub.PVR	0x24cb918
+0x8ccf9570	0x14a50	texture	textures_personnages\divers\lums_corps_blanc_ad_mxy.PVR	0x24daf3c
+0x8cd29f60	0x45440	texture	textures_objets\divers\araignee_ico_nz.PVR	0x24eb10c
+0x8cdd5508	0xf09e8	texture	textures_alphabet\m_y_aaa.PVR	0x251b67c
+0x8cd26b20	0x42000	texture	effets_speciaux\faisc_centre_mort_bleu_adnzw.PVR	0x24f4964
+0x8cd02750	0x1dc30	texture	textures_alphabet\s_point_aaa.PVR	0x24fd604
+0x8cd060e8	0x215c8	texture	textures_alphabet\s_f_aaa.PVR	0x24fdfdc
+0x8ccfc37c	0x1785c	texture	textures_personnages\divers\gra03v_my_ad.PVR	0x2521454
+0x8ccf8f18	0x143f8	texture	textures_personnages\divers\lums_corps_rouge_ad_mxy.PVR	0x24dbb1c
+0x8ccfa988	0x15e68	texture	textures_personnages\divers\lum_oeil_nz.PVR	0x251e5a0
+0x8cdd8f1c	0xf43fc	texture	effets_speciaux\nuage02_aaa.PVR	0x24ee1e0
+0x8cdd9f70	0xf5450	texture	textures_objets\divers\arrowright_nz.PVR	0x24e5394
+0x8cd1bd48	0x37228	texture	textures_objets\divers\sbire_ico_nz.PVR	0x24e47e0
+0x8cd03980	0x1ee60	texture	textures_objets\divers\s_5_aaa.PVR	0x24fa784
+0x8cd25000	0x404e0	texture	effets_speciaux\defla_centre_adnzw_mxy.PVR	0x24ef7c4
+0x8cdd0920	0xebe00	texture	effets_speciaux\shoot_white_adnzw_mxy.PVR	0x24ed850
+0x8cd051c0	0x206a0	texture	textures_alphabet\s_a_aaa.PVR	0x24fbf0c
+0x8cdd2790	0xedc70	texture	textures_alphabet\m_c_aaa.PVR	0x2519f84
+0x8cd52ef8	0x6e3d8	texture	textures_personnages\divers\ray_rt_dent2.PVR	0x24d3e34
+0x8cd43710	0x5ebf0	texture	textures_personnages\divers\ray_pupillenz.PVR	0x24b718c
+0x8cdd90fc	0xf45dc	texture	effets_speciaux\nuage14_aaa.PVR	0x24eec30
+0x8cd21ef8	0x3d3d8	texture	effets_speciaux\proj01_ad.PVR	0x24f03ac
+0x8ccfb968	0x16e48	texture	textures_personnages\divers\gra01_lum_my_ad.PVR	0x252092c
+0x8cd04eb8	0x20398	texture	textures_alphabet\s_interro_aaa.PVR	0x24f617c
+0x8cd0b348	0x26828	texture	textures_alphabet\s_tremaa_aaa.PVR	0x250114c
+0x8cd1ec20	0x3a100	texture	textures_objets\divers\globox_ico_nz.PVR	0x24ebd7c
+0x8cdd78a8	0xf2d88	texture	textures_objets\divers\clarckboite_ico.PVR	0x24ec934
+0x8cdd6228	0xf1708	texture	textures_objets\divers\fiole_ico_nz.PVR	0x24e5fd0
+0x8cd08240	0x23720	texture	textures_alphabet\s_q_aaa.PVR	0x24ffa1c
+0x8cdd39c0	0xeeea0	texture	textures_alphabet\m_l_aaa.PVR	0x251888c
+0x8cdd8ee8	0xf43c8	texture	effets_speciaux\nuage01_aaa.PVR	0x24ee104
+0x8cd5f718	0x7abf8	texture	effets_speciaux\flash1_adnzw.PVR	0x24d9054
+0x8ccfa9bc	0x15e9c	texture	textures_personnages\divers\lum_blink_nz.PVR	0x251e67c
+0x8ccfac4c	0x1612c	texture	textures_personnages\divers\lum_aile02_ad.PVR	0x251e9b8
+0x8cd1c7d8	0x37cb8	texture	textures_objets\divers\pir_ico4_nz.PVR	0x24e9ae4
+0x8cd23370	0x3e850	texture	textures_personnages\divers\big_pirat_pointe_foul _nz.PVR	0x24f1018
+0x8cd29198	0x44678	texture	textures_objets\divers\gardef_ico_nz.PVR	0x24ea6a4
+0x8cd0d4a0	0x28980	texture	textures_alphabet\s_accau_aaa.PVR	0x24fe324
+0x8cdd9124	0xf4604	texture	effets_speciaux\nuage15_aaa.PVR	0x24eed0c
+0x8cd0d7a8	0x28c88	texture	textures_alphabet\s_tremau_aaa.PVR	0x2501dd8
+0x8cd0cb88	0x28068	texture	textures_alphabet\s_tildeo_aaa.PVR	0x250fc84
+0x8ccf9218	0x146f8	texture	effets_speciaux\larme_aaa.PVR	0x251f2a4
+0x8cdda0f0	0xf55d0	texture	textures_objets\divers\mask3_ico_nz.PVR	0x24e54f0
+0x8cdd94f0	0xf49d0	texture	textures_objets\divers\cam_nocam_nz.PVR	0x24e493c
+0x8cdd8008	0xf34e8	texture	effets_speciaux\plouf_rond_pc_full_aaa.PVR	0x24e31d0
+0x8cd28830	0x43d10	texture	textures_objets\divers\ray_ico_def_nz.PVR	0x24e8f98
+0x8cd066f8	0x21bd8	texture	textures_alphabet\s_h_aaa.PVR	0x24fcc2c
+0x8cdd30a8	0xee588	texture	textures_alphabet\m_g_aaa.PVR	0x251aca4
+0x8cd1dee8	0x393c8	texture	textures_alphabet\s_paddd_aaa.PVR	0x2504758
+0x8cd37410	0x528f0	texture	textures_personnages\divers\ray_main_paume02.PVR	0x24ba1f0
+0x8cd07928	0x22e08	texture	textures_alphabet\s_n_aaa.PVR	0x24f6e9c
+0x8cdd91c4	0xf46a4	texture	effets_speciaux\nuage19_aaa.PVR	0x24ef07c
+0x8cd08850	0x23d30	texture	textures_alphabet\s_s_aaa.PVR	0x24f7a60
+0x8cd1f0a0	0x3a580	texture	textures_objets\divers\jano3_ico_nz.PVR	0x24e844c
+0x8ccfb5c8	0x16aa8	texture	textures_personnages\divers\gra01j_my_ad.PVR	0x24e612c
+0x8cd04bb0	0x20090	texture	textures_alphabet\s_2point_aaa.PVR	0x24f8624
+0x8cd1e430	0x39910	texture	textures_alphabet\s_padstick_aaa.PVR	0x25064d0
+0x8cd02a58	0x1df38	texture	textures_objets\divers\s_0_aaa.PVR	0x24f91e8
+0x8cd03370	0x1e850	texture	textures_objets\divers\s_3_aaa.PVR	0x24f9dac
+0x8cdd914c	0xf462c	texture	effets_speciaux\nuage16_aaa.PVR	0x24eede8
+0x8cd60a68	0x7bf48	texture	effets_speciaux\flash7_adnzw.PVR	0x24da5cc
+0x8cd04298	0x1f778	texture	textures_objets\divers\s_8_aaa.PVR	0x24fb534
+0x8cdd2180	0xed660	texture	textures_alphabet\m_a_aaa.PVR	0x25195ac
+0x8cd09d88	0x25268	texture	textures_alphabet\s_z_aaa.PVR	0x250073c
+0x8cd3e5c8	0x59aa8	texture	textures_personnages\divers\ray_rt_pied02.PVR	0x24c3ac4
+0x8cd1d2c8	0x387a8	texture	textures_alphabet\s_fleche_aaa.PVR	0x2503660
+0x8cd214c0	0x3c9a0	texture	effets_speciaux\faisc2_txy_adnzw.PVR	0x24f405c
+0x8cdd45e0	0xefac0	texture	textures_alphabet\m_r_aaa.PVR	0x251afec
+0x8cd07318	0x227f8	texture	textures_alphabet\s_l_aaa.PVR	0x24ff044
+0x8cdd8f44	0xf4424	texture	effets_speciaux\nuage03_aaa.PVR	0x24ee2bc
+0x8cdd36b8	0xeeb98	texture	textures_alphabet\m_i_aaa.PVR	0x2517eb4
+0x8cd1bfe8	0x374c8	texture	textures_alphabet\s_pady_aaa.PVR	0x25059c0
+0x8cd37444	0x52924	texture	effets_speciaux\gold_txy_reflect.PVR	0x24ba2cc
+0x8ccf8a98	0x13f78	texture	textures_personnages\divers\lums_corps_bleu_ad_mxy.PVR	0x24db22c
+0x8cdda3d0	0xf58b0	texture	textures_objets\divers\mask3b_ico_nz.PVR	0x24e564c
+0x8ccfb5fc	0x16adc	texture	textures_personnages\divers\gra02j_my_ad.PVR	0x24e6208
+0x8cdd7e88	0xf3368	texture	textures_objets\divers\megashoot_ico_nz.PVR	0x24ecdd8
+0x8cdd9174	0xf4654	texture	effets_speciaux\nuage17_aaa.PVR	0x24eeec4
+0x8ccfc078	0x17558	texture	textures_personnages\divers\gra01r_my_ad.PVR	0x2521764
+0x8cd600c0	0x7b5a0	texture	effets_speciaux\flash4_adnzw.PVR	0x24d9af4
+0x8cd41e18	0x5d2f8	texture	textures_personnages\divers\ray_rt_reste_tete2_lvl3.PVR	0x24b6874
+0x8cd29a78	0x44f58	texture	textures_objets\divers\jauge_air2.PVR	0x24eb43c
+0x8cd1b078	0x36558	texture	textures_objets\divers\murfy_ico_nz.PVR	0x24e6df0
+0x8cd0c270	0x27750	texture	textures_alphabet\s_tilden_aaa.PVR	0x24fd94c
+0x8cdd4ef8	0xf03d8	texture	textures_alphabet\m_u_aaa.PVR	0x251b9c4
+0x8ccfd3d8	0x188b8	texture	effets_speciaux\menumap2_nzwtxy_aaa.PVR	0x251d13c
+0x8cd23000	0x3e4e0	texture	effets_speciaux\foudre_adnzw.PVR	0x24f298c
+0x8cd019a0	0x1ce80	texture	textures_alphabet\s_pcent_aaa.PVR	0x24fa0f4
+0x8cd28170	0x43650	texture	textures_objets\divers\bulle_anu.PVR	0x24e79e8
+0x8ccfac18	0x160f8	texture	textures_personnages\divers\lum_aile01_ad.PVR	0x251e8dc
+0x8cd1f648	0x3ab28	texture	textures_alphabet\s_padr_aaa.PVR	0x2507204
+0x8cdd8f6c	0xf444c	texture	effets_speciaux\nuage04_aaa.PVR	0x24ee398
+0x8cd1b558	0x36a38	texture	textures_alphabet\s_padx_aaa.PVR	0x2504ee8
+0x8cd057d0	0x20cb0	texture	textures_alphabet\s_c_aaa.PVR	0x24fc254
+0x8cdd2a98	0xedf78	texture	textures_alphabet\m_d_aaa.PVR	0x251a2cc
+0x8cdd9670	0xf4b50	texture	textures_objets\divers\jauge_in2_horizont.PVR	0x24e4b6c
+0x8ccfb624	0x16b04	texture	textures_personnages\divers\gra03j_my_ad.PVR	0x24e62e4
+0x8cd29468	0x44948	texture	textures_objets\divers\jauge_in2.PVR	0x24ec0ac
+0x8cd06d08	0x221e8	texture	textures_alphabet\s_j_aaa.PVR	0x24f64c4
+0x8cdd919c	0xf467c	texture	effets_speciaux\nuage18_aaa.PVR	0x24eefa0
+0x8ccfc0ac	0x1758c	texture	textures_personnages\divers\gra02r_my_ad.PVR	0x2521840
+0x8cd5af10	0x763f0	texture	effets_speciaux\shadow1_mxy_aaa.PVR	0x24b47dc
+0x8cd0b650	0x26b30	texture	textures_alphabet\s_accge_aaa.PVR	0x250c48c
+0x8cdd5aa8	0xf0f88	texture	textures_objets\divers\mask1b_ico_nz.PVR	0x24e5904
+0x8cd4b008	0x664e8	texture	textures_personnages\divers\ray_helice.PVR	0x24cbd50
+0x8cd09470	0x24950	texture	textures_alphabet\s_w_aaa.PVR	0x24ffd64
+0x8cdd1b70	0xed050	texture	textures_objets\divers\m_2_aaa.PVR	0x2518bd4
+0x8cd1c290	0x37770	texture	textures_objets\divers\serpent_ski_ico_nz.PVR	0x24e9dd4
+0x8cd1e6d8	0x39bb8	texture	textures_objets\divers\clarck_ico_nz.PVR	0x24ea994
+0x8cdd6698	0xf1b78	texture	textures_objets\divers\nef_ico_nz.PVR	0x24ec28c
+0x8cd048a8	0x1fd88	texture	textures_alphabet\s_slash_aaa.PVR	0x24f5aec
+0x8cdda6d0	0xf5bb0	texture	textures_objets\divers\mask1_ico_nz.PVR	0x24e57a8
+0x8cdd8488	0xf3968	texture	effets_speciaux\trace2pas.PVR	0x24e3488
+0x8cdd8f94	0xf4474	texture	effets_speciaux\nuage05_aaa.PVR	0x24ee474
+0x8cd1dbe0	0x390c0	texture	textures_alphabet\s_paddg_aaa.PVR	0x2504410
+0x8cd1ee60	0x3a340	texture	textures_objets\divers\ly_ico_def_nz.PVR	0x24e9288
+0x8cd063f0	0x218d0	texture	textures_alphabet\s_g_aaa.PVR	0x24fe66c
+0x8cd3ed28	0x5a208	texture	textures_personnages\divers\ray_rt_semelle01.PVR	0x24c3e24
+0x8cd02448	0x1d928	texture	textures_alphabet\s_tiret_aaa.PVR	0x2502120
+0x8cd1d5d0	0x38ab0	texture	textures_alphabet\s_paddh_aaa.PVR	0x2503b94
+0x8cd24cf8	0x401d8	texture	effets_speciaux\comet_laser_adnzw_mx.PVR	0x24f3808
+0x8ccfc0d4	0x175b4	texture	textures_personnages\divers\gra03r_my_ad.PVR	0x252191c
+0x8ccf97b0	0x14c90	texture	effets_speciaux\goutte_aaa.PVR	0x251f604
+0x8cd1ff78	0x3b458	texture	textures_alphabet\s_padz_aaa.PVR	0x2507f20
+0x8cdd1560	0xeca40	texture	textures_alphabet\m_point_aaa.PVR	0x25181fc
+0x8cd21760	0x3cc40	texture	effets_speciaux\faisc_centre_txy_ad.PVR	0x24f42cc
+0x8cd0aa30	0x25f10	texture	textures_alphabet\s_szet_aaa.PVR	0x24fcf74
+0x8cd05de0	0x212c0	texture	textures_alphabet\s_e_aaa.PVR	0x2508c04
+0x8cdd97f0	0xf4cd0	texture	textures_objets\divers\jauge_in_horizont.PVR	0x24e4cc8
+0x8ccfac74	0x16154	texture	textures_personnages\divers\lum_aile03_ad.PVR	0x251ea94
+0x8cd07c30	0x23110	texture	textures_alphabet\s_o_aaa.PVR	0x24f71e4
+0x8cd2a1c8	0x456a8	texture	textures_objets\divers\cage_ico_nz.PVR	0x24e6460
+0x8cd0d198	0x28678	texture	textures_alphabet\s_accgu_aaa.PVR	0x250e9dc
+0x8cdd8fbc	0xf449c	texture	effets_speciaux\nuage06_aaa.PVR	0x24ee550
+0x8cd09168	0x24648	texture	textures_alphabet\s_v_aaa.PVR	0x24f896c
+0x8cd43010	0x5e4f0	texture	textures_personnages\divers\ray_rt_gorge2.PVR	0x24b6abc
+0x8cd02d60	0x1e240	texture	textures_objets\divers\s_1_aaa.PVR	0x24f9530
+0x8cd1b2b8	0x36798	texture	textures_objets\divers\ptizetre_ico_nz.PVR	0x24e7cd8
+0x8cd03c88	0x1f168	texture	textures_objets\divers\s_6_aaa.PVR	0x24facb8
+0x8cd045a0	0x1fa80	texture	textures_objets\divers\s_9_aaa.PVR	0x24fb87c
+0x8cdd2488	0xed968	texture	textures_alphabet\m_b_aaa.PVR	0x25198f4
+0x8cd1ca78	0x37f58	texture	textures_alphabet\s_pada_aaa.PVR	0x2502dac
+0x8cd0ce90	0x28370	texture	textures_alphabet\s_tremao_aaa.PVR	0x2500a84
+0x8cdd91ec	0xf46cc	texture	effets_speciaux\nuage20_aaa.PVR	0x24ef158
+0x8cdd48e8	0xefdc8	texture	textures_alphabet\m_s_aaa.PVR	0x251bd0c
+0x8cdd9214	0xf46f4	texture	effets_speciaux\nuage21_aaa.PVR	0x24ef234
+0x8cd60da0	0x7c280	texture	effets_speciaux\flash8_adnzw.PVR	0x24da944
+0x8cdd8608	0xf3ae8	texture	effets_speciaux\traceglisse.PVR	0x24e35e4
+0x8cd246a8	0x3fb88	texture	effets_speciaux\faisc2_tourelle_txy_ad.PVR	0x24f2cf4
+0x8cdd33b0	0xee890	texture	textures_alphabet\m_h_aaa.PVR	0x25177ec
+0x8ccf8cd8	0x141b8	texture	textures_personnages\divers\lums_corps_mauve_ad_mxy.PVR	0x24db51c
+0x8cd0b958	0x26e38	texture	textures_alphabet\s_accae_aaa.PVR	0x250186c
+0x8cdd8188	0xf3668	texture	effets_speciaux\etincelle_doree_ad.PVR	0x24ecf34
+0x8cd1e978	0x39e58	texture	textures_alphabet\s_padl_aaa.PVR	0x2506a3c
+0x8cd07f38	0x23418	texture	textures_alphabet\s_p_aaa.PVR	0x24ff38c
+0x8cdd1e78	0xed358	texture	textures_objets\divers\m_3_aaa.PVR	0x2518f1c
+0x8cd22968	0x3de48	texture	effets_speciaux\faisc2_tourelle_txy_adnzw.PVR	0x24f09d8
+0x8cd29d20	0x45200	texture	textures_objets\divers\gardeo_ico_nz.PVR	0x24eb744
+0x8cdd8fe4	0xf44c4	texture	effets_speciaux\nuage07_aaa.PVR	0x24ee62c
+0x8cd603f8	0x7b8d8	texture	effets_speciaux\flash5_adnzw.PVR	0x24d9ea4
+0x8cd0a728	0x25c08	texture	textures_alphabet\s_interroinv_aaa.PVR	0x24fc59c
+0x8cd08b58	0x24038	texture	textures_alphabet\s_t_aaa.PVR	0x24f7f94
+0x8cd054c8	0x209a8	texture	textures_alphabet\s_b_aaa.PVR	0x24fdc94
+0x8cdd9970	0xf4e50	texture	textures_objets\divers\jauge_air2_horizont.PVR	0x24e4e24
+0x8cd5fa50	0x7af30	texture	effets_speciaux\flash2_adnzw.PVR	0x24d93cc
+0x8cd25ec0	0x413a0	texture	effets_speciaux\laser_map01_anu_txy.PVR	0x24f50e4
+0x8cd0b040	0x26520	texture	textures_alphabet\s_accaa_aaa.PVR	0x25000ac
+0x8cdd42d8	0xef7b8	texture	textures_alphabet\m_o_aaa.PVR	0x251a614
+0x8cd07620	0x22b00	texture	textures_alphabet\s_m_aaa.PVR	0x24f680c
+0x8cdd7618	0xf2af8	texture	effets_speciaux\bigplouf5_aaa.PVR	0x24e2bc8
+0x8cd28a98	0x43f78	texture	textures_objets\divers\ray_ico_sad_nz.PVR	0x24ea0c4
+0x8cdd8788	0xf3c68	texture	effets_speciaux\etincelle_bleu_ad.PVR	0x24e3740
+0x8cdd5c28	0xf1108	texture	textures_objets\divers\mask4_ico_nz.PVR	0x24e5a60
+0x8cdd900c	0xf44ec	texture	effets_speciaux\nuage08_aaa.PVR	0x24ee708
+0x8cd285f0	0x43ad0	texture	textures_objets\divers\boul_energy_anu.PVR	0x24e873c
+0x8ccfa760	0x15c40	texture	textures_personnages\divers\lum_dent_nz.PVR	0x251e390
+0x8ccf8858	0x13d38	texture	textures_personnages\divers\lums_oeil_nz.PVR	0x251ee84
+0x8cdd8308	0xf37e8	texture	effets_speciaux\bulle2_ad.PVR	0x24e332c
+0x8cdd7ba8	0xf3088	texture	effets_speciaux\helpnage2_nz.PVR	0x24ecbec
+0x8cd27cf0	0x431d0	texture	textures_objets\divers\interro_anu.PVR	0x24e7118
+0x8ccfc628	0x17b08	texture	textures_personnages\divers\lums_anneau_mxy_ad.PVR	0x25201a8
+0x8cdd7a28	0xf2f08	texture	effets_speciaux\helpnage1_nz.PVR	0x24eca90
+0x8cd283b0	0x43890	texture	textures_objets\divers\poing_anu.PVR	0x24e815c
+0x8ccf99f0	0x14ed0	texture	effets_speciaux\lens_ad.PVR	0x251dac4
+0x8ccf9ed0	0x153b0	texture	textures_personnages\divers\ele_moufle_nz.PVR	0x251fc5c
+0x8cd27a88	0x42f68	texture	textures_objets\divers\reveil_anu.PVR	0x24e6b00
+0x8ccfa228	0x15708	texture	textures_personnages\divers\ele_pompe.PVR	0x251d754
+0x8cdd9c70	0xf5150	texture	textures_objets\divers\pad_cross_nz.PVR	0x24e50dc

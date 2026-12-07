@@ -1,0 +1,67 @@
+# source file	first anchor	last anchor	anchors	anchor functions (they load the file name: __FILE__ in an alloc/assert)
+WinMain.c	8c010b66	8c010d92	2	FUN_8c010b66 FUN_8c010d92
+src/DevVpt.c	8c011392	8c0117a0	4	FUN_8c011392 FUN_8c0114c0 FUN_8c0116ce FUN_8c0117a0
+src/Material.c	8c0119a0	8c011de0	3	GLI_xCreateMaterial FUN_8c011b20 FUN_8c011de0
+FileMng.c	8c012840	8c0134c6	5	FUN_8c012840 FUN_8c0128be FUN_8c012b78 FUN_8c012f2a FUN_8c0134c6
+Engine.c	8c0135b6	8c013790	2	GAM_fn_vChooseTheGoodInit FUN_8c013790
+specif/Initeng1.c	8c0148e0	8c0148e0	1	FUN_8c0148e0
+src/sound3d.c	8c017b80	8c019720	26	SND_fn_vDesInitSound fn_vRajAllVolumeForLine SND_fn_vSynchroSound SND_fn_lSendRequestSoundIndexed FUN_8c018280 FUN_8c018338 SND_fn_vKillObjectSound2 SND_fn_vKillAllObjectTypeSound SND_fn_vKillAllObjectSound SND_fn_lCreateMicroSound SND_fn_vDestroyMicroSound SND_fn_vDestroyAllMicroSound SND_fn_vSetRetMicroSound SND_fn_lAddVolumeLineSound FUN_8c018a40 SND_fn_lAddObjectTypeSound2 FUN_8c018ba2 SND_fn_vPauseSound SND_fn_vResumeSound FUN_8c018d80 FUN_8c018fc0 FUN_8c019040 SND_fn_vChangeVolumeSound FUN_8c019320 FUN_8c0194a0 FUN_8c019720
+AIBase/ai_proto.c	8c032dfa	8c032dfa	1	fn_pstAllocMind
+src/camera1.c	8c036bc0	8c036cee	2	GLI_xCreateCamera FUN_8c036cee
+src/Init_Gli.c	8c0382dc	8c0382dc	1	FUN_8c0382dc
+src/TexLoad.c	8c039e00	8c03a1c0	3	FUN_8c039e00 TexLoad_ReadTexArchive FUN_8c03a1c0
+DCLoad.c	8c03af20	8c03ba60	4	DCLoad_LoadFix FUN_8c03b4c0 FUN_8c03b5a0 DCLoad_ApplyTmpFixups
+DirMng.c	8c03d500	8c042ea0	6	FUN_8c03d500 FUN_8c0423c0 FUN_8c0424b8 FUN_8c0427c0 FUN_8c042d60 FUN_8c042ea0
+Actions/3dData.c	8c043120	8c043ad8	6	fn_v3dDataAlloc fn_h_3dDataRealAlloc fn_v3dDataFree fn_v3dDataDesinit FUN_8c043a80 FUN_8c043ad8
+Always.c	8c043d00	8c044dc0	6	FUN_8c043d00 FUN_8c043d5c FUN_8c043f54 fn_p_stAllocateAlways FUN_8c044650 FUN_8c044dc0
+Basic.c	8c044fc0	8c045a20	4	fn_vChangeEngineMode fn_lAToI FUN_8c0457a0 FUN_8c045a20
+Actions/Brain.c	8c045fc4	8c046280	4	fn_h_BrainRealAlloc fn_vBrainAlloc fn_vBrainFree fn_vBrainDesinit
+Actions/cineinfo.c	8c0464a4	8c046ef0	7	CAM_fn_vCineinfoAlloc CAM_fn_hCineinfoRealAlloc CAM_fn_hCineinfoInternalRealAlloc CAM_fn_vCineinfoFree CAM_fn_vCineinfoInit CAM_fn_vCineinfoDesinit FUN_8c046ef0
+Actions/CollSet.c	8c047924	8c047c40	5	fn_vCollSetAlloc fn_h_CollSetRealAlloc fn_vCollSetFree fn_vCollSetInit fn_vCollSetDesinit
+specif/Demos.c	8c048820	8c049c90	2	FUN_8c048820 FUN_8c049c90
+Actions/Dynam.c	8c04a0a4	8c04a644	6	fn_vDynamAlloc fn_h_DynamRealAlloc fn_v_DynamicAlloc fn_v_DynamicFree fn_vDynamFree fn_vDynamDesinit
+TTrouble/P5/GamSave.c	8c04d4d4	8c04d5fc	2	FUN_8c04d4d4 FUN_8c04d5fc
+Initeng.c	8c04ea20	8c04ea20	1	GAM_pc_fn_vCheckMemoryCanary
+Actions/MS_Micro.c	8c04f704	8c0500cc	6	fn_vMicroAlloc FUN_8c04f812 fn_vMicroFree fn_vActivateMicroForObject fn_vMicroDesinit FUN_8c0500cc
+Actions/MSlight.c	8c050364	8c050840	5	fn_vLightAlloc fn_h_LightRealAlloc fn_vLightFree fn_vLightInit fn_vLightDesinit
+Actions/MSSound.c	8c0510e4	8c051380	5	fn_vMSSoundAlloc fn_h_MSSoundRealAlloc fn_vMSSoundFree fn_vMSSoundInit fn_vMSSoundDesinit
+Actions/MSWay.c	8c051504	8c051780	5	fn_vMSWayAlloc fn_h_MSWayRealAlloc fn_vMSWayFree fn_vMSWayInit fn_vMSWayDesinit
+Objinit.c	8c051d00	8c052960	6	FUN_8c051d00 fn_vInitOneObject fn_vDesinitOneObject fn_vKillEngineObjectOrAlwaysByPointer FUN_8c052420 fn_vInitAllObjectTree
+PlayAnim/PlayAnim.c	8c05419a	8c054a00	3	FUN_8c05419a PLA_fn_vCreateAndInitHeaps PLA_fn_vDesInitAllChildOfCharacter
+Actions/SectInfo.c	8c055604	8c055960	5	fn_vSectInfoAlloc GAM_pc_fn_p_stAllocLinkedHolder fn_vSectInfoFree fn_vSectInfoInit fn_vSectInfoDesinit
+Actions/StdGame.c	8c056044	8c056640	5	fn_vStdGameAlloc fn_h_StdGameRealAlloc fn_vStdGameFree fn_vStdGameInit fn_vStdGameDesinit
+ToolCam.c	8c058540	8c058540	1	CAM_fn_vInitCameras
+ZdxStuff.c	8c058e88	8c058f10	5	FUN_8c058e88 FUN_8c058ea0 FUN_8c058ee0 FUN_8c058ef8 FUN_8c058f10
+specif/morph.c	8c05cee0	8c05d8a0	2	FUN_8c05cee0 FUN_8c05d8a0
+sectdraw.c	8c05f4a0	8c05f4a0	1	SCT_fn_vSendSectorWhereIAmToViewport
+sndmem.c	8c063d46	8c064160	2	FUN_8c063d46 FUN_8c064160
+HieMtStk.c	8c0643e0	8c064452	2	GEO_fn_hCreateMatrix FUN_8c064452
+HieSpObj.c	8c064920	8c064920	1	HIE_fn_p_stCreateSuperObjectTab
+vm_backup.c	8c064f20	8c0677e0	13	FUN_8c064f20 FUN_8c06501e FUN_8c0650ea FUN_8c0663a0 FUN_8c066576 FUN_8c066708 FUN_8c066960 FUN_8c066c00 FUN_8c0672c0 FUN_8c067480 FUN_8c06756a FUN_8c0676b6 FUN_8c0677e0
+AIGame/Functio1.c	8c069d80	8c069d80	1	FUN_8c069d80
+AIBase/WPgraphe.c	8c070840	8c071640	6	FUN_8c070840 FUN_8c070878 FUN_8c070d20 FUN_8c0711a0 FUN_8c0715e0 FUN_8c071640
+AIBase/List.c	8c0737de	8c0737de	1	FUN_8c0737de
+AIBase/strintel.c	8c074080	8c074080	1	fn_vOnAIErm_M_UpdateLastError
+src/Light.c	8c07ac26	8c07ac26	1	GLI_xCreateLight
+src/VisuaSet.c	8c080740	8c080740	1	FUN_8c080740
+AsyncFile.c	8c0807e4	8c081040	8	FUN_8c0807e4 FUN_8c080840 FUN_8c080880 FUN_8c080920 FUN_8c080a20 FUN_8c080b96 FUN_8c080e00 FUN_8c081040
+PlayAnim/Interpol/a3x_intn.c	8c082160	8c082160	1	FUN_8c082160
+ChanList.c	8c0827c0	8c082b20	4	FUN_8c0827c0 FUN_8c082854 fn_vInitMorphList fn_vFreeMorphList
+PlayAnim/playevts.c	8c083800	8c083800	1	fn_vDesInitAllEvents
+State.c	8c0840b0	8c084174	3	FUN_8c0840b0 FUN_8c0840fc FUN_8c084174
+specif/SubMapPs.c	8c084346	8c084346	1	FUN_8c084346
+Element.c	8c0852ea	8c085962	3	GEO_p_stAllocElementIndexedTriangles GEO_p_stAllocElementSpheres GEO_p_stAllocElementAlignedBoxes
+GeoObj.c	8c085b9a	8c087960	9	FUN_8c085b9a GEO_xComputeObjectNormals GEO_xComputeIndexUsedByElements GEO_hAllocGeometricObject FUN_8c0867c0 FUN_8c086b06 FUN_8c086da0 FUN_8c087048 GEO_vCreateObjectListOfParallelBox
+GmtZone.c	8c087e60	8c087e60	1	FUN_8c087e60
+Joystick.c	8c088400	8c088a80	4	FUN_8c088400 FUN_8c088600 FUN_8c0887dc FUN_8c088a80
+specif/dupobjmp.c	8c0930c0	8c0931fe	3	FUN_8c0930c0 FUN_8c0931c0 FUN_8c0931fe
+SAI_Priv.c	8c0934e0	8c0937d4	3	SAI_fn_hCreateAListEntry SAI_fn_eVerifyFlags SAI_fn_bInsertAnElementInList
+P5/SAI_Save.c	8c093ca0	8c09412c	2	fn_ucSaveGameTableValue fn_ucLoadGameTableValue
+sector.c	8c0943bc	8c094484	2	FUN_8c0943bc FUN_8c094484
+Timer.c	8c09b380	8c09bfee	11	TMR_fn_wCreateTimer TMR_fn_wStartTimer TMR_fn_wStopTimer FUN_8c09b77a TMR_fn_wSetTimerValue FUN_8c09ba08 TMR_fn_wResetTimer FUN_8c09be08 FUN_8c09bec4 FUN_8c09bf78 FUN_8c09bfee
+AIBase/WParc.c	8c09d4e0	8c09d894	4	FUN_8c09d4e0 FUN_8c09d518 FUN_8c09d818 FUN_8c09d894
+GeoBdVol.c	8c0a227a	8c0a2306	2	FUN_8c0a227a FUN_8c0a2306
+Specif/IPO.c	8c0a2814	8c0a2814	1	FUN_8c0a2814
+ISI.c	8c0a291a	8c0a2ba6	3	FUN_8c0a291a FUN_8c0a29c0 FUN_8c0a2ba6
+AIGame/Keyword.c	8c0acb60	8c0acb60	1	fn_p_stEngineGotoKeyWord
+AIGame/procMorf.c	8c0b0c2c	8c0b0c2c	1	fn_p_stMorphing

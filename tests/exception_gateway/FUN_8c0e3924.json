@@ -1,0 +1,16 @@
+{
+  "dev": [
+    {
+      "about": "record a CPU exception and preserve the interrupted registers",
+      "regs": {"r0": "12345678", "r1": "1", "r2": "2", "r3": "3", "r4": "4", "r5": "5", "r6": "6", "r7": "7"},
+      "poke": {"ff000028": "80010000"},
+      "calls": [{"r0": "fedcba98", "r1": "9", "r4": "8", "r5": "a", "t": 1}, {}]
+    },
+    {
+      "about": "retain the firmware's volatile register results through the gateway",
+      "regs": {"r0": "abcdef01", "r1": "12345678", "r4": "cafebabe", "r5": "10203040"},
+      "poke": {"ff000028": "20010000"},
+      "calls": [{"r1": "ff", "r2": "7", "r3": "8", "r6": "9", "r7": "a", "t": 0}, {}]
+    }
+  ]
+}

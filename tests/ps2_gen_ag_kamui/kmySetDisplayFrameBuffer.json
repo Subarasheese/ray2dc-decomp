@@ -1,0 +1,30 @@
+{
+ "dev": [
+  {
+   "about": "rescue: empty case",
+   "regs": {}
+  },
+  {
+   "about": "directed: flips 8C0D1BD4 (taken)",
+   "regs": {},
+   "poke": {
+    "8C2EF0C8": "20000000"
+   }
+  }
+ ],
+ "holdout": [
+  {
+   "about": "rescue: empty case",
+   "regs": {}
+  },
+  {
+   "about": "directed: flips 8C0D1BE4 (taken)",
+   "regs": {
+    "r4": "80000000"
+   },
+   "poke": {
+    "8C2EF0C8": "20000000"
+   }
+  }
+ ]
+}
